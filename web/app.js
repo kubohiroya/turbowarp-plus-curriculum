@@ -133,7 +133,21 @@ async function start(){
    ['j17.IS.basic-search-strategies.outcome1','地図の経路問題を初期状態A、目標E、隣接地点への移動で定式化する。'],
    ['j17.GV.basic-rendering.outcome5','2次元の回転と拡大で変換順序を比較する。行列の計算は補助内容。3次元は別課題。']
  ]);
+ const systems=link('https://kubohiroya.github.io/turbowarp-plus-guides-parallel/systems.html','発展実習　上映会の受付とシステム実験室');
+ const systemsTasks=new Map([
+   ['j17.AR.assembly-level-machine-organization.outcome2','4命令の実行前後でPC、レジスタ、受付数が変化する時点を説明する。'],
+   ['j17.AR.memory-system-organization-and-architecture.outcome6','キャッシュの枠数を変え、6参照の平均アクセス時間を検算する。'],
+   ['j17.SF.proximity.outcome3','0番地と2番地の競合から、容量、ヒット率、平均時間の関係を説明する。'],
+   ['j17.OS.memory-management.outcome3','ページ番号と位置を求め、LRUで交換したページと物理番地を追う。'],
+   ['j17.OS.scheduling-and-dispatch.outcome1','先着順とラウンドロビンで初回実行までの時間と切替回数を比較する。'],
+   ['j17.OS.concurrency.outcome2','二つの窓口が同じ値を控える順序で、更新が失われることを示す。'],
+   ['j17.OS.concurrency.outcome6','読み始めから書き終わりまで排他する必要を説明する。同期手法の一例。'],
+   ['j17.PD.parallelism-fundamentals.outcome1','同一端末で部分和を並列に計算する目的と、共有する受付数の同期を区別する。'],
+   ['j17.PD.distributed-systems.outcome1','要求・応答の消失と受信側停止を比較し、期限切れだけでは原因が分からない理由を述べる。'],
+   ['j17.NC.reliable-data-delivery.outcome2','片道遅延と再送期限を比べ、要求数、確認時刻、重複排除の必要性を説明する。']
+ ]);
  const practice=new Map([
+   ...['parallel/parallel-04','parallel/parallel-05','parallel/parallel-08','parallel/parallel-09','parallel/parallel-10','parallel/parallel-12'].map(k=>[k,systems]),
    ...['functions/functions-inputs','functions/functions-refactor','template/binary-search'].map(k=>[k,mapLab]),
    ...['pair-programming/pair-programming-goal','pair-programming/pair-programming-switch','git/git-diff',
        'functions/functions-cohesion','debugging/debugging-repair','refactoring/refactoring-baseline',
@@ -164,6 +178,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (systemsTasks.has(i.id)?'<p>'+systems+'　'+esc(systemsTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (mapTasks.has(i.id)?'<p>'+mapLab+'　'+esc(mapTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (inquiryTasks.has(i.id)?'<p>'+inquiry+'　'+esc(inquiryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (poseTasks.has(i.id)?'<p>'+pose+'　'+esc(poseTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -190,7 +205,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,systemsTasks.get(i.id),mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
