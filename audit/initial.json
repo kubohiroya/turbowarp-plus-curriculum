@@ -1,0 +1,1211 @@
+{
+  "revision": "668d566a82a186f6bd545d205795bf0880f76222",
+  "courses": {
+    "debugging": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+    "distribution": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+    "events": "a5aebf24d1829498bf6ffb523d3bad776f45dadf",
+    "extension-authoring": "4aee184420c412403380e64e420e3e6e1d8811c2",
+    "functions": "99fee08873bee7aa422ac2aa4d0064fe9126e4a1",
+    "git": "b437142349057321563998f6050c02cb76baaca6",
+    "intro": "00e60dc799082d216ba3c91c9ed1c8e66bdfbe15",
+    "kamishibai-authoring": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+    "pair-programming": "e216b7e64e299777eed02d6601e278e73dda3003",
+    "playtesting": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
+    "refactoring": "704f2af96289b2a228ad781a5238bbba56c3ace4",
+    "remix": "cc67b50997aa23c2b8dd9ea919f6c58f65f7677e",
+    "state-design": "64d0e5a0b4e7516ab991c317c288700f23ac49b9",
+    "vibe-coding": "855bf0560c8a50f177473dd1b12d31506c7df4e6"
+  },
+  "lessons": [
+    "debugging/debugging-find",
+    "debugging/debugging-handoff",
+    "debugging/debugging-pause",
+    "debugging/debugging-regression",
+    "debugging/debugging-repair",
+    "debugging/debugging-reproduce",
+    "distribution/distribution-audience",
+    "distribution/distribution-format",
+    "distribution/distribution-fresh-open",
+    "distribution/distribution-instructions",
+    "distribution/distribution-showcase",
+    "distribution/distribution-version",
+    "events/events-entry",
+    "events/events-guard",
+    "events/events-message",
+    "events/events-ownership",
+    "events/events-parallel",
+    "events/events-race",
+    "extension-authoring/extension-authoring-arguments",
+    "extension-authoring/extension-authoring-async",
+    "extension-authoring/extension-authoring-contract",
+    "extension-authoring/extension-authoring-first",
+    "extension-authoring/extension-authoring-share",
+    "extension-authoring/extension-authoring-state",
+    "functions/functions-cohesion",
+    "functions/functions-effects",
+    "functions/functions-inputs",
+    "functions/functions-refactor",
+    "functions/functions-role",
+    "functions/functions-testing",
+    "git/git-branch",
+    "git/git-clone",
+    "git/git-conflict",
+    "git/git-diff",
+    "git/git-history",
+    "git/git-history-intro",
+    "git/git-merge",
+    "git/git-pr-merge",
+    "git/git-pr-review",
+    "git/git-publish-safely",
+    "git/git-recovery",
+    "git/git-remote",
+    "git/git-repository",
+    "git/git-snapshot",
+    "git/git-stage",
+    "intro/chapter_01",
+    "intro/chapter_02",
+    "intro/chapter_03",
+    "intro/chapter_04",
+    "intro/chapter_05",
+    "intro/chapter_06",
+    "intro/chapter_07",
+    "intro/chapter_08",
+    "intro/chapter_09",
+    "intro/chapter_10",
+    "intro/chapter_11",
+    "intro/chapter_12",
+    "intro/chapter_13",
+    "intro/chapter_14",
+    "intro/chapter_15",
+    "intro/chapter_16",
+    "intro/chapter_17",
+    "intro/chapter_18",
+    "intro/chapter_19",
+    "intro/chapter_20",
+    "intro/chapter_21",
+    "intro/chapter_22",
+    "intro/chapter_23",
+    "intro/chapter_25",
+    "intro/chapter_26",
+    "intro/chapter_27",
+    "intro/chapter_28",
+    "intro/chapter_29",
+    "intro/chapter_30",
+    "intro/chapter_31",
+    "intro/chapter_32",
+    "intro/chapter_33",
+    "intro/chapter_34",
+    "intro/chapter_35",
+    "intro/chapter_36",
+    "intro/chapter_37",
+    "intro/chapter_38",
+    "intro/chapter_39",
+    "intro/chapter_40",
+    "intro/chapter_41",
+    "intro/chapter_42",
+    "intro/chapter_43",
+    "intro/chapter_44",
+    "intro/chapter_45",
+    "intro/chapter_46",
+    "intro/chapter_47",
+    "intro/chapter_48",
+    "intro/chapter_49",
+    "intro/chapter_50",
+    "intro/chapter_51",
+    "intro/chapter_52",
+    "intro/chapter_53",
+    "intro/chapter_54",
+    "intro/chapter_55",
+    "intro/chapter_56",
+    "intro/keyword-search",
+    "kamishibai-authoring/kamishibai-authoring-assets",
+    "kamishibai-authoring/kamishibai-authoring-finish",
+    "kamishibai-authoring/kamishibai-authoring-guide",
+    "kamishibai-authoring/kamishibai-authoring-navigate",
+    "kamishibai-authoring/kamishibai-authoring-plan",
+    "kamishibai-authoring/kamishibai-authoring-scene",
+    "pair-programming/pair-programming-disagree",
+    "pair-programming/pair-programming-goal",
+    "pair-programming/pair-programming-handoff",
+    "pair-programming/pair-programming-roles",
+    "pair-programming/pair-programming-switch",
+    "pair-programming/pair-programming-talk-edit",
+    "playtesting/playtesting-again",
+    "playtesting/playtesting-ask",
+    "playtesting/playtesting-change",
+    "playtesting/playtesting-iterate",
+    "playtesting/playtesting-observe",
+    "playtesting/playtesting-question",
+    "refactoring/refactoring-baseline",
+    "refactoring/refactoring-duplicate",
+    "refactoring/refactoring-extract",
+    "refactoring/refactoring-move",
+    "refactoring/refactoring-rename",
+    "refactoring/refactoring-steps",
+    "remix/remix-adapt",
+    "remix/remix-credit",
+    "remix/remix-dependencies",
+    "remix/remix-permission",
+    "remix/remix-source",
+    "remix/remix-transfer",
+    "state-design/state-design-clones",
+    "state-design/state-design-lists",
+    "state-design/state-design-model",
+    "state-design/state-design-owners",
+    "state-design/state-design-reset",
+    "state-design/state-design-scope",
+    "vibe-coding/vibe-alternatives",
+    "vibe-coding/vibe-debug",
+    "vibe-coding/vibe-decompose",
+    "vibe-coding/vibe-first-request",
+    "vibe-coding/vibe-intro",
+    "vibe-coding/vibe-iterate",
+    "vibe-coding/vibe-pr-review",
+    "vibe-coding/vibe-project-folder",
+    "vibe-coding/vibe-prompt",
+    "vibe-coding/vibe-restore",
+    "vibe-coding/vibe-review-diff",
+    "vibe-coding/vibe-rules",
+    "vibe-coding/vibe-showcase",
+    "vibe-coding/vibe-spec",
+    "vibe-coding/vibe-testing"
+  ],
+  "mappings": [
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-reproduce",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-find",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-pause",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-3-i-2",
+      "lesson": "debugging/debugging-pause",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-repair",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-jhs-d-2-a",
+      "lesson": "debugging/debugging-repair",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-3-i-2",
+      "lesson": "debugging/debugging-repair",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-regression",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-ii-4-i-3",
+      "lesson": "debugging/debugging-regression",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "debugging/debugging-handoff",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "distribution/distribution-audience",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "distribution/distribution-format",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "distribution/distribution-version",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "distribution/distribution-instructions",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "distribution/distribution-fresh-open",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "distribution/distribution-showcase",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "events/events-entry",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "events/events-message",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PD",
+      "lesson": "events/events-parallel",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PD",
+      "lesson": "events/events-race",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PD",
+      "lesson": "events/events-guard",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "events/events-ownership",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-first",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-contract",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-arguments",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-state",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-async",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.PBD",
+      "lesson": "extension-authoring/extension-authoring-share",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-jhs-d-1-a",
+      "lesson": "extension-authoring/extension-authoring-share",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-role",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-inputs",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-cohesion",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-effects",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-testing",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "functions/functions-refactor",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-repository",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-snapshot",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-diff",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-stage",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-history",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-history-intro",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-recovery",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-branch",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-merge",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-conflict",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-clone",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-remote",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-pr-review",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-ii-4-a-2",
+      "lesson": "git/git-pr-review",
+      "level": 1,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "git/git-pr-merge",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SP",
+      "lesson": "git/git-publish-safely",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_06",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "intro/chapter_08",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_12",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_13",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_19",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_20",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_21",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_22",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_23",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_25",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "intro/chapter_27",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.IAS",
+      "lesson": "intro/chapter_30",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_31",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_34",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_35",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_36",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_38",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_40",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_41",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_44",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_45",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_46",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_47",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.IAS",
+      "lesson": "intro/chapter_48",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-jhs-d-1-a",
+      "lesson": "intro/chapter_48",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_49",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_50",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_51",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_52",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "intro/chapter_54",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "intro/chapter_55",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.MR",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-plan",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-2-i-3",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+      "level": 1,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.MR",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-assets",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.MR",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-navigate",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.MR",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-guide",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.MR",
+      "lesson": "kamishibai-authoring/kamishibai-authoring-finish",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-roles",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-goal",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-talk-edit",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-switch",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-disagree",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "pair-programming/pair-programming-handoff",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-question",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-observe",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-ask",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-change",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-2-i-3",
+      "lesson": "playtesting/playtesting-change",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-again",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-2-i-3",
+      "lesson": "playtesting/playtesting-again",
+      "level": 1,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.HCI",
+      "lesson": "playtesting/playtesting-iterate",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-baseline",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-3-a-2",
+      "lesson": "refactoring/refactoring-baseline",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "mext-ii-4-i-3",
+      "lesson": "refactoring/refactoring-baseline",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-rename",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-extract",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-3-i-2",
+      "lesson": "refactoring/refactoring-extract",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-duplicate",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-move",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "refactoring/refactoring-steps",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "remix/remix-source",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SP",
+      "lesson": "remix/remix-permission",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-1-a-2",
+      "lesson": "remix/remix-permission",
+      "level": 1,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "remix/remix-dependencies",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "remix/remix-transfer",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "remix/remix-adapt",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SP",
+      "lesson": "remix/remix-credit",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-i-1-a-2",
+      "lesson": "remix/remix-credit",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-model",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-scope",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-lists",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-owners",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-reset",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF",
+      "lesson": "state-design/state-design-clones",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-intro",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-first-request",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-iterate",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-project-folder",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-prompt",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-spec",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-ii-4-a-2",
+      "lesson": "vibe-coding/vibe-spec",
+      "level": 2,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-decompose",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SP",
+      "lesson": "vibe-coding/vibe-rules",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-review-diff",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-testing",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "mext-ii-4-a-2",
+      "lesson": "vibe-coding/vibe-testing",
+      "level": 1,
+      "status": "partial",
+      "version": "2018"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-restore",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-debug",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-alternatives",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-pr-review",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE",
+      "lesson": "vibe-coding/vibe-showcase",
+      "level": 1,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF.development-methods.outcome7",
+      "lesson": "refactoring/refactoring-extract",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF.development-methods.outcome8",
+      "lesson": "debugging/debugging-pause",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SDF.development-methods.outcome8",
+      "lesson": "debugging/debugging-regression",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.HCI.foundations.outcome5",
+      "lesson": "playtesting/playtesting-again",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    },
+    {
+      "item": "j17.SE.tools-and-environments.outcome3",
+      "lesson": "git/git-pr-review",
+      "level": 2,
+      "status": "partial",
+      "version": "2017"
+    }
+  ]
+}
