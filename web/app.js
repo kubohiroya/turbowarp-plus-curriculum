@@ -52,7 +52,21 @@ async function start(){
    ['j17.SF.state-and-state-machines.outcome2','④⑤ 入力だけで決まる加算と、直前の状態にも依存する命令実行を比べる。'],
    ['j17.SF.state-and-state-machines.outcome3','⑤ 固定4命令の前後でPC、R、Cとメモリの変化を記述する。']
  ]);
+ const network=link('https://kubohiroya.github.io/turbowarp-plus-guides-events/network/','追加実習　上映会の案内所');
+ const networkTasks=new Map([
+   ['mext-jhs-d-2-a','作品内のメッセージと端末間の質問・返信の違いを示す。'],
+   ['mext-jhs-d-2-i','案内を変更し、表示更新と切断後の再接続を相互に確認する。'],
+   ['mext-i-4-a-1','Webページの読込とWebRTCの通信経路を区別し、相手を確認する理由を述べる。'],
+   ['mext-i-4-i-1','校内LANの制約を調べ、ペアの接続方法と代替手順を選ぶ。'],
+   ['mext-ii-4-a-1','質問を表すデータと接続情報を区別し、公開する範囲を決める。'],
+   ['mext-ii-4-i-2','来場者と案内係に機能を分け、受信条件と待ち状態を照合する。'],
+   ['j17.NC.introduction.outcome2','パケット、アドレス、経路を通信図に書き込む。'],
+   ['j17.NC.networked-applications.outcome1','教材のホスト名とIPアドレスを区別し、DNSの役割を説明する。'],
+   ['j17.IAS.principles-of-secure-design.outcome1','カメラ・マイクの権限が不要な理由を述べる。分離の設計は別課題。'],
+   ['j17.IAS.principles-of-secure-design.outcome2','未定義の入力や待機していない応答を拒否する理由を説明する。']
+ ]);
  const practice=new Map([
+   ...['events/events-message','events/events-guard','events/events-ownership'].map(k=>[k,network]),
    ...['state-design/state-design-model','state-design/state-design-reset'].map(k=>[k,digital]),
    ...['state-design/state-design-lists','functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
    ...['remix/remix-permission','kamishibai-authoring/kamishibai-authoring-navigate',
@@ -71,6 +85,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (networkTasks.has(i.id)?'<p>'+network+'　'+esc(networkTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (digitalTasks.has(i.id)?'<p>'+digital+'　'+esc(digitalTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
  const path=p=>{
@@ -91,7 +106,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
