@@ -25,6 +25,12 @@ def choice(values):
     return {"enum": values.split()}
 
 
+# Only the task design belongs in this public dataset. No submission fields.
+activity = obj("id version anchor type artifact condition", id=ID, anchor=ID,
+               version={"type":"integer", "minimum":1},
+               type=choice("single multiple order number task"),
+               artifact=STR, condition=STR, gap=STR)
+
 identity = dict(id=ID, aliases=many(ID), retired={"type": "boolean"})
 types = {
     "standards": obj("id version title url", **identity, version=STR, title=STR, url=URL),
@@ -38,7 +44,7 @@ types = {
                    environment=STR, requires=many(STR), notes=STR),
     "mappings": obj("lesson item version status level", lesson=STR, item=ID, version=STR,
                     status=choice("unknown gap partial reviewed na"), level=LEVEL,
-                    evidence=URL, sha=SHA, reason=STR),
+                    evidence=URL, sha=SHA, reason=STR, assessments=many(activity, 1)),
     "paths": obj("id title stage lessons", **identity, title=STR,
                  stage=choice("L0 L1 L2 L3 L4"), lessons=many(STR, 1))
 }
@@ -119,6 +125,7 @@ def compile_data(parts):
             if len(set(path['lessons'])) != len(path['lessons']):
                 raise ValueError('duplicate path step: ' + path['id'])
     seen = set()
+    definitions = {}
     for m in data['mappings']:
         item = ref('items', m['item'])
         m['item'], m['lesson'] = item['id'], lesson(m['lesson'])
@@ -129,6 +136,24 @@ def compile_data(parts):
         sha = ref('courses', m['lesson'].split('/')[0])['sha']
         if m.get('sha', sha) != sha:
             raise ValueError(f'stale evidence: {pair}')
+        if 'assessments' in m:
+            course = ref('courses', m['lesson'].split('/')[0])
+            prefix = f"{course['repo']}/blob/{sha}/story/"
+            if m['status'] not in ('partial', 'reviewed') or not m.get('evidence', '').startswith(prefix):
+                raise ValueError(f'unpinned activity evidence: {pair}')
+            ids = set()
+            for a in m['assessments']:
+                key = m['lesson'], a['id']
+                definition = a['version'], a['anchor'], a['type']
+                if key in ids or definitions.setdefault(key, definition) != definition:
+                    raise ValueError(f'duplicate or inconsistent activity: {key}')
+                ids.add(key)
+                if m['status'] == 'partial' and not a.get('gap'):
+                    raise ValueError(f'missing activity gap: {key}')
+                if m['status'] == 'reviewed' and a.get('gap'):
+                    raise ValueError(f'unresolved activity gap: {key}')
+            if m['level'] >= 2 and all(a['type'] in ('single','multiple','order') for a in m['assessments']):
+                raise ValueError(f'selection alone cannot demonstrate implementation: {pair}')
         if m['status'] == 'reviewed' and m['level'] < item.get('expected', 0):
             raise ValueError(f'below expected level: {pair}')
         if m['level'] or m['status'] in ('reviewed','partial'):

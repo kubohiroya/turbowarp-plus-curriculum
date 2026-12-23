@@ -76,7 +76,10 @@ async function start(){
  const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+(practice.get(key(l))||'')+'</div>';
  const transfer=l=>l.transfer?'<p><b>応用課題（練習用コピー）</b>　'+esc(l.transfer.task)+'</p><p><b>記録すること</b>　'+esc(l.transfer.record)+'</p>'+link(l.transfer.evidence,'応用課題の出典'):'';
  const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l)+transfer(l);
- const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
+ const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>'+
+   (m.assessments||[]).map(a=>'<section><b>'+link(m.evidence,a.id+' v'+a.version)+'</b>　'+esc(a.anchor)+
+     '<p>実施条件　'+esc(a.condition)+'</p><p>確認する成果　'+esc(a.artifact)+'</p>'+
+     (a.gap?'<p>残る課題　'+esc(a.gap)+'</p>':'')+'</section>').join('');
  const standardLinks=l=>(byLesson.get(key(l))||[]).map(m=>{
    const i=items.get(m.item);
    return '<details><summary>'+esc(label(i))+'</summary>'+esc(i.summary||i.title)+evidence(m)+link(i.url,'原典')+'</details>';

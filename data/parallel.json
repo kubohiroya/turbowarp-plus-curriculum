@@ -159,7 +159,18 @@
       "status": "partial",
       "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255",
       "sha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
-      "reason": "アムダールの法則で理想上限2倍を説明する。 逐次部分が半分の例に限定。実測からの推定は別課題。"
+      "reason": "アムダールの法則で理想上限2倍を説明する。 逐次部分が半分の例に限定。実測からの推定は別課題。",
+      "assessments": [
+        {
+          "id": "u12-practice-0",
+          "version": 1,
+          "anchor": "u12-practice-0",
+          "type": "task",
+          "condition": "同じ入力で1・2・4 Workerを比較する。代替データの分析は実測と区別する。",
+          "artifact": "所要時間の中央値と高速化率、逐次部分が半分の例の上限を説明した記録。",
+          "gap": "別の逐次割合から有限のWorker数での理論時間を自分で予測し、実測との差を考察する。"
+        }
+      ]
     },
     {
       "lesson": "parallel/parallel-13",

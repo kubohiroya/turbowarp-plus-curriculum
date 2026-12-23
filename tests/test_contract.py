@@ -58,3 +58,42 @@ class Contract(unittest.TestCase):
         self.assertEqual(compile_data([x])['mappings'][0]['level'], 1)
         x['mappings'] = []
         self.assertEqual(len(compile_data([x])['items']), 1)
+
+
+class ActivityEvidence(unittest.TestCase):
+    def mapping(self):
+        data = example()
+        row = data['mappings'][0]
+        row.update(level=2, status='partial', evidence='https://example.org/lesson/blob/'+'a'*40+'/story/lesson.yml#L2',
+                   assessments=[dict(id='exercise', version=1, anchor='practice-0', type='task',
+                                     artifact='検査結果', condition='実機', gap='独力での実装')])
+        return data, row, row['assessments'][0]
+
+    def test_evidence_is_additive(self):
+        data, row, activity = self.mapping()
+        self.assertEqual(compile_data([data])['mappings'][0]['assessments'], [activity])
+        row['status'] = 'reviewed'
+        with self.assertRaisesRegex(ValueError, 'unresolved'):
+            compile_data([data])
+        del activity['gap']
+        compile_data([data])
+
+    def test_require_evidence_and_unique_id(self):
+        for change in ('duplicate', 'wrong repo', 'missing gap', 'choice'):
+            data, row, activity = self.mapping()
+            if change == 'duplicate':
+                row['assessments'].append(activity.copy())
+            elif change == 'wrong repo':
+                row['evidence'] = 'https://example.org/unpinned'
+            elif change == 'missing gap':
+                del activity['gap']
+            else:
+                activity['type'] = 'single'
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compile_data([data])
+
+    def test_never_publish_responses(self):
+        data, _, activity = self.mapping()
+        activity['response'] = 'private'
+        with self.assertRaises(ValidationError):
+            compile_data([data])
