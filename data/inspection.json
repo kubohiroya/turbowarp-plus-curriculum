@@ -3,7 +3,7 @@
   "courses": [
     {
       "id": "template",
-      "title": "プラとモコの観察実習（補助教材）",
+      "title": "プラとモコの観察実習（テンプレートの見本・旧補助教材）",
       "repo": "https://github.com/kubohiroya/turbowarp-plus-guides-template",
       "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd"
     }
@@ -112,8 +112,37 @@
       "id": "array-inspection",
       "title": "配列を観察して探索と整列を説明する",
       "lessons": [
-        "template/binary-search",
-        "template/bubble-sort"
+        "algorithms/binary-search",
+        "algorithms/bubble-sort"
+      ]
+    },
+    {
+      "stage": "L2",
+      "id": "algorithms-foundations",
+      "title": "探索と整列の基礎",
+      "lessons": [
+        "algorithms/algorithm",
+        "algorithms/arrays",
+        "algorithms/linear-search",
+        "algorithms/binary-search",
+        "algorithms/bubble-sort"
+      ]
+    },
+    {
+      "stage": "L4",
+      "id": "algorithms-structures",
+      "title": "データ構造から探索設計と計算量へ",
+      "lessons": [
+        "algorithms/stack",
+        "algorithms/queue",
+        "algorithms/linked-list",
+        "algorithms/tree",
+        "algorithms/heap",
+        "algorithms/recursion",
+        "algorithms/graph",
+        "algorithms/graph-search",
+        "algorithms/merge-sort",
+        "algorithms/complexity"
       ]
     }
   ]

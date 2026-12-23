@@ -10,6 +10,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual({c['id']: c['sha'] for c in DATA['courses']}, REVISIONS)
         counts = Counter(x['course'] for x in DATA['lessons'])
         self.assertEqual(counts.pop('parallel'), 15)
+        self.assertEqual(counts.pop('algorithms'), 15)
         self.assertEqual((len(counts), sum(counts.values())), (14, 181))
         self.assertEqual(counts['intro'], 56)
         self.assertEqual(counts['git'], 25)
