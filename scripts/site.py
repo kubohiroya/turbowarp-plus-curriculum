@@ -5,13 +5,15 @@ from collections import Counter
 from urllib.parse import quote
 if __package__:
     from .course_paths import read_overview
+    from .development import development
     from .audit import export
-    from .school import export_school
+    from .school import export_school, write_rows
     from .build import ROOT, compile_data, read_parts, encode
 else:
     from course_paths import read_overview
+    from development import development
     from audit import export
-    from school import export_school
+    from school import export_school, write_rows
     from build import ROOT, compile_data, read_parts, encode
 
 BASE = 'https://kubohiroya.github.io/'
@@ -57,7 +59,8 @@ def publish(data, dest):
     target.mkdir(parents=True, exist_ok=True)
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
     (target / 'course-paths.json').write_text(encode(read_overview(data['courses'])), encoding='utf-8')
-    export(data, target)
+    audit = export(data, target)
+    write_rows(development(data, audit), target, "development")
     export_school(data, target)
     for src in (ROOT/'web').iterdir():
         shutil.copyfile(src, dest/src.name)
