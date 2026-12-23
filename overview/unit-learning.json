@@ -1,371 +1,3657 @@
 {
   "schema": 1,
   "skills": {
-    "open": {"ja": "作品を開いて実行・停止する", "en": "Open, run and stop a project"},
-    "edit": {"ja": "ブロックや数値・文字を変更する", "en": "Edit blocks, numbers or text"},
-    "save": {"ja": "作品の保存・コピー", "en": "Save and copy a project"},
-    "sprite": {"ja": "スプライトとステージの区別", "en": "Sprites and stage"},
-    "flow": {"ja": "順次・条件分岐・繰り返し", "en": "Sequence, conditions and loops"},
-    "variable": {"ja": "変数と値の更新", "en": "Variables and value updates"},
-    "scope": {"ja": "変数の共有範囲・初期化", "en": "Variable scope and initialization"},
-    "list": {"ja": "リストの順番・添字・件数", "en": "List order, index and length"},
-    "event": {"ja": "イベントとメッセージ", "en": "Events and messages"},
-    "concurrent": {"ja": "並行実行・待機・競合", "en": "Concurrent execution, waiting and races"},
-    "function": {"ja": "定義ブロック・呼び出し", "en": "Custom blocks and calls"},
-    "argument": {"ja": "引数・結果の受け渡し", "en": "Arguments and results"},
-    "responsibility": {"ja": "処理の分割・責務・依存", "en": "Decomposition, responsibilities and dependencies"},
-    "contract": {"ja": "入力・出力・境界の約束", "en": "Input/output and boundary contracts"},
-    "test": {"ja": "予想・実測・再現・テスト", "en": "Prediction, measurement, reproduction and tests"},
-    "debug": {"ja": "原因の探索と最小修正", "en": "Locate a cause and make a minimal fix"},
-    "measure": {"ja": "回数・時間・性能の比較", "en": "Compare counts, timing and performance"},
-    "search-sort": {"ja": "探索・整列の考え方", "en": "Search and sorting"},
-    "structure": {"ja": "データ構造と不変条件", "en": "Data structures and invariants"},
-    "graph": {"ja": "頂点・辺・探索経路", "en": "Vertices, edges and traversal"},
-    "arithmetic": {"ja": "四則演算・大小比較", "en": "Arithmetic and comparisons"},
-    "asset": {"ja": "コスチューム・背景・音・素材", "en": "Costumes, backdrops, sound and assets"},
-    "credit": {"ja": "出典・利用条件・許諾", "en": "Attribution, usage terms and permission"},
-    "folder": {"ja": "作品フォルダとファイル", "en": "Project folders and files"},
-    "history": {"ja": "コミット・履歴・復元", "en": "Commits, history and restoration"},
-    "diff": {"ja": "変更差分を読んで比較する", "en": "Read and compare changes"},
-    "branch": {"ja": "ブランチ・マージ・競合", "en": "Branches, merges and conflicts"},
-    "remote": {"ja": "ローカルと共有先・同期", "en": "Local/remote repositories and synchronization"},
-    "review": {"ja": "PR・レビュー・検査", "en": "Pull requests, review and checks"},
-    "collab": {"ja": "目的・担当・説明・引き継ぎ", "en": "Goals, roles, explanation and handoff"},
-    "observe": {"ja": "利用者の観察と問い", "en": "Observe users and ask questions"},
-    "story": {"ja": "場面・セリフ・台本", "en": "Scenes, dialogue and scripts"},
-    "dsl": {"ja": "紙芝居のブロック台本", "en": "Kamishibai block scripts"},
-    "publish": {"ja": "配布形式・版・受け手の環境", "en": "Distribution format, version and recipients"},
-    "spec": {"ja": "要求・完成条件・変更範囲", "en": "Requirements, acceptance criteria and scope"},
-    "privacy": {"ja": "権限・秘密・外部送信の確認", "en": "Permissions, secrets and external data"},
-    "javascript": {"ja": "JavaScriptの構文・関数・オブジェクト（自作時）", "en": "JavaScript syntax, functions and objects (for original implementation)"},
-    "async": {"ja": "依頼と完了・非同期の結果", "en": "Requests, completion and async results"},
-    "partition": {"ja": "範囲の分割・集約", "en": "Partition and aggregate ranges"}
+    "open": {
+      "ja": "作品を開いて実行・停止する",
+      "en": "Open, run and stop a project"
+    },
+    "edit": {
+      "ja": "ブロックや数値・文字を変更する",
+      "en": "Edit blocks, numbers or text"
+    },
+    "save": {
+      "ja": "作品の保存・コピー",
+      "en": "Save and copy a project"
+    },
+    "sprite": {
+      "ja": "スプライトとステージの区別",
+      "en": "Sprites and stage"
+    },
+    "flow": {
+      "ja": "順次・条件分岐・繰り返し",
+      "en": "Sequence, conditions and loops"
+    },
+    "variable": {
+      "ja": "変数と値の更新",
+      "en": "Variables and value updates"
+    },
+    "scope": {
+      "ja": "変数の共有範囲・初期化",
+      "en": "Variable scope and initialization"
+    },
+    "list": {
+      "ja": "リストの順番・添字・件数",
+      "en": "List order, index and length"
+    },
+    "event": {
+      "ja": "イベントとメッセージ",
+      "en": "Events and messages"
+    },
+    "concurrent": {
+      "ja": "並行実行・待機・競合",
+      "en": "Concurrent execution, waiting and races"
+    },
+    "function": {
+      "ja": "定義ブロック・呼び出し",
+      "en": "Custom blocks and calls"
+    },
+    "argument": {
+      "ja": "引数・結果の受け渡し",
+      "en": "Arguments and results"
+    },
+    "responsibility": {
+      "ja": "処理の分割・責務・依存",
+      "en": "Decomposition, responsibilities and dependencies"
+    },
+    "contract": {
+      "ja": "入力・出力・境界の約束",
+      "en": "Input/output and boundary contracts"
+    },
+    "test": {
+      "ja": "予想・実測・再現・テスト",
+      "en": "Prediction, measurement, reproduction and tests"
+    },
+    "debug": {
+      "ja": "原因の探索と最小修正",
+      "en": "Locate a cause and make a minimal fix"
+    },
+    "measure": {
+      "ja": "回数・時間・性能の比較",
+      "en": "Compare counts, timing and performance"
+    },
+    "search-sort": {
+      "ja": "探索・整列の考え方",
+      "en": "Search and sorting"
+    },
+    "structure": {
+      "ja": "データ構造と不変条件",
+      "en": "Data structures and invariants"
+    },
+    "graph": {
+      "ja": "頂点・辺・探索経路",
+      "en": "Vertices, edges and traversal"
+    },
+    "arithmetic": {
+      "ja": "四則演算・大小比較",
+      "en": "Arithmetic and comparisons"
+    },
+    "asset": {
+      "ja": "コスチューム・背景・音・素材",
+      "en": "Costumes, backdrops, sound and assets"
+    },
+    "credit": {
+      "ja": "出典・利用条件・許諾",
+      "en": "Attribution, usage terms and permission"
+    },
+    "folder": {
+      "ja": "作品フォルダとファイル",
+      "en": "Project folders and files"
+    },
+    "history": {
+      "ja": "コミット・履歴・復元",
+      "en": "Commits, history and restoration"
+    },
+    "diff": {
+      "ja": "変更差分を読んで比較する",
+      "en": "Read and compare changes"
+    },
+    "branch": {
+      "ja": "ブランチ・マージ・競合",
+      "en": "Branches, merges and conflicts"
+    },
+    "remote": {
+      "ja": "ローカルと共有先・同期",
+      "en": "Local/remote repositories and synchronization"
+    },
+    "review": {
+      "ja": "PR・レビュー・検査",
+      "en": "Pull requests, review and checks"
+    },
+    "collab": {
+      "ja": "目的・担当・説明・引き継ぎ",
+      "en": "Goals, roles, explanation and handoff"
+    },
+    "observe": {
+      "ja": "利用者の観察と問い",
+      "en": "Observe users and ask questions"
+    },
+    "story": {
+      "ja": "場面・セリフ・台本",
+      "en": "Scenes, dialogue and scripts"
+    },
+    "dsl": {
+      "ja": "紙芝居のブロック台本",
+      "en": "Kamishibai block scripts"
+    },
+    "publish": {
+      "ja": "配布形式・版・受け手の環境",
+      "en": "Distribution format, version and recipients"
+    },
+    "spec": {
+      "ja": "要求・完成条件・変更範囲",
+      "en": "Requirements, acceptance criteria and scope"
+    },
+    "privacy": {
+      "ja": "権限・秘密・外部送信の確認",
+      "en": "Permissions, secrets and external data"
+    },
+    "javascript": {
+      "ja": "JavaScriptの構文・関数・オブジェクト（自作時）",
+      "en": "JavaScript syntax, functions and objects (for original implementation)"
+    },
+    "async": {
+      "ja": "依頼と完了・非同期の結果",
+      "en": "Requests, completion and async results"
+    },
+    "partition": {
+      "ja": "範囲の分割・集約",
+      "en": "Partition and aggregate ranges"
+    }
   },
   "environments": {
-    "editor": {"ja": "Plus Editor（練習用作品）", "en": "Plus Editor (practice project)"},
-    "folder": {"ja": "作品フォルダを扱える環境", "en": "Project folder access"},
-    "github": {"ja": "GitHub認証・許可された練習先（実操作時）", "en": "GitHub authentication and authorized practice repository (live use)"},
-    "ai": {"ja": "許可済みAI・外部送信条件（実AI利用時）", "en": "Authorized AI and data-sharing conditions (live AI)"},
-    "local-ai": {"ja": "ローカルAIツール・作業フォルダ（実AI利用時）", "en": "Local AI tool and working folder (live AI)"},
-    "partner": {"ja": "協力者（実際の共同作業・利用者観察時）", "en": "Partner (live collaboration or user observation)"},
-    "inspector": {"ja": "観察パネル（手動・紙の代替可）", "en": "Inspector (manual or paper alternative)"},
-    "extension": {"ja": "機能拡張を実行できる環境", "en": "Extension-capable environment"},
-    "worker": {"ja": "Web Worker対応ブラウザー", "en": "Web Worker-capable browser"},
-    "wasm": {"ja": "WebAssembly対応環境", "en": "WebAssembly-capable environment"},
-    "gpu": {"ja": "WebGPU対応端末・ブラウザー", "en": "WebGPU-capable device and browser"},
-    "camera": {"ja": "カメラ・ポーズ認識（使う場合）", "en": "Camera and pose recognition (if used)"},
-    "js": {"ja": "JavaScriptを編集・実行できる環境（自作時）", "en": "JavaScript editing/runtime (for original implementation)"}
+    "editor": {
+      "ja": "Plus Editor（練習用作品）",
+      "en": "Plus Editor (practice project)"
+    },
+    "folder": {
+      "ja": "作品フォルダを扱える環境",
+      "en": "Project folder access"
+    },
+    "github": {
+      "ja": "GitHub認証・許可された練習先（実操作時）",
+      "en": "GitHub authentication and authorized practice repository (live use)"
+    },
+    "ai": {
+      "ja": "許可済みAI・外部送信条件（実AI利用時）",
+      "en": "Authorized AI and data-sharing conditions (live AI)"
+    },
+    "local-ai": {
+      "ja": "ローカルAIツール・作業フォルダ（実AI利用時）",
+      "en": "Local AI tool and working folder (live AI)"
+    },
+    "partner": {
+      "ja": "協力者（実際の共同作業・利用者観察時）",
+      "en": "Partner (live collaboration or user observation)"
+    },
+    "inspector": {
+      "ja": "観察パネル（手動・紙の代替可）",
+      "en": "Inspector (manual or paper alternative)"
+    },
+    "extension": {
+      "ja": "機能拡張を実行できる環境",
+      "en": "Extension-capable environment"
+    },
+    "worker": {
+      "ja": "Web Worker対応ブラウザー",
+      "en": "Web Worker-capable browser"
+    },
+    "wasm": {
+      "ja": "WebAssembly対応環境",
+      "en": "WebAssembly-capable environment"
+    },
+    "gpu": {
+      "ja": "WebGPU対応端末・ブラウザー",
+      "en": "WebGPU-capable device and browser"
+    },
+    "camera": {
+      "ja": "カメラ・ポーズ認識（使う場合）",
+      "en": "Camera and pose recognition (if used)"
+    },
+    "js": {
+      "ja": "JavaScriptを編集・実行できる環境（自作時）",
+      "en": "JavaScript editing/runtime (for original implementation)"
+    }
   },
   "courses": {
     "algorithms": {
       "sourceSha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
       "units": {
-        "algorithm": {"stage": "foundation", "priorSkills": ["flow", "variable", "arithmetic"], "environments": ["editor"], "recommendedUnits": []},
-        "arrays": {"stage": "foundation", "priorSkills": ["variable", "flow"], "environments": ["editor"], "recommendedUnits": []},
-        "linear-search": {"stage": "foundation", "priorSkills": ["flow", "list", "variable", "arithmetic"], "environments": ["editor"], "recommendedUnits": []},
-        "binary-search": {"stage": "intermediate", "priorSkills": ["list", "flow", "arithmetic", "search-sort"], "environments": ["editor", "inspector"], "recommendedUnits": ["arrays", "linear-search"]},
-        "bubble-sort": {"stage": "intermediate", "priorSkills": ["list", "flow", "arithmetic"], "environments": ["editor", "inspector"], "recommendedUnits": ["arrays", "linear-search"]},
-        "stack": {"stage": "intermediate", "priorSkills": ["list", "variable", "scope"], "environments": ["editor"], "recommendedUnits": ["arrays"]},
-        "queue": {"stage": "intermediate", "priorSkills": ["list", "variable", "scope", "arithmetic"], "environments": ["editor"], "recommendedUnits": ["arrays"]},
-        "linked-list": {"stage": "intermediate", "priorSkills": ["list", "variable", "flow"], "environments": ["editor"], "recommendedUnits": ["arrays"]},
-        "tree": {"stage": "intermediate", "priorSkills": ["list", "search-sort", "flow", "arithmetic"], "environments": ["editor"], "recommendedUnits": ["binary-search", "linked-list"]},
-        "heap": {"stage": "intermediate", "priorSkills": ["list", "arithmetic", "flow", "structure"], "environments": ["editor"], "recommendedUnits": ["arrays", "tree"]},
-        "recursion": {"stage": "advanced", "priorSkills": ["function", "argument", "flow", "list"], "environments": ["editor"], "recommendedUnits": ["stack"]},
-        "graph": {"stage": "intermediate", "priorSkills": ["list", "structure"], "environments": ["editor"], "recommendedUnits": ["arrays"]},
-        "graph-search": {"stage": "advanced", "priorSkills": ["graph", "structure", "flow"], "environments": ["editor"], "recommendedUnits": ["stack", "queue", "graph"]},
-        "merge-sort": {"stage": "advanced", "priorSkills": ["list", "search-sort", "flow", "measure"], "environments": ["editor"], "recommendedUnits": ["bubble-sort"]},
-        "complexity": {"stage": "advanced", "priorSkills": ["search-sort", "arithmetic", "measure"], "environments": ["editor"], "recommendedUnits": ["linear-search", "binary-search", "bubble-sort", "merge-sort"]}
+        "algorithm": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "variable",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "arrays": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "linear-search": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "list",
+            "variable",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "binary-search": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "flow",
+            "arithmetic",
+            "search-sort"
+          ],
+          "environments": [
+            "editor",
+            "inspector"
+          ],
+          "recommendedUnits": [
+            "arrays",
+            "linear-search"
+          ]
+        },
+        "bubble-sort": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "flow",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "inspector"
+          ],
+          "recommendedUnits": [
+            "arrays",
+            "linear-search"
+          ]
+        },
+        "stack": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "variable",
+            "scope"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "arrays"
+          ]
+        },
+        "queue": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "variable",
+            "scope",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "arrays"
+          ]
+        },
+        "linked-list": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "variable",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "arrays"
+          ]
+        },
+        "tree": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "search-sort",
+            "flow",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "binary-search",
+            "linked-list"
+          ]
+        },
+        "heap": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "arithmetic",
+            "flow",
+            "structure"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "arrays",
+            "tree"
+          ]
+        },
+        "recursion": {
+          "stage": "advanced",
+          "priorSkills": [
+            "function",
+            "argument",
+            "flow",
+            "list"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "stack"
+          ]
+        },
+        "graph": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "list",
+            "structure"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "arrays"
+          ]
+        },
+        "graph-search": {
+          "stage": "advanced",
+          "priorSkills": [
+            "graph",
+            "structure",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "stack",
+            "queue",
+            "graph"
+          ]
+        },
+        "merge-sort": {
+          "stage": "advanced",
+          "priorSkills": [
+            "list",
+            "search-sort",
+            "flow",
+            "measure"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "bubble-sort"
+          ]
+        },
+        "complexity": {
+          "stage": "advanced",
+          "priorSkills": [
+            "search-sort",
+            "arithmetic",
+            "measure"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "linear-search",
+            "binary-search",
+            "bubble-sort",
+            "merge-sort"
+          ]
+        }
       }
     },
     "component-design": {
       "sourceSha": "65298055021b38c88456df9983f7f84edc18d539",
       "units": {
-        "simplicity": {"stage": "foundation", "priorSkills": ["edit", "arithmetic", "flow"], "environments": ["editor"], "recommendedUnits": []},
-        "responsibility": {"stage": "foundation", "priorSkills": ["variable", "function"], "environments": ["editor"], "recommendedUnits": []},
-        "contract": {"stage": "foundation", "priorSkills": ["function", "argument", "arithmetic"], "environments": ["editor"], "recommendedUnits": []},
-        "local-state": {"stage": "foundation", "priorSkills": ["function", "argument", "scope"], "environments": ["editor"], "recommendedUnits": ["contract"]},
-        "small-test": {"stage": "foundation", "priorSkills": ["contract", "test"], "environments": ["editor"], "recommendedUnits": ["contract"]},
-        "parameter": {"stage": "intermediate", "priorSkills": ["function", "argument", "contract"], "environments": ["editor"], "recommendedUnits": ["contract", "local-state"]},
-        "different-jobs": {"stage": "intermediate", "priorSkills": ["responsibility", "function", "arithmetic"], "environments": ["editor"], "recommendedUnits": ["responsibility", "parameter"]},
-        "needed-only": {"stage": "intermediate", "priorSkills": ["contract", "test", "spec"], "environments": ["editor"], "recommendedUnits": ["contract", "small-test"]},
-        "dependency": {"stage": "intermediate", "priorSkills": ["argument", "scope", "responsibility"], "environments": ["editor"], "recommendedUnits": ["contract", "local-state"]},
-        "replaceable": {"stage": "intermediate", "priorSkills": ["contract", "test"], "environments": ["editor"], "recommendedUnits": ["contract", "small-test"]},
-        "invalid-input": {"stage": "intermediate", "priorSkills": ["contract", "flow", "test", "scope"], "environments": ["editor"], "recommendedUnits": ["contract", "small-test"]},
-        "two-clients": {"stage": "intermediate", "priorSkills": ["contract", "responsibility", "test"], "environments": ["editor"], "recommendedUnits": ["small-test", "replaceable", "invalid-input"]},
-        "instructions": {"stage": "intermediate", "priorSkills": ["contract", "credit", "responsibility"], "environments": ["editor"], "recommendedUnits": ["dependency", "invalid-input"]},
-        "transfer": {"stage": "intermediate", "priorSkills": ["sprite", "save", "function", "responsibility"], "environments": ["editor"], "recommendedUnits": ["dependency", "instructions"]},
-        "capstone": {"stage": "intermediate", "priorSkills": ["contract", "test", "responsibility", "credit"], "environments": ["editor", "partner"], "recommendedUnits": ["parameter", "dependency", "two-clients", "instructions", "transfer"]}
+        "simplicity": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "arithmetic",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "responsibility": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "contract": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "argument",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "local-state": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "argument",
+            "scope"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract"
+          ]
+        },
+        "small-test": {
+          "stage": "foundation",
+          "priorSkills": [
+            "contract",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract"
+          ]
+        },
+        "parameter": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "function",
+            "argument",
+            "contract"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract",
+            "local-state"
+          ]
+        },
+        "different-jobs": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "responsibility",
+            "function",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "responsibility",
+            "parameter"
+          ]
+        },
+        "needed-only": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "test",
+            "spec"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract",
+            "small-test"
+          ]
+        },
+        "dependency": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "argument",
+            "scope",
+            "responsibility"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract",
+            "local-state"
+          ]
+        },
+        "replaceable": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract",
+            "small-test"
+          ]
+        },
+        "invalid-input": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "flow",
+            "test",
+            "scope"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "contract",
+            "small-test"
+          ]
+        },
+        "two-clients": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "responsibility",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "small-test",
+            "replaceable",
+            "invalid-input"
+          ]
+        },
+        "instructions": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "credit",
+            "responsibility"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "dependency",
+            "invalid-input"
+          ]
+        },
+        "transfer": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "sprite",
+            "save",
+            "function",
+            "responsibility"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "dependency",
+            "instructions"
+          ]
+        },
+        "capstone": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "contract",
+            "test",
+            "responsibility",
+            "credit"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "parameter",
+            "dependency",
+            "two-clients",
+            "instructions",
+            "transfer"
+          ]
+        }
       }
     },
     "debugging": {
       "sourceSha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
       "units": {
-        "debugging-reproduce": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "debugging-find": {"stage": "foundation", "priorSkills": ["edit", "variable", "event"], "environments": ["editor"], "recommendedUnits": []},
-        "debugging-pause": {"stage": "foundation", "priorSkills": ["open", "variable", "event"], "environments": ["editor"], "recommendedUnits": []},
-        "debugging-repair": {"stage": "foundation", "priorSkills": ["edit", "test"], "environments": ["editor"], "recommendedUnits": ["debugging-reproduce", "debugging-find"]},
-        "debugging-regression": {"stage": "foundation", "priorSkills": ["test", "debug"], "environments": ["editor"], "recommendedUnits": ["debugging-reproduce", "debugging-repair"]},
-        "debugging-handoff": {"stage": "foundation", "priorSkills": ["debug", "test", "collab"], "environments": ["editor"], "recommendedUnits": ["debugging-repair", "debugging-regression"]}
+        "debugging-reproduce": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "debugging-find": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "variable",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "debugging-pause": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "variable",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "debugging-repair": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "debugging-reproduce",
+            "debugging-find"
+          ]
+        },
+        "debugging-regression": {
+          "stage": "foundation",
+          "priorSkills": [
+            "test",
+            "debug"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "debugging-reproduce",
+            "debugging-repair"
+          ]
+        },
+        "debugging-handoff": {
+          "stage": "foundation",
+          "priorSkills": [
+            "debug",
+            "test",
+            "collab"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "debugging-repair",
+            "debugging-regression"
+          ]
+        }
       }
     },
     "distribution": {
       "sourceSha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
       "units": {
-        "distribution-audience": {"stage": "foundation", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "distribution-format": {"stage": "foundation", "priorSkills": ["save", "asset"], "environments": ["editor"], "recommendedUnits": []},
-        "distribution-version": {"stage": "foundation", "priorSkills": ["save", "test"], "environments": ["editor"], "recommendedUnits": []},
-        "distribution-instructions": {"stage": "foundation", "priorSkills": ["open", "publish"], "environments": ["editor"], "recommendedUnits": []},
-        "distribution-fresh-open": {"stage": "intermediate", "priorSkills": ["save", "test", "publish"], "environments": ["editor"], "recommendedUnits": ["distribution-format", "distribution-version", "distribution-instructions"]},
-        "distribution-showcase": {"stage": "intermediate", "priorSkills": ["test", "observe", "publish"], "environments": ["editor", "partner"], "recommendedUnits": ["distribution-instructions", "distribution-fresh-open"]}
+        "distribution-audience": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "distribution-format": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "distribution-version": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "distribution-instructions": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "publish"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "distribution-fresh-open": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "save",
+            "test",
+            "publish"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "distribution-format",
+            "distribution-version",
+            "distribution-instructions"
+          ]
+        },
+        "distribution-showcase": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "test",
+            "observe",
+            "publish"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "distribution-instructions",
+            "distribution-fresh-open"
+          ]
+        }
       }
     },
     "events": {
       "sourceSha": "a5aebf24d1829498bf6ffb523d3bad776f45dadf",
       "units": {
-        "events-entry": {"stage": "foundation", "priorSkills": ["open", "sprite"], "environments": ["editor"], "recommendedUnits": []},
-        "events-message": {"stage": "foundation", "priorSkills": ["event", "sprite"], "environments": ["editor"], "recommendedUnits": ["events-entry"]},
-        "events-parallel": {"stage": "foundation", "priorSkills": ["event", "variable"], "environments": ["editor"], "recommendedUnits": ["events-message"]},
-        "events-race": {"stage": "intermediate", "priorSkills": ["event", "concurrent"], "environments": ["editor"], "recommendedUnits": ["events-parallel"]},
-        "events-guard": {"stage": "intermediate", "priorSkills": ["event", "variable", "scope", "concurrent"], "environments": ["editor"], "recommendedUnits": ["events-race"]},
-        "events-ownership": {"stage": "intermediate", "priorSkills": ["event", "scope", "responsibility"], "environments": ["editor"], "recommendedUnits": ["events-race", "events-guard"]}
+        "events-entry": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "events-message": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "events-entry"
+          ]
+        },
+        "events-parallel": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "variable"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "events-message"
+          ]
+        },
+        "events-race": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "event",
+            "concurrent"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "events-parallel"
+          ]
+        },
+        "events-guard": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "event",
+            "variable",
+            "scope",
+            "concurrent"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "events-race"
+          ]
+        },
+        "events-ownership": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "event",
+            "scope",
+            "responsibility"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "events-race",
+            "events-guard"
+          ]
+        }
       }
     },
     "extension-authoring": {
       "sourceSha": "4aee184420c412403380e64e420e3e6e1d8811c2",
       "units": {
-        "extension-authoring-first": {"stage": "intermediate", "priorSkills": ["open", "function"], "environments": ["editor", "extension"], "recommendedUnits": []},
-        "extension-authoring-contract": {"stage": "intermediate", "priorSkills": ["function", "javascript"], "environments": ["editor", "extension", "js"], "recommendedUnits": ["extension-authoring-first"]},
-        "extension-authoring-arguments": {"stage": "intermediate", "priorSkills": ["argument", "contract", "javascript"], "environments": ["editor", "extension", "js"], "recommendedUnits": ["extension-authoring-contract"]},
-        "extension-authoring-state": {"stage": "advanced", "priorSkills": ["variable", "scope", "javascript"], "environments": ["editor", "extension", "js"], "recommendedUnits": ["extension-authoring-arguments"]},
-        "extension-authoring-async": {"stage": "advanced", "priorSkills": ["async", "javascript", "event"], "environments": ["editor", "extension", "js"], "recommendedUnits": ["extension-authoring-contract", "extension-authoring-arguments"]},
-        "extension-authoring-share": {"stage": "advanced", "priorSkills": ["test", "contract", "privacy", "credit", "publish"], "environments": ["editor", "extension", "js"], "recommendedUnits": ["extension-authoring-contract", "extension-authoring-arguments", "extension-authoring-state", "extension-authoring-async"]}
+        "extension-authoring-first": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "open",
+            "function"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": []
+        },
+        "extension-authoring-contract": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "function",
+            "javascript"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "js"
+          ],
+          "recommendedUnits": [
+            "extension-authoring-first"
+          ]
+        },
+        "extension-authoring-arguments": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "argument",
+            "contract",
+            "javascript"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "js"
+          ],
+          "recommendedUnits": [
+            "extension-authoring-contract"
+          ]
+        },
+        "extension-authoring-state": {
+          "stage": "advanced",
+          "priorSkills": [
+            "variable",
+            "scope",
+            "javascript"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "js"
+          ],
+          "recommendedUnits": [
+            "extension-authoring-arguments"
+          ]
+        },
+        "extension-authoring-async": {
+          "stage": "advanced",
+          "priorSkills": [
+            "async",
+            "javascript",
+            "event"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "js"
+          ],
+          "recommendedUnits": [
+            "extension-authoring-contract",
+            "extension-authoring-arguments"
+          ]
+        },
+        "extension-authoring-share": {
+          "stage": "advanced",
+          "priorSkills": [
+            "test",
+            "contract",
+            "privacy",
+            "credit",
+            "publish"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "js"
+          ],
+          "recommendedUnits": [
+            "extension-authoring-contract",
+            "extension-authoring-arguments",
+            "extension-authoring-state",
+            "extension-authoring-async"
+          ]
+        }
       }
     },
     "functions": {
       "sourceSha": "99fee08873bee7aa422ac2aa4d0064fe9126e4a1",
       "units": {
-        "functions-role": {"stage": "foundation", "priorSkills": ["edit", "flow"], "environments": ["editor"], "recommendedUnits": []},
-        "functions-inputs": {"stage": "foundation", "priorSkills": ["function", "variable", "arithmetic"], "environments": ["editor"], "recommendedUnits": ["functions-role"]},
-        "functions-cohesion": {"stage": "foundation", "priorSkills": ["function", "argument"], "environments": ["editor"], "recommendedUnits": ["functions-role", "functions-inputs"]},
-        "functions-effects": {"stage": "foundation", "priorSkills": ["function", "argument", "variable", "scope"], "environments": ["editor"], "recommendedUnits": ["functions-inputs"]},
-        "functions-testing": {"stage": "intermediate", "priorSkills": ["function", "argument", "test"], "environments": ["editor"], "recommendedUnits": ["functions-inputs"]},
-        "functions-refactor": {"stage": "intermediate", "priorSkills": ["function", "responsibility", "test"], "environments": ["editor"], "recommendedUnits": ["functions-cohesion", "functions-testing"]}
+        "functions-role": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "functions-inputs": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "variable",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "functions-role"
+          ]
+        },
+        "functions-cohesion": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "argument"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "functions-role",
+            "functions-inputs"
+          ]
+        },
+        "functions-effects": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "argument",
+            "variable",
+            "scope"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "functions-inputs"
+          ]
+        },
+        "functions-testing": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "function",
+            "argument",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "functions-inputs"
+          ]
+        },
+        "functions-refactor": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "function",
+            "responsibility",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "functions-cohesion",
+            "functions-testing"
+          ]
+        }
       }
     },
     "git": {
       "sourceSha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
       "units": {
-        "git-repository": {"stage": "foundation", "priorSkills": ["open", "save"], "environments": ["editor", "folder"], "recommendedUnits": []},
-        "git-snapshot": {"stage": "foundation", "priorSkills": ["save", "folder"], "environments": ["editor", "folder"], "recommendedUnits": ["git-repository"]},
-        "git-diff": {"stage": "foundation", "priorSkills": ["edit", "history"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot"]},
-        "git-stage": {"stage": "foundation", "priorSkills": ["diff", "history"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot", "git-diff"]},
-        "git-history": {"stage": "foundation", "priorSkills": ["history", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot", "git-diff"]},
-        "git-history-intro": {"stage": "foundation", "priorSkills": ["history", "save"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot", "git-history"]},
-        "git-recovery": {"stage": "foundation", "priorSkills": ["history", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot", "git-history", "git-history-intro"]},
-        "git-branch": {"stage": "intermediate", "priorSkills": ["history", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["git-snapshot", "git-history"]},
-        "git-merge": {"stage": "intermediate", "priorSkills": ["branch", "history"], "environments": ["editor", "folder"], "recommendedUnits": ["git-branch"]},
-        "git-conflict": {"stage": "intermediate", "priorSkills": ["branch", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["git-branch", "git-merge"]},
-        "git-clone": {"stage": "intermediate", "priorSkills": ["history", "branch", "folder"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-snapshot", "git-branch"]},
-        "git-remote": {"stage": "intermediate", "priorSkills": ["remote", "history"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-clone"]},
-        "git-pr-review": {"stage": "intermediate", "priorSkills": ["diff", "remote", "test"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-clone", "git-remote"]},
-        "git-pr-merge": {"stage": "intermediate", "priorSkills": ["review", "remote", "test"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-pr-review"]},
-        "git-publish-safely": {"stage": "intermediate", "priorSkills": ["remote", "privacy", "credit", "publish"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-remote", "git-pr-merge"]},
-        "git-story-tour": {"stage": "foundation", "priorSkills": ["open", "story"], "environments": ["editor"], "recommendedUnits": []},
-        "git-story-home": {"stage": "intermediate", "priorSkills": ["folder", "history", "remote"], "environments": ["editor", "folder", "github", "partner"], "recommendedUnits": ["git-clone", "git-remote", "git-story-tour"]},
-        "git-story-lines": {"stage": "intermediate", "priorSkills": ["edit", "story", "history"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-story-tour", "git-story-home"]},
-        "git-story-assets": {"stage": "intermediate", "priorSkills": ["asset", "credit", "story", "history"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-story-home"]},
-        "git-story-issues": {"stage": "intermediate", "priorSkills": ["collab", "spec", "review"], "environments": ["editor", "folder", "github", "partner"], "recommendedUnits": ["git-story-home", "git-story-lines", "git-story-assets"]},
-        "git-story-ending": {"stage": "intermediate", "priorSkills": ["story", "branch"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-branch", "git-story-home"]},
-        "git-story-review": {"stage": "intermediate", "priorSkills": ["review", "diff", "test"], "environments": ["editor", "folder", "github", "partner"], "recommendedUnits": ["git-pr-review", "git-story-issues", "git-story-ending"]},
-        "git-story-conflict": {"stage": "intermediate", "priorSkills": ["story", "branch", "diff"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-conflict", "git-story-ending", "git-story-review"]},
-        "git-story-checks": {"stage": "intermediate", "priorSkills": ["review", "debug", "test"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-story-review"]},
-        "git-story-publish": {"stage": "intermediate", "priorSkills": ["review", "publish", "privacy", "credit"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["git-publish-safely", "git-story-review", "git-story-checks"]}
+        "git-repository": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "save"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": []
+        },
+        "git-snapshot": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "folder"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-repository"
+          ]
+        },
+        "git-diff": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot"
+          ]
+        },
+        "git-stage": {
+          "stage": "foundation",
+          "priorSkills": [
+            "diff",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-diff"
+          ]
+        },
+        "git-history": {
+          "stage": "foundation",
+          "priorSkills": [
+            "history",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-diff"
+          ]
+        },
+        "git-history-intro": {
+          "stage": "foundation",
+          "priorSkills": [
+            "history",
+            "save"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-history"
+          ]
+        },
+        "git-recovery": {
+          "stage": "foundation",
+          "priorSkills": [
+            "history",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-history",
+            "git-history-intro"
+          ]
+        },
+        "git-branch": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "history",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-history"
+          ]
+        },
+        "git-merge": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "branch",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-branch"
+          ]
+        },
+        "git-conflict": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "branch",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "git-branch",
+            "git-merge"
+          ]
+        },
+        "git-clone": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "history",
+            "branch",
+            "folder"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-snapshot",
+            "git-branch"
+          ]
+        },
+        "git-remote": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "remote",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-clone"
+          ]
+        },
+        "git-pr-review": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "diff",
+            "remote",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-clone",
+            "git-remote"
+          ]
+        },
+        "git-pr-merge": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "remote",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-pr-review"
+          ]
+        },
+        "git-publish-safely": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "remote",
+            "privacy",
+            "credit",
+            "publish"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-remote",
+            "git-pr-merge"
+          ]
+        },
+        "git-story-tour": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "git-story-home": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "folder",
+            "history",
+            "remote"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "git-clone",
+            "git-remote",
+            "git-story-tour"
+          ]
+        },
+        "git-story-lines": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "edit",
+            "story",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-story-tour",
+            "git-story-home"
+          ]
+        },
+        "git-story-assets": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "asset",
+            "credit",
+            "story",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-story-home"
+          ]
+        },
+        "git-story-issues": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "collab",
+            "spec",
+            "review"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "git-story-home",
+            "git-story-lines",
+            "git-story-assets"
+          ]
+        },
+        "git-story-ending": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "story",
+            "branch"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-branch",
+            "git-story-home"
+          ]
+        },
+        "git-story-review": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "diff",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "git-pr-review",
+            "git-story-issues",
+            "git-story-ending"
+          ]
+        },
+        "git-story-conflict": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "story",
+            "branch",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-conflict",
+            "git-story-ending",
+            "git-story-review"
+          ]
+        },
+        "git-story-checks": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "debug",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-story-review"
+          ]
+        },
+        "git-story-publish": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "publish",
+            "privacy",
+            "credit"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "git-publish-safely",
+            "git-story-review",
+            "git-story-checks"
+          ]
+        }
       }
     },
     "intro": {
       "sourceSha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
       "units": {
-        "chapter_01": {"stage": "beginner", "priorSkills": [], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_02": {"stage": "beginner", "priorSkills": [], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_03": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_04": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_05": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_06": {"stage": "foundation", "priorSkills": ["open", "sprite"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_07": {"stage": "beginner", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_08": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_09": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_10": {"stage": "beginner", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_11": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_12": {"stage": "foundation", "priorSkills": ["edit", "sprite"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_13": {"stage": "foundation", "priorSkills": ["edit", "save", "sprite"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_14": {"stage": "beginner", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_15": {"stage": "beginner", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_16": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_17": {"stage": "foundation", "priorSkills": ["event", "function"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_18": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_19": {"stage": "foundation", "priorSkills": ["function"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_20": {"stage": "foundation", "priorSkills": ["event"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_21": {"stage": "foundation", "priorSkills": ["variable", "list"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_22": {"stage": "foundation", "priorSkills": ["variable", "list"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_23": {"stage": "foundation", "priorSkills": ["variable", "scope"], "environments": ["editor"], "recommendedUnits": []},
-        "keyword-search": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_25": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor"], "recommendedUnits": ["keyword-search"]},
-        "chapter_26": {"stage": "beginner", "priorSkills": ["sprite", "asset"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_27": {"stage": "foundation", "priorSkills": ["asset"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_28": {"stage": "foundation", "priorSkills": ["asset", "save"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_29": {"stage": "foundation", "priorSkills": ["open"], "environments": ["editor", "extension"], "recommendedUnits": []},
-        "chapter_30": {"stage": "foundation", "priorSkills": ["privacy"], "environments": ["editor", "extension"], "recommendedUnits": ["chapter_29"]},
-        "chapter_31": {"stage": "foundation", "priorSkills": ["edit"], "environments": ["editor", "extension"], "recommendedUnits": []},
-        "chapter_32": {"stage": "foundation", "priorSkills": ["edit", "save"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_33": {"stage": "foundation", "priorSkills": ["asset"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_34": {"stage": "foundation", "priorSkills": ["variable", "event"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_35": {"stage": "foundation", "priorSkills": ["open", "edit"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_36": {"stage": "intermediate", "priorSkills": ["test", "debug"], "environments": ["editor"], "recommendedUnits": ["chapter_35"]},
-        "chapter_37": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_38": {"stage": "foundation", "priorSkills": ["save"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_39": {"stage": "beginner", "priorSkills": ["save"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_40": {"stage": "intermediate", "priorSkills": ["save", "asset", "credit"], "environments": ["editor", "extension"], "recommendedUnits": []},
-        "chapter_41": {"stage": "foundation", "priorSkills": ["save", "publish"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_42": {"stage": "beginner", "priorSkills": ["save"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_43": {"stage": "foundation", "priorSkills": ["save"], "environments": ["editor", "folder"], "recommendedUnits": []},
-        "chapter_44": {"stage": "intermediate", "priorSkills": ["folder", "save"], "environments": ["editor", "folder"], "recommendedUnits": ["chapter_43"]},
-        "chapter_45": {"stage": "foundation", "priorSkills": ["folder", "edit"], "environments": ["editor", "folder"], "recommendedUnits": ["chapter_43"]},
-        "chapter_46": {"stage": "foundation", "priorSkills": ["folder", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["chapter_43", "chapter_45"]},
-        "chapter_47": {"stage": "intermediate", "priorSkills": ["history", "diff"], "environments": ["editor", "folder"], "recommendedUnits": ["chapter_46"]},
-        "chapter_48": {"stage": "intermediate", "priorSkills": ["folder", "privacy", "history"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["chapter_43", "chapter_46"]},
-        "chapter_49": {"stage": "intermediate", "priorSkills": ["remote", "history"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["chapter_48"]},
-        "chapter_50": {"stage": "intermediate", "priorSkills": ["remote", "diff", "test"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["chapter_48", "chapter_49"]},
-        "chapter_51": {"stage": "intermediate", "priorSkills": ["review", "test"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["chapter_50"]},
-        "chapter_52": {"stage": "intermediate", "priorSkills": ["history", "publish", "credit"], "environments": ["editor", "folder", "github"], "recommendedUnits": ["chapter_48", "chapter_51"]},
-        "chapter_53": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_54": {"stage": "foundation", "priorSkills": ["open", "event"], "environments": ["editor"], "recommendedUnits": []},
-        "chapter_55": {"stage": "intermediate", "priorSkills": ["spec", "privacy", "folder"], "environments": ["editor", "ai"], "recommendedUnits": ["chapter_43"]},
-        "chapter_56": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []}
+        "chapter_01": {
+          "stage": "beginner",
+          "priorSkills": [],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_02": {
+          "stage": "beginner",
+          "priorSkills": [],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_03": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_04": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_05": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_06": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_07": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_08": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_09": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_10": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_11": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_12": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_13": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "save",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_14": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_15": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_16": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_17": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_18": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_19": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_20": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_21": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "list"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_22": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "list"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_23": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "scope"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "keyword-search": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_25": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "keyword-search"
+          ]
+        },
+        "chapter_26": {
+          "stage": "beginner",
+          "priorSkills": [
+            "sprite",
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_27": {
+          "stage": "foundation",
+          "priorSkills": [
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_28": {
+          "stage": "foundation",
+          "priorSkills": [
+            "asset",
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_29": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_30": {
+          "stage": "foundation",
+          "priorSkills": [
+            "privacy"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": [
+            "chapter_29"
+          ]
+        },
+        "chapter_31": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_32": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_33": {
+          "stage": "foundation",
+          "priorSkills": [
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_34": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_35": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_36": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "test",
+            "debug"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_35"
+          ]
+        },
+        "chapter_37": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_38": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_39": {
+          "stage": "beginner",
+          "priorSkills": [
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_40": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "save",
+            "asset",
+            "credit"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_41": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "publish"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_42": {
+          "stage": "beginner",
+          "priorSkills": [
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_43": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_44": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "folder",
+            "save"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "chapter_43"
+          ]
+        },
+        "chapter_45": {
+          "stage": "foundation",
+          "priorSkills": [
+            "folder",
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "chapter_43"
+          ]
+        },
+        "chapter_46": {
+          "stage": "foundation",
+          "priorSkills": [
+            "folder",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "chapter_43",
+            "chapter_45"
+          ]
+        },
+        "chapter_47": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "history",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "chapter_46"
+          ]
+        },
+        "chapter_48": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "folder",
+            "privacy",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "chapter_43",
+            "chapter_46"
+          ]
+        },
+        "chapter_49": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "remote",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "chapter_48"
+          ]
+        },
+        "chapter_50": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "remote",
+            "diff",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "chapter_48",
+            "chapter_49"
+          ]
+        },
+        "chapter_51": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "chapter_50"
+          ]
+        },
+        "chapter_52": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "history",
+            "publish",
+            "credit"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github"
+          ],
+          "recommendedUnits": [
+            "chapter_48",
+            "chapter_51"
+          ]
+        },
+        "chapter_53": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_54": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_55": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "spec",
+            "privacy",
+            "folder"
+          ],
+          "environments": [
+            "editor",
+            "ai"
+          ],
+          "recommendedUnits": [
+            "chapter_43"
+          ]
+        },
+        "chapter_56": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        }
       }
     },
     "kamishibai-authoring": {
       "sourceSha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
       "units": {
-        "kamishibai-authoring-plan": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "kamishibai-authoring-scene": {"stage": "beginner", "priorSkills": ["story"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-plan"]},
-        "kamishibai-authoring-assets": {"stage": "beginner", "priorSkills": ["asset", "story"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-scene"]},
-        "kamishibai-authoring-navigate": {"stage": "beginner", "priorSkills": ["story"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-plan", "kamishibai-authoring-scene", "kamishibai-authoring-assets"]},
-        "kamishibai-authoring-guide": {"stage": "foundation", "priorSkills": ["story", "event"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-navigate"]},
-        "kamishibai-authoring-finish": {"stage": "beginner", "priorSkills": ["save", "story"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-navigate"]},
-        "block-include": {"stage": "foundation", "priorSkills": ["story", "dsl"], "environments": ["editor"], "recommendedUnits": ["kamishibai-authoring-navigate", "kamishibai-authoring-finish"]},
-        "block-macro": {"stage": "foundation", "priorSkills": ["dsl", "story"], "environments": ["editor"], "recommendedUnits": ["block-include"]},
-        "block-variable": {"stage": "foundation", "priorSkills": ["dsl", "variable"], "environments": ["editor"], "recommendedUnits": ["block-include"]},
-        "block-repeat": {"stage": "foundation", "priorSkills": ["dsl", "variable", "flow"], "environments": ["editor"], "recommendedUnits": ["block-variable"]},
-        "block-click": {"stage": "foundation", "priorSkills": ["story", "dsl"], "environments": ["editor"], "recommendedUnits": ["block-include"]},
-        "block-pose": {"stage": "foundation", "priorSkills": ["dsl", "event"], "environments": ["editor", "camera"], "recommendedUnits": ["block-click"]},
-        "block-condition": {"stage": "foundation", "priorSkills": ["dsl", "variable", "flow"], "environments": ["editor"], "recommendedUnits": ["block-variable"]},
-        "block-choice": {"stage": "foundation", "priorSkills": ["story", "dsl"], "environments": ["editor"], "recommendedUnits": ["block-click"]},
-        "block-memory": {"stage": "intermediate", "priorSkills": ["dsl", "variable", "flow"], "environments": ["editor"], "recommendedUnits": ["block-variable", "block-condition", "block-choice"]},
-        "block-list": {"stage": "foundation", "priorSkills": ["dsl", "list", "story"], "environments": ["editor"], "recommendedUnits": ["block-repeat"]},
-        "block-reader": {"stage": "foundation", "priorSkills": ["dsl", "event", "story"], "environments": ["editor"], "recommendedUnits": ["block-click"]},
-        "block-move": {"stage": "foundation", "priorSkills": ["dsl", "sprite"], "environments": ["editor"], "recommendedUnits": ["block-include"]},
-        "block-sound": {"stage": "foundation", "priorSkills": ["dsl", "asset"], "environments": ["editor"], "recommendedUnits": ["block-include"]},
-        "block-sparkle": {"stage": "foundation", "priorSkills": ["dsl", "flow"], "environments": ["editor"], "recommendedUnits": ["block-repeat"]},
-        "block-signal": {"stage": "intermediate", "priorSkills": ["dsl", "event", "concurrent"], "environments": ["editor"], "recommendedUnits": ["block-click", "block-reader"]},
-        "block-faces": {"stage": "foundation", "priorSkills": ["dsl", "sprite", "asset"], "environments": ["editor"], "recommendedUnits": ["block-move"]},
-        "block-ending": {"stage": "foundation", "priorSkills": ["story", "dsl"], "environments": ["editor"], "recommendedUnits": ["block-choice"]},
-        "block-language": {"stage": "intermediate", "priorSkills": ["story", "dsl"], "environments": ["editor"], "recommendedUnits": ["block-ending"]},
-        "block-finale": {"stage": "intermediate", "priorSkills": ["story", "dsl", "flow", "test", "save"], "environments": ["editor"], "recommendedUnits": ["block-macro", "block-condition", "block-choice", "block-memory", "block-ending"]}
+        "kamishibai-authoring-plan": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "kamishibai-authoring-scene": {
+          "stage": "beginner",
+          "priorSkills": [
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-plan"
+          ]
+        },
+        "kamishibai-authoring-assets": {
+          "stage": "beginner",
+          "priorSkills": [
+            "asset",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-scene"
+          ]
+        },
+        "kamishibai-authoring-navigate": {
+          "stage": "beginner",
+          "priorSkills": [
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-plan",
+            "kamishibai-authoring-scene",
+            "kamishibai-authoring-assets"
+          ]
+        },
+        "kamishibai-authoring-guide": {
+          "stage": "foundation",
+          "priorSkills": [
+            "story",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-navigate"
+          ]
+        },
+        "kamishibai-authoring-finish": {
+          "stage": "beginner",
+          "priorSkills": [
+            "save",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-navigate"
+          ]
+        },
+        "block-include": {
+          "stage": "foundation",
+          "priorSkills": [
+            "story",
+            "dsl"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "kamishibai-authoring-navigate",
+            "kamishibai-authoring-finish"
+          ]
+        },
+        "block-macro": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-include"
+          ]
+        },
+        "block-variable": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "variable"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-include"
+          ]
+        },
+        "block-repeat": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "variable",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-variable"
+          ]
+        },
+        "block-click": {
+          "stage": "foundation",
+          "priorSkills": [
+            "story",
+            "dsl"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-include"
+          ]
+        },
+        "block-pose": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "event"
+          ],
+          "environments": [
+            "editor",
+            "camera"
+          ],
+          "recommendedUnits": [
+            "block-click"
+          ]
+        },
+        "block-condition": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "variable",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-variable"
+          ]
+        },
+        "block-choice": {
+          "stage": "foundation",
+          "priorSkills": [
+            "story",
+            "dsl"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-click"
+          ]
+        },
+        "block-memory": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "dsl",
+            "variable",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-variable",
+            "block-condition",
+            "block-choice"
+          ]
+        },
+        "block-list": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "list",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-repeat"
+          ]
+        },
+        "block-reader": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "event",
+            "story"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-click"
+          ]
+        },
+        "block-move": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-include"
+          ]
+        },
+        "block-sound": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-include"
+          ]
+        },
+        "block-sparkle": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-repeat"
+          ]
+        },
+        "block-signal": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "dsl",
+            "event",
+            "concurrent"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-click",
+            "block-reader"
+          ]
+        },
+        "block-faces": {
+          "stage": "foundation",
+          "priorSkills": [
+            "dsl",
+            "sprite",
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-move"
+          ]
+        },
+        "block-ending": {
+          "stage": "foundation",
+          "priorSkills": [
+            "story",
+            "dsl"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-choice"
+          ]
+        },
+        "block-language": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "story",
+            "dsl"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-ending"
+          ]
+        },
+        "block-finale": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "story",
+            "dsl",
+            "flow",
+            "test",
+            "save"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "block-macro",
+            "block-condition",
+            "block-choice",
+            "block-memory",
+            "block-ending"
+          ]
+        }
       }
     },
     "pair-programming": {
       "sourceSha": "e216b7e64e299777eed02d6601e278e73dda3003",
       "units": {
-        "pair-programming-roles": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor", "partner"], "recommendedUnits": []},
-        "pair-programming-goal": {"stage": "beginner", "priorSkills": ["open", "collab"], "environments": ["editor", "partner"], "recommendedUnits": ["pair-programming-roles"]},
-        "pair-programming-talk-edit": {"stage": "beginner", "priorSkills": ["edit", "collab"], "environments": ["editor", "partner"], "recommendedUnits": ["pair-programming-roles", "pair-programming-goal"]},
-        "pair-programming-switch": {"stage": "intermediate", "priorSkills": ["collab", "history", "branch", "remote"], "environments": ["editor", "folder", "github", "partner"], "recommendedUnits": ["pair-programming-roles", "pair-programming-talk-edit"]},
-        "pair-programming-disagree": {"stage": "foundation", "priorSkills": ["test", "collab"], "environments": ["editor", "partner"], "recommendedUnits": ["pair-programming-goal"]},
-        "pair-programming-handoff": {"stage": "intermediate", "priorSkills": ["collab", "test", "history"], "environments": ["editor", "folder", "github", "partner"], "recommendedUnits": ["pair-programming-talk-edit", "pair-programming-switch", "pair-programming-disagree"]}
+        "pair-programming-roles": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": []
+        },
+        "pair-programming-goal": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open",
+            "collab"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "pair-programming-roles"
+          ]
+        },
+        "pair-programming-talk-edit": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit",
+            "collab"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "pair-programming-roles",
+            "pair-programming-goal"
+          ]
+        },
+        "pair-programming-switch": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "collab",
+            "history",
+            "branch",
+            "remote"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "pair-programming-roles",
+            "pair-programming-talk-edit"
+          ]
+        },
+        "pair-programming-disagree": {
+          "stage": "foundation",
+          "priorSkills": [
+            "test",
+            "collab"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "pair-programming-goal"
+          ]
+        },
+        "pair-programming-handoff": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "collab",
+            "test",
+            "history"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "github",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "pair-programming-talk-edit",
+            "pair-programming-switch",
+            "pair-programming-disagree"
+          ]
+        }
       }
     },
     "parallel": {
       "sourceSha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
       "units": {
-        "parallel-01": {"stage": "foundation", "priorSkills": ["flow", "event"], "environments": ["editor"], "recommendedUnits": []},
-        "parallel-02": {"stage": "intermediate", "priorSkills": ["event", "measure"], "environments": ["editor", "extension"], "recommendedUnits": ["parallel-01"]},
-        "parallel-03": {"stage": "intermediate", "priorSkills": ["flow", "measure"], "environments": ["editor", "extension"], "recommendedUnits": ["parallel-02"]},
-        "parallel-04": {"stage": "intermediate", "priorSkills": ["concurrent", "measure"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-03"]},
-        "parallel-05": {"stage": "intermediate", "priorSkills": ["concurrent", "event"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-04"]},
-        "parallel-06": {"stage": "intermediate", "priorSkills": ["arithmetic", "async", "flow"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-05"]},
-        "parallel-07": {"stage": "intermediate", "priorSkills": ["partition", "measure"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-06"]},
-        "parallel-08": {"stage": "intermediate", "priorSkills": ["partition", "measure"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-07"]},
-        "parallel-09": {"stage": "intermediate", "priorSkills": ["partition", "async", "measure"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-08"]},
-        "parallel-10": {"stage": "intermediate", "priorSkills": ["partition", "arithmetic", "list"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-06", "parallel-09"]},
-        "parallel-11": {"stage": "advanced", "priorSkills": ["measure", "arithmetic", "partition"], "environments": ["editor", "extension", "wasm"], "recommendedUnits": ["parallel-10"]},
-        "parallel-12": {"stage": "advanced", "priorSkills": ["partition", "measure", "arithmetic"], "environments": ["editor", "extension", "worker"], "recommendedUnits": ["parallel-10"]},
-        "parallel-13": {"stage": "advanced", "priorSkills": ["partition", "measure", "arithmetic"], "environments": ["editor", "extension", "gpu"], "recommendedUnits": ["parallel-10"]},
-        "parallel-14": {"stage": "advanced", "priorSkills": ["partition", "measure"], "environments": ["editor", "extension", "gpu"], "recommendedUnits": ["parallel-13"]},
-        "parallel-15": {"stage": "advanced", "priorSkills": ["measure", "partition", "test"], "environments": ["editor", "extension"], "recommendedUnits": ["parallel-10", "parallel-11", "parallel-12", "parallel-13", "parallel-14"]}
+        "parallel-01": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "parallel-02": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "event",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": [
+            "parallel-01"
+          ]
+        },
+        "parallel-03": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "flow",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": [
+            "parallel-02"
+          ]
+        },
+        "parallel-04": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "concurrent",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-03"
+          ]
+        },
+        "parallel-05": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "concurrent",
+            "event"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-04"
+          ]
+        },
+        "parallel-06": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "arithmetic",
+            "async",
+            "flow"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-05"
+          ]
+        },
+        "parallel-07": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "partition",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-06"
+          ]
+        },
+        "parallel-08": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "partition",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-07"
+          ]
+        },
+        "parallel-09": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "partition",
+            "async",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-08"
+          ]
+        },
+        "parallel-10": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "partition",
+            "arithmetic",
+            "list"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-06",
+            "parallel-09"
+          ]
+        },
+        "parallel-11": {
+          "stage": "advanced",
+          "priorSkills": [
+            "measure",
+            "arithmetic",
+            "partition"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "wasm"
+          ],
+          "recommendedUnits": [
+            "parallel-10"
+          ]
+        },
+        "parallel-12": {
+          "stage": "advanced",
+          "priorSkills": [
+            "partition",
+            "measure",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-10"
+          ]
+        },
+        "parallel-13": {
+          "stage": "advanced",
+          "priorSkills": [
+            "partition",
+            "measure",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "gpu"
+          ],
+          "recommendedUnits": [
+            "parallel-10"
+          ]
+        },
+        "parallel-14": {
+          "stage": "advanced",
+          "priorSkills": [
+            "partition",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "gpu"
+          ],
+          "recommendedUnits": [
+            "parallel-13"
+          ]
+        },
+        "parallel-15": {
+          "stage": "advanced",
+          "priorSkills": [
+            "measure",
+            "partition",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": [
+            "parallel-10",
+            "parallel-11",
+            "parallel-12",
+            "parallel-13",
+            "parallel-14"
+          ]
+        }
       }
     },
     "playtesting": {
       "sourceSha": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
       "units": {
-        "playtesting-question": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": []},
-        "playtesting-observe": {"stage": "beginner", "priorSkills": ["observe"], "environments": ["editor", "partner"], "recommendedUnits": ["playtesting-question"]},
-        "playtesting-ask": {"stage": "beginner", "priorSkills": ["observe"], "environments": ["editor", "partner"], "recommendedUnits": ["playtesting-observe"]},
-        "playtesting-change": {"stage": "foundation", "priorSkills": ["edit", "test"], "environments": ["editor"], "recommendedUnits": ["playtesting-question", "playtesting-observe"]},
-        "playtesting-again": {"stage": "intermediate", "priorSkills": ["observe", "test"], "environments": ["editor", "partner"], "recommendedUnits": ["playtesting-observe", "playtesting-change"]},
-        "playtesting-iterate": {"stage": "intermediate", "priorSkills": ["observe", "test", "spec"], "environments": ["editor"], "recommendedUnits": ["playtesting-change", "playtesting-again"]}
+        "playtesting-question": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "playtesting-observe": {
+          "stage": "beginner",
+          "priorSkills": [
+            "observe"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "playtesting-question"
+          ]
+        },
+        "playtesting-ask": {
+          "stage": "beginner",
+          "priorSkills": [
+            "observe"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "playtesting-observe"
+          ]
+        },
+        "playtesting-change": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "playtesting-question",
+            "playtesting-observe"
+          ]
+        },
+        "playtesting-again": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "observe",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": [
+            "playtesting-observe",
+            "playtesting-change"
+          ]
+        },
+        "playtesting-iterate": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "observe",
+            "test",
+            "spec"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "playtesting-change",
+            "playtesting-again"
+          ]
+        }
+      }
+    },
+    "programming-basics": {
+      "sourceSha": "b62b47e7ed054f122d1cccd1242a5deac403aff2",
+      "units": {
+        "first-project": {
+          "stage": "beginner",
+          "priorSkills": [],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "coordinates": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "first-project"
+          ]
+        },
+        "input-events": {
+          "stage": "beginner",
+          "priorSkills": [
+            "sprite",
+            "event",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "first-project",
+            "coordinates"
+          ]
+        },
+        "repeat": {
+          "stage": "beginner",
+          "priorSkills": [
+            "flow",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "first-project",
+            "coordinates"
+          ]
+        },
+        "forever": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "input-events",
+            "repeat"
+          ]
+        },
+        "conditions": {
+          "stage": "foundation",
+          "priorSkills": [
+            "sprite",
+            "event",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "coordinates",
+            "input-events"
+          ]
+        },
+        "variables": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "flow",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "first-project",
+            "input-events"
+          ]
+        },
+        "logic-stop": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "variable",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "repeat",
+            "forever",
+            "conditions",
+            "variables"
+          ]
+        },
+        "messages": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "flow",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "input-events",
+            "conditions"
+          ]
+        },
+        "lists": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "variables"
+          ]
+        },
+        "custom-blocks": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "first-project",
+            "repeat"
+          ]
+        },
+        "arguments": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "custom-blocks"
+          ]
+        },
+        "debug-test": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "variable",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "conditions",
+            "variables",
+            "logic-stop"
+          ]
+        },
+        "plan": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "flow",
+            "variable",
+            "event",
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "input-events",
+            "conditions",
+            "variables",
+            "messages",
+            "custom-blocks"
+          ]
+        },
+        "build": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "flow",
+            "variable",
+            "event",
+            "function",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "plan"
+          ]
+        },
+        "present": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "test",
+            "save",
+            "debug"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "build"
+          ]
+        }
       }
     },
     "refactoring": {
       "sourceSha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
       "units": {
-        "refactoring-baseline": {"stage": "foundation", "priorSkills": ["flow", "test"], "environments": ["editor"], "recommendedUnits": []},
-        "refactoring-rename": {"stage": "foundation", "priorSkills": ["edit", "variable", "event"], "environments": ["editor"], "recommendedUnits": ["refactoring-baseline"]},
-        "refactoring-extract": {"stage": "foundation", "priorSkills": ["function", "test"], "environments": ["editor"], "recommendedUnits": ["refactoring-baseline"]},
-        "refactoring-duplicate": {"stage": "intermediate", "priorSkills": ["function", "responsibility", "test"], "environments": ["editor"], "recommendedUnits": ["refactoring-extract"]},
-        "refactoring-move": {"stage": "intermediate", "priorSkills": ["scope", "responsibility", "variable", "test"], "environments": ["editor"], "recommendedUnits": ["refactoring-baseline", "refactoring-extract"]},
-        "refactoring-steps": {"stage": "intermediate", "priorSkills": ["debug", "test", "diff"], "environments": ["editor"], "recommendedUnits": ["refactoring-baseline", "refactoring-extract", "refactoring-duplicate", "refactoring-move"]}
+        "refactoring-baseline": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "refactoring-rename": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "variable",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "refactoring-baseline"
+          ]
+        },
+        "refactoring-extract": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "refactoring-baseline"
+          ]
+        },
+        "refactoring-duplicate": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "function",
+            "responsibility",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "refactoring-extract"
+          ]
+        },
+        "refactoring-move": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "scope",
+            "responsibility",
+            "variable",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "refactoring-baseline",
+            "refactoring-extract"
+          ]
+        },
+        "refactoring-steps": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "debug",
+            "test",
+            "diff"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "refactoring-baseline",
+            "refactoring-extract",
+            "refactoring-duplicate",
+            "refactoring-move"
+          ]
+        }
       }
     },
     "remix": {
       "sourceSha": "cc67b50997aa23c2b8dd9ea919f6c58f65f7677e",
       "units": {
-        "remix-source": {"stage": "beginner", "priorSkills": ["open", "sprite"], "environments": ["editor"], "recommendedUnits": []},
-        "remix-permission": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor"], "recommendedUnits": ["remix-source"]},
-        "remix-dependencies": {"stage": "foundation", "priorSkills": ["variable", "event", "function", "asset"], "environments": ["editor"], "recommendedUnits": ["remix-source"]},
-        "remix-transfer": {"stage": "foundation", "priorSkills": ["sprite", "save", "responsibility"], "environments": ["editor"], "recommendedUnits": ["remix-dependencies"]},
-        "remix-adapt": {"stage": "foundation", "priorSkills": ["edit", "argument", "test"], "environments": ["editor"], "recommendedUnits": ["remix-transfer"]},
-        "remix-credit": {"stage": "foundation", "priorSkills": ["credit", "asset", "test", "publish"], "environments": ["editor"], "recommendedUnits": ["remix-permission", "remix-transfer", "remix-adapt"]}
+        "remix-source": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "remix-permission": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "remix-source"
+          ]
+        },
+        "remix-dependencies": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "event",
+            "function",
+            "asset"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "remix-source"
+          ]
+        },
+        "remix-transfer": {
+          "stage": "foundation",
+          "priorSkills": [
+            "sprite",
+            "save",
+            "responsibility"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "remix-dependencies"
+          ]
+        },
+        "remix-adapt": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "argument",
+            "test"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "remix-transfer"
+          ]
+        },
+        "remix-credit": {
+          "stage": "foundation",
+          "priorSkills": [
+            "credit",
+            "asset",
+            "test",
+            "publish"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "remix-permission",
+            "remix-transfer",
+            "remix-adapt"
+          ]
+        }
       }
     },
     "state-design": {
       "sourceSha": "64d0e5a0b4e7516ab991c317c288700f23ac49b9",
       "units": {
-        "state-design-model": {"stage": "foundation", "priorSkills": ["open", "variable"], "environments": ["editor"], "recommendedUnits": []},
-        "state-design-scope": {"stage": "foundation", "priorSkills": ["variable", "sprite"], "environments": ["editor"], "recommendedUnits": ["state-design-model"]},
-        "state-design-lists": {"stage": "foundation", "priorSkills": ["variable"], "environments": ["editor"], "recommendedUnits": ["state-design-model"]},
-        "state-design-owners": {"stage": "foundation", "priorSkills": ["variable", "scope", "event"], "environments": ["editor"], "recommendedUnits": ["state-design-model", "state-design-scope"]},
-        "state-design-reset": {"stage": "foundation", "priorSkills": ["variable", "scope", "event"], "environments": ["editor"], "recommendedUnits": ["state-design-model", "state-design-owners"]},
-        "state-design-clones": {"stage": "foundation", "priorSkills": ["variable", "scope", "sprite", "event"], "environments": ["editor"], "recommendedUnits": ["state-design-scope", "state-design-reset"]}
+        "state-design-model": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "variable"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "state-design-scope": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "state-design-model"
+          ]
+        },
+        "state-design-lists": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "state-design-model"
+          ]
+        },
+        "state-design-owners": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "scope",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "state-design-model",
+            "state-design-scope"
+          ]
+        },
+        "state-design-reset": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "scope",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "state-design-model",
+            "state-design-owners"
+          ]
+        },
+        "state-design-clones": {
+          "stage": "foundation",
+          "priorSkills": [
+            "variable",
+            "scope",
+            "sprite",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "state-design-scope",
+            "state-design-reset"
+          ]
+        }
       }
     },
     "vibe-coding": {
       "sourceSha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
       "units": {
-        "vibe-intro": {"stage": "beginner", "priorSkills": ["open"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": []},
-        "vibe-first-request": {"stage": "beginner", "priorSkills": ["edit", "spec"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": []},
-        "vibe-iterate": {"stage": "beginner", "priorSkills": ["test", "spec"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-first-request"]},
-        "vibe-project-folder": {"stage": "foundation", "priorSkills": ["save", "folder"], "environments": ["editor", "folder", "local-ai", "ai"], "recommendedUnits": ["vibe-iterate"]},
-        "vibe-prompt": {"stage": "foundation", "priorSkills": ["spec", "test"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-first-request", "vibe-iterate"]},
-        "vibe-spec": {"stage": "intermediate", "priorSkills": ["variable", "spec", "test"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-prompt"]},
-        "vibe-decompose": {"stage": "intermediate", "priorSkills": ["responsibility", "spec"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-spec"]},
-        "vibe-rules": {"stage": "intermediate", "priorSkills": ["privacy", "spec"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-prompt", "vibe-decompose"]},
-        "vibe-review-diff": {"stage": "intermediate", "priorSkills": ["diff", "test"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-project-folder"]},
-        "vibe-testing": {"stage": "intermediate", "priorSkills": ["test", "contract"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-spec", "vibe-review-diff"]},
-        "vibe-restore": {"stage": "intermediate", "priorSkills": ["history", "diff"], "environments": ["editor", "folder", "ai", "local-ai"], "recommendedUnits": ["vibe-project-folder", "vibe-review-diff"]},
-        "vibe-debug": {"stage": "intermediate", "priorSkills": ["debug", "test", "spec"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-testing"]},
-        "vibe-alternatives": {"stage": "intermediate", "priorSkills": ["branch", "test", "measure"], "environments": ["editor", "folder", "ai", "local-ai"], "recommendedUnits": ["vibe-testing", "vibe-restore"]},
-        "vibe-pr-review": {"stage": "intermediate", "priorSkills": ["review", "diff", "test", "privacy"], "environments": ["editor", "github", "ai", "local-ai"], "recommendedUnits": ["vibe-decompose", "vibe-review-diff", "vibe-testing"]},
-        "vibe-showcase": {"stage": "intermediate", "priorSkills": ["spec", "publish", "test", "credit"], "environments": ["editor", "ai", "local-ai"], "recommendedUnits": ["vibe-spec", "vibe-rules", "vibe-testing", "vibe-pr-review"]}
+        "vibe-intro": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": []
+        },
+        "vibe-first-request": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit",
+            "spec"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": []
+        },
+        "vibe-iterate": {
+          "stage": "beginner",
+          "priorSkills": [
+            "test",
+            "spec"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-first-request"
+          ]
+        },
+        "vibe-project-folder": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "folder"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "local-ai",
+            "ai"
+          ],
+          "recommendedUnits": [
+            "vibe-iterate"
+          ]
+        },
+        "vibe-prompt": {
+          "stage": "foundation",
+          "priorSkills": [
+            "spec",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-first-request",
+            "vibe-iterate"
+          ]
+        },
+        "vibe-spec": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "variable",
+            "spec",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-prompt"
+          ]
+        },
+        "vibe-decompose": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "responsibility",
+            "spec"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-spec"
+          ]
+        },
+        "vibe-rules": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "privacy",
+            "spec"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-prompt",
+            "vibe-decompose"
+          ]
+        },
+        "vibe-review-diff": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "diff",
+            "test"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-project-folder"
+          ]
+        },
+        "vibe-testing": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "test",
+            "contract"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-spec",
+            "vibe-review-diff"
+          ]
+        },
+        "vibe-restore": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "history",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-project-folder",
+            "vibe-review-diff"
+          ]
+        },
+        "vibe-debug": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "debug",
+            "test",
+            "spec"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-testing"
+          ]
+        },
+        "vibe-alternatives": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "branch",
+            "test",
+            "measure"
+          ],
+          "environments": [
+            "editor",
+            "folder",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-testing",
+            "vibe-restore"
+          ]
+        },
+        "vibe-pr-review": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "review",
+            "diff",
+            "test",
+            "privacy"
+          ],
+          "environments": [
+            "editor",
+            "github",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-decompose",
+            "vibe-review-diff",
+            "vibe-testing"
+          ]
+        },
+        "vibe-showcase": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "spec",
+            "publish",
+            "test",
+            "credit"
+          ],
+          "environments": [
+            "editor",
+            "ai",
+            "local-ai"
+          ],
+          "recommendedUnits": [
+            "vibe-spec",
+            "vibe-rules",
+            "vibe-testing",
+            "vibe-pr-review"
+          ]
+        }
       }
     }
   }
