@@ -6,7 +6,7 @@ from unittest import TestCase
 from graphlib import CycleError
 
 from scripts.build import ROOT, compile_data, read_parts
-from scripts.course_paths import read_overview, validate_overview, SUPPLEMENTAL
+from scripts.course_paths import read_overview, validate_overview, validate_unit_learning, SUPPLEMENTAL, LEVELS
 from scripts.site import publish
 
 
@@ -15,7 +15,10 @@ class CoursePaths(TestCase):
     def setUpClass(cls):
         cls.data = compile_data(read_parts(ROOT / 'data'))
         cls.courses = cls.data['courses']
-        cls.overview = read_overview(cls.courses, cls.data['lessons'])
+        cls.lessons = cls.data['lessons']
+        cls.overview = read_overview(cls.courses, cls.lessons)
+        cls.source = json.loads((ROOT/'overview/course-paths.json').read_text())
+        cls.metadata = json.loads((ROOT/'overview/unit-learning.json').read_text())
 
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
@@ -23,35 +26,75 @@ class CoursePaths(TestCase):
         self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 2)
         self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
+        self.assertEqual(sum(n.get('units', 0) for n in nodes), 226)
         by_id = {n['id']: n for n in nodes}
-        self.assertEqual(by_id['kamishibai-authoring']['after'], ['intro'])
-        self.assertEqual(by_id['git']['after'], ['intro'])
         self.assertEqual(by_id['programming']['minutes'], 40)
         self.assertEqual(by_id['programming']['path'], 'programming/')
         self.assertEqual(by_id['tekona-workshop']['sourceRepo'], 'turbowarp-kamishibai-samples-tekona')
         self.assertEqual(by_id['tekona-workshop']['path'], 'ws40/')
-        self.assertEqual(by_id['tekona-workshop']['after'], [])
+        self.assertEqual(by_id['tekona-workshop']['recommendations'], [])
         self.assertEqual(by_id['intro']['units'], 56)
-        self.assertEqual(by_id['intro']['after'], ['programming'])
-        self.assertIn('debugging', by_id['vibe-coding']['after'])
-        self.assertIn('git', by_id['vibe-coding']['after'])
-        self.assertIn('events', by_id['parallel']['after'])
-        self.assertEqual(by_id['component-design']['after'], ['state-design','functions','debugging'])
-        self.assertIn('component-design', by_id['refactoring']['after'])
+        self.assertEqual(by_id['intro']['recommendations'], [])
+        self.assertEqual(by_id['kamishibai-authoring']['recommendations'], [])
+        self.assertEqual(by_id['git']['entryLevel'], 'foundation')
+        self.assertEqual(by_id['git']['exitLevel'], 'intermediate')
+        self.assertEqual(by_id['debugging']['entryLevel'], 'beginner')
+        self.assertEqual(by_id['pair-programming']['entryLevel'], 'beginner')
+        self.assertEqual(by_id['parallel']['entryLevel'], 'foundation')
+        self.assertEqual(by_id['parallel']['exitLevel'], 'advanced')
+        for cid in ('pair-programming','parallel','algorithms','vibe-coding','component-design','refactoring'):
+            for edge in by_id[cid]['recommendations']:
+                self.assertTrue(edge['toUnits'])
+        def edges(cid): return {e['from']:e for e in by_id[cid]['recommendations']}
+        self.assertEqual(edges('parallel')['algorithms']['kind'], 'optional')
+        self.assertEqual(edges('parallel')['events']['kind'], 'recommended')
+        self.assertEqual(edges('pair-programming')['git']['kind'], 'optional')
+        self.assertNotIn('component-design', edges('refactoring'))
+        self.assertIn('javascript', by_id['extension-authoring']['unitLearning'][1]['priorSkills'])
+        self.assertEqual(by_id['kamishibai-authoring']['unitLearning'][6]['path'], 'blocks/include.html')
         with TemporaryDirectory() as folder:
             dest = Path(folder)
             publish(deepcopy(self.data), dest)
             self.assertEqual(json.loads((dest/'v1/course-paths.json').read_text()), self.overview)
+            exported=json.loads((dest/'v1/curriculum.json').read_text())
+            self.assertEqual(sum('learning' in l for l in exported['lessons']),226)
+            lookup={(l['course'],l['id']):l for l in exported['lessons']}
+            for node in nodes:
+                for unit in node.get('unitLearning', []):
+                    lesson=lookup[node['id'],unit['id']]
+                    self.assertTrue(lesson['guide'].endswith('/'+unit['path']))
+                    self.assertEqual(lesson['learning']['stage'],unit['stage'])
+                    self.assertEqual(lesson['learning']['priorSkills'],unit['priorSkills'])
+                    self.assertEqual(unit['source'],lesson['url'])
             self.assertIn('../courses.html#recommended-learning-paths', (dest/'index.html').read_text())
 
     def test_rejects_missing_duplicate_unknown_and_cyclic(self):
+        def invalid(d, prior='not-a-course', units=[]):
+            d['groups'][0]['courses'][0]['recommendations'].append(
+                dict(fromUnits=units, toUnits=[], reason={'en':'test','ja':'テスト'},kind='optional', **{'from':prior}))
         for mutate in [
             lambda d: d['groups'][1]['courses'].pop(),
             lambda d: d['groups'][1]['courses'].append(deepcopy(d['groups'][0]['courses'][0])),
-            lambda d: d['groups'][0]['courses'][0]['after'].append('not-a-course'),
-            lambda d: d['groups'][0]['courses'][0]['after'].append('state-design'),
+            invalid,
+            lambda d: invalid(d,'state-design',['state-design-model']),
+            lambda d: d['groups'][1]['courses'][0]['recommendations'][0]['toUnits'].append('not-a-unit'),
         ]:
-            data = deepcopy(self.overview)
+            data = deepcopy(self.source)
             mutate(data)
             with self.assertRaises((ValueError, CycleError)):
-                validate_overview(data, self.courses)
+                validate_overview(data, self.courses, self.metadata)
+
+    def test_rejects_unit_drift_stale_revision_unknown_vocabulary_and_forward_ref(self):
+        def unit(d):return d['courses']['parallel']['units']['parallel-01']
+        for mutate in [
+            lambda d:d['courses']['parallel']['units'].pop('parallel-01'),
+            lambda d:d['courses']['parallel'].update(sourceSha='a'*40),
+            lambda d:unit(d)['priorSkills'].append('unknown'),
+            lambda d:unit(d)['environments'].append('unknown'),
+            lambda d:unit(d)['recommendedUnits'].append('parallel-02'),
+            lambda d:unit(d).update(stage='mastery'),
+        ]:
+            data=deepcopy(self.metadata)
+            mutate(data)
+            with self.assertRaises(ValueError):
+                validate_unit_learning(data,self.courses,self.lessons)
