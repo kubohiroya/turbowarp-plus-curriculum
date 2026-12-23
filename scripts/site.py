@@ -4,12 +4,12 @@ import shutil
 from collections import Counter
 from urllib.parse import quote
 if __package__:
-    from .course_paths import read_overview
+    from .course_paths import read_overview, unit_path
     from .audit import export
     from .school import export_school
     from .build import ROOT, compile_data, read_parts, encode
 else:
-    from course_paths import read_overview
+    from course_paths import read_overview, unit_path
     from audit import export
     from school import export_school
     from build import ROOT, compile_data, read_parts, encode
@@ -26,7 +26,7 @@ def publish(data, dest):
         n = f'{numbers[course]:02}'
         root = BASE + 'turbowarp-plus-guides-' + course + '/'
         parallel = course == 'parallel'
-        lesson['guide'] = root + 'talk-lessons/' + (n+'.html' if parallel else '#chapter-'+n)
+        lesson['guide'] = root + unit_path(course, uid, numbers[course])
         project = root + ('talk-lessons/'+uid+'.sb3' if parallel else 'work/'+uid+'-4.0.sb3')
         params = 'lang=ja&screen=editor&' + ('' if parallel else 'autoplay=1&')
         lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
@@ -55,8 +55,17 @@ def publish(data, dest):
         route['estimated'] = any('minutes' not in x for x in selected.values())
     target = dest / VERSION
     target.mkdir(parents=True, exist_ok=True)
+    overview = read_overview(data['courses'], data['lessons'])
+    # Preserve source goals and curriculum alignment; enrich the published unit record separately.
+    unit_learning = {(node['id'], row['id']): row for group in overview['groups']
+                     for node in group['courses'] for row in node.get('unitLearning', [])}
+    for lesson in data['lessons']:
+        row = unit_learning.get((lesson['course'], lesson['id']))
+        if row:
+            lesson['learning'] = {key: row[key] for key in ('stage', 'priorSkills', 'environments', 'recommendedUnits')}
+    data['learningMetadata'] = {key: overview[key] for key in ('skills', 'environments')}
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
-    (target / 'course-paths.json').write_text(encode(read_overview(data['courses'], data['lessons'])), encoding='utf-8')
+    (target / 'course-paths.json').write_text(encode(overview), encoding='utf-8')
     audit = export(data, target)
     export_school(data, target, audit)
     for path in [dest/"booking.als", dest/"festival-v1.csv", target/"library_lab.py", target/"library-data.json"]:
