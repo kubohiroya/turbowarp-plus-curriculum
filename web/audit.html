@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>教育課程の全件監査｜プラとモコ</title>
+<title>教育課程の全件監査｜プラとモコの情報科学</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
-.scroll{overflow:auto}table{border-collapse:collapse;background:white;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:.35rem .7rem;border-bottom:1px solid #d2e3ec;text-align:right;white-space:nowrap}
-th:first-child{text-align:left}th[scope=row]{position:sticky;left:0;background:white}
-thead,tfoot{background:#dcefe9}
-#summary{color:#baf8ec}#more{margin:1rem 0}section{margin:1.25rem 0}
+.scroll{overflow:auto}table{border-collapse:collapse;background:var(--panel);width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.35rem .7rem;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child{text-align:left}th[scope=row]{position:sticky;left:0;background:var(--panel)}
+thead,tfoot{background:var(--idle)}
+#more{margin:1rem 0}section{margin:1.25rem 0}
 </style>
-<header><nav><a href="school.html">中高の課題と評価</a><a href="school.html#SDF">開発基礎</a><a href="school.html#SE">ソフトウェア工学</a><a href="school.html#IAS">情報セキュリティ</a><a href="school.html#IS">人工知能</a><a href="index.html">← 授業と教材</a><a href="v1/audit-targets.csv" download>評価対象 CSV</a>
-<a href="v1/audit-all.csv" download>見出し・トピックを含む全件 CSV</a>
-<a href="https://github.com/kubohiroya/turbowarp-plus-packages/issues/292">監査 #292</a></nav>
+<!--family-->
+<header><nav class="crumbs" aria-label="現在地"><a href="index.html">学習経路・教育課程</a><span>全件監査と差分</span></nav>
 <h1>どの目標に、どんな根拠があるか</h1>
 <p id="summary">教育課程データを読み込んでいます…</p></header>
 <main>
@@ -34,4 +34,7 @@ thead,tfoot{background:#dcefe9}
 </section>
 <div id="owner"></div><p role="status" id="status"></p><div id="results"></div>
 <button id="more" hidden>次の30件を表示</button>
-</main><script src="audit.js" defer></script></html>
+<section><h2>データと経緯</h2><p class="actions"><a href="v1/audit-targets.csv" download>評価対象 CSV</a><a href="v1/audit-all.csv" download>見出し・トピックを含む全件 CSV</a><a href="https://github.com/kubohiroya/turbowarp-plus-packages/issues/292">監査の経緯（#292）</a><a href="school.html">課題と評価シートを開く</a></p></section>
+</main>
+<!--footer-->
+<script src="audit.js" defer></script></html>
