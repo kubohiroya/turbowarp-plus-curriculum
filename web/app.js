@@ -78,11 +78,26 @@ async function start(){
    ['j17.SF.state-and-state-machines.outcome1','点灯・消灯の状態と状態が変わる条件を説明する。'],
    ['j17.SF.state-and-state-machines.outcome5','しきい値の前後と欠測時を含む照明の状態遷移図を描く。']
  ]);
+ const library=link('https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/','追加実習　厚い本ほど返却が遅い？');
+ const libraryTasks=new Map([
+   ['mext-i-4-a-3','貸出記録の表記ゆれと欠損を区別し、平均・中央値・分散を比較する。'],
+   ['mext-i-4-i-3','散布図で30日の記録を含めた場合と除いた場合を比べる。'],
+   ['mext-ii-3-a-1','蔵書IDの空白と大小文字を統一し、照合できるようにする。'],
+   ['mext-ii-3-i-2','回帰式を使って返却までの日数を予測し、相関と因果を区別する。'],
+   ['mext-ii-3-i-3','短い本だけを選んだ標本の偏りと外挿の危険を説明する。'],
+   ['mext-ii-4-i-3','貸出記録を集計するブロックを調べ、SQLと照合して欠損の扱いを改善する。'],
+   ['j17.IM.relational-databases.outcome2','貸出IDの重複と蔵書にないIDの参照を試し、制約の違いを説明する。'],
+   ['j17.IM.query-languages.outcome2','SQLiteで蔵書表と貸出表を作り、結合と検索で別の本の集計を求める。'],
+   ['j17.CN.interactive-visualization.outcome4','ページ数と貸出日数の関連を読み取り、別の説明を挙げる。'],
+   ['j17.CN.interactive-visualization.outcome5','貸出番号の確認と傾向の比較に表と散布図を使い分ける。']
+ ]);
  const practice=new Map([
+   ...['state-design/state-design-scope','debugging/debugging-find'].map(k=>[k,library]),
    ...['state-design/state-design-owners','debugging/debugging-reproduce','debugging/debugging-regression'].map(k=>[k,control]),
    ...['events/events-message','events/events-guard','events/events-ownership'].map(k=>[k,network]),
    ...['state-design/state-design-model','state-design/state-design-reset'].map(k=>[k,digital]),
-   ...['state-design/state-design-lists','functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
+   ['state-design/state-design-lists',observe+library],
+   ...['functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
    ...['remix/remix-permission','kamishibai-authoring/kamishibai-authoring-navigate',
        'playtesting/playtesting-observe','vibe-coding/vibe-testing','distribution/distribution-instructions',
        'distribution/distribution-showcase'].map(k=>[k,media])
@@ -102,6 +117,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (libraryTasks.has(i.id)?'<p>'+library+'　'+esc(libraryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (controlTasks.has(i.id)?'<p>'+control+'　'+esc(controlTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (networkTasks.has(i.id)?'<p>'+network+'　'+esc(networkTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (digitalTasks.has(i.id)?'<p>'+digital+'　'+esc(digitalTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -124,7 +140,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
