@@ -89,10 +89,8 @@ def verify(browser,base):
         page.goto(base+'audit.html#IAS')
         key='j17.IAS.foundational-concepts-in-security.outcome3'
         page.fill('input',key)
-        with page.expect_popup() as opened:
-            page.locator('a[href="school.html#'+key+'"]').click()
-        expect(opened.value.locator('#name')).to_have_text('本人確認と権限')
-        opened.value.close()
+        page.locator('a[href="school.html#'+key+'"]').click()
+        expect(page.locator('#name')).to_have_text('本人確認と権限')
         print(width,'99 IAS items OK',flush=True)
     assert not errors,errors
     page.close()
