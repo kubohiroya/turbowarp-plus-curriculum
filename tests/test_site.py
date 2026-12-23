@@ -13,8 +13,8 @@ class Site(TestCase):
             dest = Path(folder)
             publish(compile_data(read_parts(ROOT/'data')), dest)
             data = json.loads((dest/'v1/curriculum.json').read_text())
-            self.assertEqual(len(data['lessons']), 186)
-            self.assertEqual(len({l['editor'] for l in data['lessons']}), 186)
+            self.assertEqual(len(data['lessons']), 196)
+            self.assertEqual(len({l['editor'] for l in data['lessons']}), 196)
             for unit in data['lessons']:
                 query = parse_qs(urlsplit(unit['editor']).query)
                 self.assertTrue(query['project_url'][0].endswith('.sb3'))

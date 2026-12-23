@@ -113,6 +113,23 @@
         "git/git-pr-merge",
         "git/git-publish-safely"
       ]
+    },
+    {
+      "stage": "L3",
+      "id": "git-applied",
+      "title": "Git 応用編｜紙芝居を共同で制作し公開を判断する",
+      "lessons": [
+        "git/git-story-tour",
+        "git/git-story-home",
+        "git/git-story-lines",
+        "git/git-story-assets",
+        "git/git-story-issues",
+        "git/git-story-ending",
+        "git/git-story-review",
+        "git/git-story-conflict",
+        "git/git-story-checks",
+        "git/git-story-publish"
+      ]
     }
   ]
 }

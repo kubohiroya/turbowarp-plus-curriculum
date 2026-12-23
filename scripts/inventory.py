@@ -14,7 +14,7 @@ REVISIONS = {
     'events': 'a5aebf24d1829498bf6ffb523d3bad776f45dadf',
     'extension-authoring': '4aee184420c412403380e64e420e3e6e1d8811c2',
     'functions': '99fee08873bee7aa422ac2aa4d0064fe9126e4a1',
-    'git': 'b437142349057321563998f6050c02cb76baaca6',
+    'git': '4b75f1a154459a9725d5e3723dcb54f9b8bb9e44',
     'intro': '00e60dc799082d216ba3c91c9ed1c8e66bdfbe15',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
@@ -35,7 +35,15 @@ AREAS = {
     'playtesting': 'HCI', 'refactoring': 'SE', 'remix': 'SE',
     'state-design': 'SDF', 'vibe-coding': 'SE'
 }
+BLOCK_AREAS = {
+    'block-' + name: area for area, names in {
+        'SDF': 'include macro variable repeat condition memory list signal',
+        'HCI': 'click pose choice reader ending language',
+        'MR': 'move sound sparkle faces finale',
+    }.items() for name in names.split()
+}
 OVERRIDES = {
+    'MR': 'git-story-tour',
     'SP': 'remix-credit remix-permission git-publish-safely vibe-rules',
     'HCI': 'chapter_08 chapter_27 distribution-audience distribution-instructions kamishibai-authoring-scene',
     'PD': 'events-parallel events-race events-guard',
@@ -55,6 +63,9 @@ SECONDARY = {
     'mext-ii-4-i-3': 'debugging-regression refactoring-baseline'
 }
 APPLY = set("""
+block-include block-macro block-memory block-list block-sparkle block-signal block-faces block-finale
+git-story-home git-story-lines git-story-assets git-story-issues git-story-ending git-story-review
+git-story-conflict git-story-checks git-story-publish
 debugging-reproduce debugging-repair debugging-pause debugging-regression
 functions-inputs functions-testing refactoring-extract refactoring-rename refactoring-move
 refactoring-baseline refactoring-steps playtesting-change playtesting-observe
@@ -67,9 +78,11 @@ def links(course, lesson, url, reviewed):
     uid = lesson['id']
     key = f"{course['id']}/{uid}"
     area = next((a for a, ids in OVERRIDES.items() if uid in ids.split()), AREAS.get(course['id']))
-    if course['id']=='kamishibai-authoring' and uid.startswith('block-'):
+    if course['id']=='kamishibai-authoring' and uid.startswith('block-') and uid not in BLOCK_AREAS:
         lesson['notes'] += '／基準未調査'
         return
+    if course['id']=='kamishibai-authoring':
+        area = BLOCK_AREAS.get(uid, area)
     if not area:
         if reviewed and course['id'] == 'intro':
             lesson['notes'] += '／対応なし（単独の画面操作・保存先等の確認。別の作品に適用する課題を要する）'
@@ -138,7 +151,9 @@ def units(folder, course):
                     notes=anchor, activities=waits)
         if course['id'] == 'git':
             unit.update(assessment=spec['end'], minutes=spec['minutes'],
-                        environment={1:'前編・GitHub不要', 2:'前編・GitHub不要', 3:'後編・実操作はGitHub認証・権限・許可済み練習先が必要'}[spec['part']])
+                        environment={1:'前編・GitHub不要', 2:'前編・GitHub不要', 3:'後編・実操作はGitHub認証・権限・許可済み練習先が必要',
+                                     4: ('応用編・見本を比較' if uid=='git-story-tour' else
+                                         '応用編・共有操作にはGitHub認証と練習先の権限が必要')}[spec['part']])
         else:
             unit['assessment'] = checks[uid]
         yield unit
