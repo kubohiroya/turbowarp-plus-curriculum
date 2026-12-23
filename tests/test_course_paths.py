@@ -19,8 +19,8 @@ class CoursePaths(TestCase):
 
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
-        self.assertEqual(len(nodes), 18)
-        self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 1)
+        self.assertEqual(len(nodes), 19)
+        self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 2)
         self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
         by_id = {n['id']: n for n in nodes}
@@ -28,6 +28,9 @@ class CoursePaths(TestCase):
         self.assertEqual(by_id['git']['after'], ['intro'])
         self.assertEqual(by_id['programming']['minutes'], 40)
         self.assertEqual(by_id['programming']['path'], 'programming/')
+        self.assertEqual(by_id['tekona-workshop']['sourceRepo'], 'turbowarp-kamishibai-samples-tekona')
+        self.assertEqual(by_id['tekona-workshop']['path'], 'ws40/')
+        self.assertEqual(by_id['tekona-workshop']['after'], [])
         self.assertEqual(by_id['intro']['units'], 56)
         self.assertEqual(by_id['intro']['after'], ['programming'])
         self.assertIn('debugging', by_id['vibe-coding']['after'])

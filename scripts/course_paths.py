@@ -1,5 +1,6 @@
 """Course-level recommendations; distinct from the unit-level curriculum schema."""
 from graphlib import TopologicalSorter
+import re
 import json
 
 if __package__:
@@ -45,7 +46,7 @@ def validate_overview(data, courses):
             identifier = node.get('id')
             after = node.get('after')
             if (set(node) - {'id', 'titleEn', 'after', 'note', 'kind', 'level', 'tags',
-                             'links', 'repoId', 'path', 'titleJa', 'description',
+                             'links', 'repoId', 'sourceRepo', 'path', 'titleJa', 'description',
                              'minutes', 'activities', 'units'} or
                     node.get('kind') not in ('course', 'activity') or
                     node.get('level') not in ('beginner', 'foundation', 'intermediate', 'advanced') or
@@ -60,7 +61,9 @@ def validate_overview(data, courses):
             if identifier in nodes:
                 raise ValueError('course paths: duplicate course: ' + identifier)
             if node['kind'] == 'activity':
-                if (not node.get('repoId') or not safe_path(node.get('path')) or
+                if (bool(node.get('repoId')) == bool(node.get('sourceRepo')) or
+                        'sourceRepo' in node and not re.fullmatch(r'[a-z0-9-]+', node['sourceRepo']) or
+                        not safe_path(node.get('path')) or
                         not isinstance(node.get('titleJa'), str) or not node['titleJa'].strip() or
                         not localized(node.get('description')) or
                         not all(type(node.get(key)) is int and node[key] > 0
@@ -73,7 +76,7 @@ def validate_overview(data, courses):
             nodes[identifier] = node
     expected = {course['id'] for course in courses if not course.get('retired') and course['id'] not in SUPPLEMENTAL}
     actual = {identifier for identifier, node in nodes.items() if node['kind'] == 'course'}
-    if any(node['kind'] == 'activity' and node['repoId'] not in expected for node in nodes.values()):
+    if any(node['kind'] == 'activity' and 'repoId' in node and node['repoId'] not in expected for node in nodes.values()):
         raise ValueError('course paths: activity references unknown source course')
     if actual != expected:
         raise ValueError(f'course paths: missing {sorted(expected - actual)}; '
