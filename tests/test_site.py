@@ -25,3 +25,13 @@ class Site(TestCase):
             for p in data['paths']:
                 self.assertIn(p['id'], (dest/'app.js').read_text())
                 self.assertGreater(p['minutes'],0)
+
+    def test_practice_entries(self):
+        import re
+        data = compile_data(read_parts(ROOT/'data'))
+        ids = {unit['course']+'/'+unit['id'] for unit in data['lessons']}
+        js = (ROOT/'web/app.js').read_text()
+        table = js.split('const practice=new Map([')[1].split(']);')[0]
+        entries = re.findall(r"'([a-z-]+/[a-z-]+)'", table)
+        self.assertEqual(len(set(entries)), 9)
+        self.assertFalse(set(entries) - ids)
