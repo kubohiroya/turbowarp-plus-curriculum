@@ -137,7 +137,7 @@
       "version": "2017",
       "level": 2,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265",
       "sha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
       "reason": "アムダールの法則で理想上限2倍を説明する。 資源数を変える。問題サイズを変えた測定は追加課題。"
     },
@@ -147,7 +147,7 @@
       "version": "2017",
       "level": 1,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L275",
       "sha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
       "reason": "アムダールの法則で理想上限2倍を説明する。 固定した逐次部分を仮定。規模が変わる場合は要補足。"
     },
@@ -157,7 +157,7 @@
       "version": "2017",
       "level": 2,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L255",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-parallel/blob/3db59322f8b510a5bddf347c4a19ad3f2ef1c922/story/lessons/parallel-12.k4.yml#L265",
       "sha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
       "reason": "アムダールの法則で理想上限2倍を説明する。 逐次部分が半分の例に限定。実測からの推定は別課題。",
       "assessments": [
