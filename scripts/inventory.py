@@ -15,7 +15,7 @@ REVISIONS = {
     'extension-authoring': '4aee184420c412403380e64e420e3e6e1d8811c2',
     'functions': '99fee08873bee7aa422ac2aa4d0064fe9126e4a1',
     'git': '4b75f1a154459a9725d5e3723dcb54f9b8bb9e44',
-    'intro': '00e60dc799082d216ba3c91c9ed1c8e66bdfbe15',
+    'intro': 'b47ea9383d3a38fb0d58ff23a0ea274b760b9311',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
     'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
@@ -34,6 +34,16 @@ AREAS = {
     'kamishibai-authoring': 'MR', 'pair-programming': 'SE', 'parallel': 'PD',
     'playtesting': 'HCI', 'refactoring': 'SE', 'remix': 'SE',
     'state-design': 'SDF', 'vibe-coding': 'SE'
+}
+# Only the additional practice (not the basic navigation check) supports these links.
+TRANSFER_AREAS = {
+    uid: area for area, ids in {
+        'HCI': 'chapter_01 chapter_05 chapter_39 chapter_53 chapter_56',
+        'SDF': 'chapter_03 chapter_04 chapter_07 chapter_09 chapter_10 chapter_15 chapter_17 chapter_18 keyword-search',
+        'SE': 'chapter_02 chapter_11 chapter_14 chapter_16 chapter_32 chapter_37 chapter_42 chapter_43',
+        'MR': 'chapter_26 chapter_28 chapter_33',
+        'PBD': 'chapter_29',
+    }.items() for uid in ids.split()
 }
 BLOCK_AREAS = {
     'block-' + name: area for area, names in {
@@ -83,6 +93,10 @@ def links(course, lesson, url, reviewed):
         return
     if course['id']=='kamishibai-authoring':
         area = BLOCK_AREAS.get(uid, area)
+    transfer = lesson.get('transfer')
+    if transfer and course['id']=='intro':
+        area = TRANSFER_AREAS[uid]
+        url = transfer['evidence']
     if not area:
         if reviewed and course['id'] == 'intro':
             lesson['notes'] += '／対応なし（単独の画面操作・保存先等の確認。別の作品に適用する課題を要する）'
@@ -95,6 +109,8 @@ def links(course, lesson, url, reviewed):
                    evidence=url, sha=course['sha'])
         if not reviewed:
             yield dict(row, status='unknown', level=0, reason='版変更または計画段階。台本と評価課題の再確認が必要。')
+        elif transfer:
+            yield dict(row, status='partial', level=2, reason='応用課題で確認すること：' + transfer['record'])
         else:
             yield dict(row, status='partial', level=2 if uid in APPLY else 1,
                        reason='評価対象：' + lesson['assessment'] +
@@ -129,6 +145,21 @@ def units(folder, course):
     story = folder / 'story'
     manifest = read(story/'course.json')
     checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel') else {}
+    tasks = {}
+    task_file = story/'transfer-checks.json'
+    if course['id']=='intro' and task_file.exists():
+        tasks = read(task_file)
+        if set(tasks) != set(TRANSFER_AREAS) or not set(tasks) <= set(checks):
+            raise ValueError('review the intro transfer tasks and area assignments')
+        lines = task_file.read_text(encoding='utf-8').splitlines()
+        for uid, task in tasks.items():
+            # Keep each task on one line so the pinned URL includes the task and record.
+            indexes = [n for n, s in enumerate(lines,1) if s.strip().startswith(json.dumps(uid)+':')]
+            if len(indexes)!=1 or json.loads('{'+lines[indexes[0]-1].strip().rstrip(',')+'}') != {uid:task}:
+                raise ValueError('ambiguous task evidence: '+uid)
+            task['evidence'] = base+'transfer-checks.json#L'+str(indexes[0])
+    elif course['id']=='intro' and course['sha']==REVISIONS['intro']:
+        raise ValueError('missing intro transfer tasks')
     for spec in manifest['lessons']:
         uid = spec['id']
         presentation = read(story/spec['presentation'])
@@ -156,6 +187,8 @@ def units(folder, course):
                                          '応用編・共有操作にはGitHub認証と練習先の権限が必要')}[spec['part']])
         else:
             unit['assessment'] = checks[uid]
+            if uid in tasks:
+                unit['transfer'] = tasks[uid]
         yield unit
     if course['id'] == 'kamishibai-authoring':
         import yaml

@@ -33,3 +33,16 @@ class Inventory(unittest.TestCase):
         changed = list(links(dict(id='debugging', sha='a'*40), unit, unit['url'], False))
         self.assertTrue(changed)
         self.assertTrue(all(m['status']=='unknown' and m['level']==0 for m in changed))
+
+    def test_intro_transfer_evidence(self):
+        from scripts.inventory import TRANSFER_AREAS
+        tasks = {l['id']:l['transfer'] for l in DATA['lessons'] if 'transfer' in l}
+        self.assertEqual(len(tasks),26)
+        self.assertEqual(tasks.keys(),TRANSFER_AREAS.keys())
+        for uid,t in tasks.items():
+            rows = [m for m in DATA['mappings'] if m['lesson']=='intro/'+uid]
+            self.assertEqual(len(rows),1)
+            m = rows[0]
+            self.assertEqual((m['item'],m['status'],m['level']),('j17.'+TRANSFER_AREAS[uid],'partial',2))
+            self.assertEqual(m['evidence'],t['evidence'])
+            self.assertIn(t['record'],m['reason'])

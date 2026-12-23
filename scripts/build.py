@@ -34,6 +34,7 @@ types = {
     "courses": obj("id repo sha title", **identity, repo=URL, sha=SHA, title=STR),
     "lessons": obj("course id title url", **identity, course=ID, title=STR, url=URL,
                    goals=many(STR), activities=many(STR), assessment=STR, minutes={"type":"integer","minimum":1},
+                   transfer=obj("task record evidence", task=STR, record=STR, evidence=URL),
                    environment=STR, requires=many(STR), notes=STR),
     "mappings": obj("lesson item version status level", lesson=STR, item=ID, version=STR,
                     status=choice("unknown gap partial reviewed na"), level=LEVEL,
@@ -102,6 +103,12 @@ def compile_data(parts):
         if not unit.get('retired'):
             if ref('courses', unit['course'])['id'] != unit['course']:
                 raise ValueError('use canonical course ID: ' + unit['course'])
+            if 'transfer' in unit:
+                course = ref('courses', unit['course'])
+                prefix = f"{course['repo']}/blob/{course['sha']}/story/transfer-checks.json#L"
+                line = unit['transfer']['evidence'].removeprefix(prefix)
+                if not line.isdecimal() or int(line) < 1:
+                    raise ValueError('invalid transfer evidence: ' + unit['id'])
             if 'requires' in unit:
                 unit['requires'] = list(map(lesson, unit['requires']))
             graph.add(lesson(unit['course']+'/'+unit['id']), *unit.get('requires', []))
