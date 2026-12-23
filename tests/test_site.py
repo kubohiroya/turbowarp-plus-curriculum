@@ -39,9 +39,9 @@ class Site(TestCase):
         js = (ROOT/'web/app.js').read_text()
         table = js.split('const practice=new Map([')[1].split(']);')[0]
         entries = re.findall(r"'([a-z-]+/[a-z0-9-]+)'", table)
-        self.assertEqual(len(set(entries)), 39)
+        self.assertEqual(len(set(entries)), 43)
         self.assertFalse(set(entries) - ids)
-        for table in ('digitalTasks', 'networkTasks', 'controlTasks', 'libraryTasks', 'poseTasks', 'inquiryTasks', 'mapTasks', 'systemsTasks'):
+        for table in ('digitalTasks', 'networkTasks', 'controlTasks', 'libraryTasks', 'poseTasks', 'inquiryTasks', 'mapTasks', 'systemsTasks', 'theoryTasks'):
             tasks = js.split('const '+table+'=new Map([')[1].split(']);')[0]
             refs = re.findall(r"\['([^']+)',", tasks)
             self.assertEqual(len(set(refs)), 10)
