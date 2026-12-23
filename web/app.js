@@ -39,7 +39,21 @@ async function start(){
  // Keep supplementary exercises distinct from the evidence for a lesson.
  const media=link('https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/','追加実習　紙芝居の案内を改善する');
  const observe=link('https://kubohiroya.github.io/turbowarp-plus-guides-state-design/algorithms/','追加実習　配列 A を観察する');
+ const digital=link('https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/','追加実習　0と1で何ができる？');
+ const digitalTasks=new Map([
+   ['mext-jhs-d-1-a','① 数を2で割った余りから4ビットの記録を作る。通信は別課題。'],
+   ['mext-i-2-i-1','②③ 画質や音質と容量を比べ、用途に合う設定を提案する。'],
+   ['mext-i-3-a-1','④⑤ 4ビットで表せる範囲と演算結果を説明する。'],
+   ['mext-i-3-i-1','③⑤ 音の標本数と容量、レジスタ幅と桁上がりの関係を説明する。'],
+   ['j17.MR.character-codes.outcome3','① UTF-8のバイト列を比較する。ほかの文字コードとの比較は別課題。'],
+   ['j17.MR.sampling-quantization-and-compression.outcome3','②③ 非圧縮の白黒画像とモノラル音声の容量を計算する。'],
+   ['j17.MR.sampling-quantization-and-compression.outcome4','③ 連長圧縮で大きくなる場合を、同じ値の連続回数から説明する。'],
+   ['j17.AR.digital-logic-and-digital-systems.outcome3','④ 真理値表と論理式で全加算器を表す。順序回路の設計は別課題。'],
+   ['j17.SF.state-and-state-machines.outcome2','④⑤ 入力だけで決まる加算と、直前の状態にも依存する命令実行を比べる。'],
+   ['j17.SF.state-and-state-machines.outcome3','⑤ 固定4命令の前後でPC、R、Cとメモリの変化を記述する。']
+ ]);
  const practice=new Map([
+   ...['state-design/state-design-model','state-design/state-design-reset'].map(k=>[k,digital]),
    ...['state-design/state-design-lists','functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
    ...['remix/remix-permission','kamishibai-authoring/kamishibai-authoring-navigate',
        'playtesting/playtesting-observe','vibe-coding/vibe-testing','distribution/distribution-instructions',
@@ -57,6 +71,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (digitalTasks.has(i.id)?'<p>'+digital+'　'+esc(digitalTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
  const path=p=>{
    const [pre,task,alt]=plans[p.id];
@@ -76,7 +91,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
