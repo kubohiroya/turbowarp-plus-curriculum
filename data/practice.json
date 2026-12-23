@@ -9,7 +9,18 @@
       "level": 2,
       "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97",
       "sha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
-      "reason": "重複する処理を定義に抽出し、2か所の呼び出しとテストを確認する。抽出すべき箇所を自分で見つける判断は別課題。"
+      "reason": "重複する処理を定義に抽出し、2か所の呼び出しとテストを確認する。抽出すべき箇所を自分で見つける判断は別課題。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "見本の指定箇所を練習用コピーで関数にまとめる。",
+          "artifact": "定義と2か所の呼び出し、変更前後のテスト結果。",
+          "gap": "別の作品で自分で候補を選び、その箇所を関数化して選択理由を説明する。"
+        }
+      ]
     },
     {
       "lesson": "debugging/debugging-pause",
