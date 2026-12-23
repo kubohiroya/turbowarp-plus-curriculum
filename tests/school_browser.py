@@ -53,6 +53,18 @@ def verify(browser,base):
         expect(opened.value.locator('#task')).to_contain_text('自分で発見')
         opened.value.close()
         print(width,'57 items OK',flush=True)
+        page.goto(base+'school.html#SDF')
+        for subject,n in [('SDF',39),('SE',127)]:
+            page.select_option('#subject',subject)
+            expect(page.locator('#item option')).to_have_count(n)
+            for i in range(n):
+                key=page.select_option('#item',index=i)[0]
+                expect(page.locator('#id')).to_contain_text('dev-'+key+'　')
+                assert page.evaluate('document.documentElement.scrollWidth')<=width,key
+        for button,count in [('bad',4),('good',0)]:
+            page.click('#'+button)
+            expect(page.locator('#result')).to_contain_text(f'28通り中、違反 {count} 件')
+        print(width,'166 items OK',flush=True)
     assert not errors,errors
     page.close()
 

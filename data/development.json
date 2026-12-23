@@ -1,0 +1,614 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "debugging/debugging-repair",
+      "item": "j17.SDF.algorithms-and-design.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-repair.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "加点処理を修正して結果を確かめる。手順全体を自分で実装する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "一か所だけ加点を修正し、同じ再現手順で結果を比較する。",
+          "gap": "手順全体を自分で実装する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/recursion",
+      "item": "j17.SDF.algorithms-and-design.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "階乗の入力を変えて結果を検査する。再帰手続きを自作する。",
+      "assessments": [
+        {
+          "id": "recursion-practice-2",
+          "version": 1,
+          "anchor": "recursion-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "基底条件・引数が減ること・呼び出しと復帰の順序を図示する。",
+          "gap": "再帰手続きを自作する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/merge-sort",
+      "item": "j17.SDF.algorithms-and-design.outcome7",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/merge-sort.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "奇数個でもマージソートが動くか検査する。分割と統合を自分で実装する。",
+      "assessments": [
+        {
+          "id": "merge-sort-practice-2",
+          "version": 1,
+          "anchor": "merge-sort-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "重複値・奇数長で結果を確認し、O(n log n)の理由と補助領域を説明する。",
+          "gap": "分割と統合を自分で実装する。"
+        }
+      ]
+    },
+    {
+      "lesson": "refactoring/refactoring-extract",
+      "item": "j17.SDF.algorithms-and-design.outcome8",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97",
+      "sha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
+      "reason": "重複箇所を一つの処理にまとめる。問題全体の分割を自分で決める。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "「星を1個取る」を定義して2か所を呼び出しに置き換え、使用数2とTの成功を記録する。",
+          "gap": "問題全体の分割を自分で決める。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/queue",
+      "item": "j17.SDF.algorithms-and-design.outcome9",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "満杯と取出し順を操作で確認する。抽象状態と操作の仕様を記述する。",
+      "assessments": [
+        {
+          "id": "queue-practice-2",
+          "version": 1,
+          "anchor": "queue-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。",
+          "gap": "抽象状態と操作の仕様を記述する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/recursion",
+      "item": "j17.SDF.fundamental-programming-concepts.outcome8",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "階乗の呼出しと復帰を入力別に追う。別の再帰例で仕組みを説明する。",
+      "assessments": [
+        {
+          "id": "recursion-practice-2",
+          "version": 1,
+          "anchor": "recursion-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "基底条件・引数が減ること・呼び出しと復帰の順序を図示する。",
+          "gap": "別の再帰例で仕組みを説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/recursion",
+      "item": "j17.SDF.fundamental-programming-concepts.outcome9",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/recursion.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "入力ゼロと正数の挙動を比較する。基底と再帰部分をコード上で説明する。",
+      "assessments": [
+        {
+          "id": "recursion-practice-2",
+          "version": 1,
+          "anchor": "recursion-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "基底条件・引数が減ること・呼び出しと復帰の順序を図示する。",
+          "gap": "基底と再帰部分をコード上で説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/arrays",
+      "item": "j17.SDF.fundamental-data-structures.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/arrays.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "添字指定と削除で配列の変化を確認する。他の組込み構造も比較する。",
+      "assessments": [
+        {
+          "id": "arrays-practice-2",
+          "version": 1,
+          "anchor": "arrays-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "挿入・削除前後の位置と値を表で示し、添字の始点を区別する。",
+          "gap": "他の組込み構造も比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/stack",
+      "item": "j17.SDF.fundamental-data-structures.outcome2",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/stack.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "容量と取出し順を試す。優先キュー・集合・写像の利用例を補う。",
+      "assessments": [
+        {
+          "id": "stack-practice-2",
+          "version": 1,
+          "anchor": "stack-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "topの不変条件0〜容量を示し、空と満杯の試験を説明する。",
+          "gap": "優先キュー・集合・写像の利用例を補う。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/queue",
+      "item": "j17.SDF.fundamental-data-structures.outcome2",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/queue.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "満杯時の拒否と取出しを試す。問題別に構造を選択する。",
+      "assessments": [
+        {
+          "id": "queue-practice-2",
+          "version": 1,
+          "anchor": "queue-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。",
+          "gap": "問題別に構造を選択する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/linked-list",
+      "item": "j17.SDF.fundamental-data-structures.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/linked-list.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "次の位置を書き換え到達順を検査する。添字による直接参照と比較する。",
+      "assessments": [
+        {
+          "id": "linked-list-practice-2",
+          "version": 1,
+          "anchor": "linked-list-practice-2",
+          "type": "task",
+          "condition": "固定版の練習課題。標準Scratchブロック・リスト。",
+          "artifact": "挿入の前後で次の参照を図示し、孤立や循環が正常な終端と違うことを説明する。",
+          "gap": "添字による直接参照と比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "debugging/debugging-pause",
+      "item": "j17.SDF.development-methods.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "二つの処理の前後で得点を記録する。入力から終了までの実行過程をまとめる。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。",
+          "gap": "入力から終了までの実行過程をまとめる。"
+        }
+      ]
+    },
+    {
+      "lesson": "debugging/debugging-pause",
+      "item": "j17.SDF.development-methods.outcome9",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "デバッガーで実行を止めて変数を調べる。自作プログラムで実行から修正まで行う。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。",
+          "gap": "自作プログラムで実行から修正まで行う。"
+        }
+      ]
+    },
+    {
+      "lesson": "pair-programming/pair-programming-disagree",
+      "item": "j17.SE.software-project-management.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-disagree.k4.yml#L137",
+      "sha": "e216b7e64e299777eed02d6601e278e73dda3003",
+      "reason": "同じ条件で二案を試し合意の理由を書く。異なる利害の調整過程を示す。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "同じ初期状態で二案を試し、同じ基準で比較して採用した理由を書く。",
+          "gap": "異なる利害の調整過程を示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-story-issues",
+      "item": "j17.SE.software-project-management.outcome17",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-issues.k4.yml#L180",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "Issueに作業と確認の担当を決める。期限と完了までの管理記録を残す。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。応用編・共有操作にはGitHub認証と練習先の権限が必要",
+          "artifact": "担当者が引き受けられるIssueと、確認担当・作業順が決まった。",
+          "gap": "期限と完了までの管理記録を残す。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-branch",
+      "item": "j17.SE.tools-and-environments.outcome2",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-branch.k4.yml#L189",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "分岐を作り履歴を区別する。共同開発での役割を説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。前編・GitHub不要",
+          "artifact": "main=E（説明変更）、experiment=D（6/50）。",
+          "gap": "共同開発での役割を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-stage",
+      "item": "j17.SE.tools-and-environments.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-stage.k4.yml#L194",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "背景案を除きコードだけをコミットする。二人で対象を決め統合版から復元する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。前編・GitHub不要",
+          "artifact": "C=6/50、背景変更は未コミット。",
+          "gap": "二人で対象を決め統合版から復元する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-story-checks",
+      "item": "j17.SE.tools-and-environments.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-checks.k4.yml#L180",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "素材欠落で自動検査の失敗と復旧を確認する。静的検査と動的検査の範囲を比較する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。応用編・共有操作にはGitHub認証と練習先の権限が必要",
+          "artifact": "失敗ログと修正後の成功結果を同じPRで説明できる。",
+          "gap": "静的検査と動的検査の範囲を比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-merge",
+      "item": "j17.SE.tools-and-environments.outcome6",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-merge.k4.yml#L200",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "Gitで履歴を統合する。異なる開発支援ツールを組み合わせる。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。前編・GitHub不要",
+          "artifact": "mainがDまたは統合Mを指す。",
+          "gap": "異なる開発支援ツールを組み合わせる。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-spec",
+      "item": "j17.SE.requirements-engineering.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "仕様から状態と境界を読み検査を定義する。別の要求モデルの解釈を示す。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "version": 1,
+          "anchor": "practice-01",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "状態と境界条件を表にして、仕様に対応する検査を定義する。",
+          "gap": "別の要求モデルの解釈を示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "refactoring/refactoring-move",
+      "item": "j17.SE.software-design.outcome22",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-move.k4.yml#L97",
+      "sha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
+      "reason": "既存処理を移して振る舞いを調べる。設計品質の変化を分析する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "得点を変えるブロックの数と場所を記録し、採点の処理へ移した後に演出を外してもTが成功することを示す。",
+          "gap": "設計品質の変化を分析する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-review-diff",
+      "item": "j17.SE.software-construction.outcome7",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-review-diff.k4.yml#L176",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "変更の事実と採否を分けてレビューする。個別開発全体で変更の影響を追う。",
+      "assessments": [
+        {
+          "id": "review-diff-practice-01",
+          "version": 1,
+          "anchor": "review-diff-practice-01",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "差分の事実・採否の理由・修正要求を分けてレビューする。",
+          "gap": "個別開発全体で変更の影響を追う。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-story-checks",
+      "item": "j17.SE.software-verification-and-validation.outcome2",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-story-checks.k4.yml#L180",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "自動検査のログを修正前後で読む。他の検証ツールとの役割分担を説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。応用編・共有操作にはGitHub認証と練習先の権限が必要",
+          "artifact": "失敗ログと修正後の成功結果を同じPRで説明できる。",
+          "gap": "他の検証ツールとの役割分担を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-testing",
+      "item": "j17.SE.software-verification-and-validation.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "正常系・境界・回帰と構造検査を区別する。結合・システム・受入の違いを補う。",
+      "assessments": [
+        {
+          "id": "testing-practice-01",
+          "version": 1,
+          "anchor": "testing-practice-01",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。",
+          "gap": "結合・システム・受入の違いを補う。"
+        }
+      ]
+    },
+    {
+      "lesson": "debugging/debugging-regression",
+      "item": "j17.SE.software-verification-and-validation.outcome7",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "修正前後に同じ自動判定を再実行する。回帰対象を自分で選んで自動化する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+          "gap": "回帰対象を自分で選んで自動化する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-testing",
+      "item": "j17.SE.software-verification-and-validation.outcome11",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-testing.k4.yml#L180",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "構造検査と実測の違いを示す。同じ欠陥に対する検出範囲を比較する。",
+      "assessments": [
+        {
+          "id": "testing-practice-01",
+          "version": 1,
+          "anchor": "testing-practice-01",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。",
+          "gap": "同じ欠陥に対する検出範囲を比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-pr-review",
+      "item": "j17.SE.software-verification-and-validation.outcome17",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "変更をレビューし修正と再確認を記録する。ソースの具体的な行と指摘の根拠を結ぶ。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。後編・実操作はGitHub認証・権限・許可済み練習先が必要",
+          "artifact": "レビューコメントと修正・再レビューの記録。",
+          "gap": "ソースの具体的な行と指摘の根拠を結ぶ。"
+        }
+      ]
+    },
+    {
+      "lesson": "refactoring/refactoring-rename",
+      "item": "j17.SE.software-evolution.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-rename.k4.yml#L96",
+      "sha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
+      "reason": "既存の変数名を用途に沿って改める。保守変更と整理を別の版で検証する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "名前の変更機能で変数2つとメッセージ1つを改名し、送る・受け取るブロックの表示とTの成功を確かめる。",
+          "gap": "保守変更と整理を別の版で検証する。"
+        }
+      ]
+    },
+    {
+      "lesson": "debugging/debugging-regression",
+      "item": "j17.SE.software-evolution.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "修正時に既存動作を再確認する。公開と切戻しを含む判断を記録する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+          "gap": "公開と切戻しを含む判断を記録する。"
+        }
+      ]
+    }
+  ]
+}

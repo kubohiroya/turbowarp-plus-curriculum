@@ -3,6 +3,8 @@ const get=id=>document.getElementById(id);
 const records=new Map();
 const fields=['mode','memo','mark1','mark2'];
 const prompts={
+  SDF:'同じ人が続けて申し込んだら？　実行する前に予想と理由を書こう。',
+  SE:'この判断をあとで確かめる人には、どの版のどの記録を渡すとよいかな？',
   network:'質問と返事を一往復させよう。届かなかったら、どの地点まで確認できた？',
   control:'最初の二つの入力で出力を予想しよう。境界の値を変えても同じ動きかな？',
   digital:'先に紙の上で計算しよう。画面の結果と違ったら、どの単位から見直す？',
@@ -32,10 +34,32 @@ function update(){
     !mark1||!mark2?'未観察の観点があります。':!memo.trim()?'点数の根拠を記録しよう。':
     (Number(mark1)+Number(mark2))+' / 4 点　'+(missing.length?'観点 '+missing.join('・')+' の根拠を補おう。':'次は別の条件でも確かめよう。');
 }
+function checkBookings(checkGuest){
+  let total=0;
+  const errors=[];
+  const occupants=['空','P','Q'];
+  for(const a of occupants)for(const b of occupants){
+    if(a!=='空'&&a===b)continue;
+    const before=[a,b];
+    for(const guest of ['P','Q'])for(const seat of [0,1]){
+      total++;
+      if(before[seat]!=='空'||(checkGuest&&before.includes(guest)))continue;
+      const after=before.slice();
+      after[seat]=guest;
+      if(after[0]===after[1])errors.push(before.join('・')+' に '+guest+' が席'+'AB'[seat]+'を申込み → '+after.join('・'));
+    }
+  }
+  get('result').textContent=total+'通り中、違反 '+errors.length+' 件。'+
+    (errors.length?'席A・Bの順で表示。'+errors.join(' ／ '):'この範囲で違反は見つかりません。');
+}
 async function start(){
+  get('bad').onclick=()=>checkBookings(false);
+  get('good').onclick=()=>checkBookings(true);
   const res=await fetch('v1/school.json');
   if(!res.ok)throw Error(res.status);
-  const data=await res.json(),rows=Object.values(data);
+  const dev=await fetch('v1/development.json');
+  if(!dev.ok)throw Error(dev.status);
+  const rows=[...Object.values(await res.json()),...Object.values(await dev.json())];
   for(const id of ['mark1','mark2']){
     for(const [v,label] of [['','未観察'],['0','0　根拠なし'],['1','1　一部'],['2','2　全体']])
       get(id).add(new Option(label,v));
@@ -44,13 +68,17 @@ async function start(){
   function render(){
     const hash=location.hash.slice(1);
     const r=rows.find(x=>x.item===hash)||rows.find(x=>x.standard===hash)||rows[0];
+    const isDev=r.item.startsWith('j17.');
+    get('case').hidden=!isDev;
+    get('lab').open=r.item.includes('.formal-methods.');
+    get('result').textContent='';
     get('subject').value=r.standard;
     const options=rows.filter(x=>x.standard===r.standard);
     get('item').replaceChildren(...options.map((x,i)=>new Option((i+1)+'　'+x.title,x.item)));
     get('item').value=r.item;
     get('status').textContent='既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
     for(const [id,value] of Object.entries({
-      id:r.id+'　v'+r.version+' ／ '+r.edition+'年告示　'+r.locator,
+      id:r.id+'　v'+r.version+' ／ '+r.edition+(isDev?' J17-CS　':'年告示　')+r.locator,
       name:r.title,goal:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
       artifact:r.artifact,first:'① '+r.criteria[0],second:'② '+r.criteria[1]
     }))get(id).textContent=value;
@@ -59,8 +87,8 @@ async function start(){
     for(const [label,url] of r.sources)link(label==='実習の固定版'?'sources':'links',url,label);
     link('links',r.guide,'先に学ぶ　'+r.titleLesson);
     link('links',r.editor,'練習作品を開く');
-    if(r.kind==='code')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
-    link('sources',r.source,'学習指導要領');
+    if(r.kind==='code'||r.kind==='SDF')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
+    link('sources',r.source,isDev?'J17-CS 原典':'学習指導要領');
     link('sources',r.pin,'前提単元の固定版');
     link('sources','audit.html#'+r.standard,'科目の監査結果');
     paragraph('単元の判定　前回 '+r.previous+' → 今回 '+r.decision);

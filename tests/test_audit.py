@@ -35,7 +35,7 @@ class Coverage(TestCase):
         b = self.audit['initial']
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
-        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),44)
+        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),71)
         self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),100)
         self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),93)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')
@@ -76,3 +76,16 @@ class Coverage(TestCase):
             rows=list(csv.DictReader(f))
         self.assertEqual([r['項目ID'] for r in rows],list(tasks))
         self.assertTrue(all(None not in r for r in rows))
+
+    def test_development(self):
+        rows=json.loads((self.target/'development.json').read_text())
+        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area'] in ('SDF','SE')})
+        self.assertEqual(len(set(r['task'] for r in rows.values())),166)
+        self.assertEqual(Counter(r['standard'] for r in rows.values() if r['decision']=='部分対応'),{'SDF':14,'SE':16})
+        self.assertEqual(sum(r['previous']=='部分対応' for r in rows.values()),3)
+        for k,r in rows.items():
+            self.assertEqual(r['decision'],self.rows[k]['state'])
+            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
+            self.assertEqual(len(set(r['criteria'])),2)
+            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
+            self.assertIn('#page=',r['source'])

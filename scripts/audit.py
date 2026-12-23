@@ -116,5 +116,8 @@ def export(data,target):
                     'https://github.com/kubohiroya/turbowarp-plus-packages/issues/'+str(r['issue'])])
 
 
+    return audit
+
+
 def or_empty(rows,key):
     return '\n'.join(r.get(key,'') for r in rows)

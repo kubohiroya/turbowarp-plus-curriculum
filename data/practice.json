@@ -30,7 +30,18 @@
       "level": 2,
       "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106",
       "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
-      "reason": "一時停止で得点の変化を追い、誤加点の場所を絞る。複数の検査方法を使えるかは回帰テストと合わせて確認する。"
+      "reason": "一時停止で得点の変化を追い、誤加点の場所を絞る。複数の検査方法を使えるかは回帰テストと合わせて確認する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "受信処理A・Bの実行前後の値を記録し、どこで期待値を超えたか示す。",
+          "gap": "複数の検査法を自分で選び、得られる情報の差を示す。"
+        }
+      ]
     },
     {
       "lesson": "debugging/debugging-regression",
@@ -40,7 +51,18 @@
       "level": 2,
       "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
       "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
-      "reason": "同じ検査を修正前後に適用して結果の違いを説明する。検査を自分で選べるかは未評価。"
+      "reason": "同じ検査を修正前後に適用して結果の違いを説明する。検査を自分で選べるかは未評価。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。",
+          "artifact": "修正前の失敗と修正後の成功を同じ検査で記録し、偶然動いた場合との違いを説明する。",
+          "gap": "複数の検査法を自分で選び、得られる情報の差を示す。"
+        }
+      ]
     },
     {
       "lesson": "playtesting/playtesting-again",
@@ -60,7 +82,18 @@
       "level": 2,
       "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191",
       "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
-      "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。"
+      "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の練習課題。後編・実操作はGitHub認証・権限・許可済み練習先が必要",
+          "artifact": "レビューコメントと修正・再レビューの記録。",
+          "gap": "共同管理の対象を選び統合後に復元する。"
+        }
+      ]
     }
   ],
   "paths": [
