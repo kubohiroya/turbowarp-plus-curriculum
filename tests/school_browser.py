@@ -116,6 +116,28 @@ def verify(browser,base):
         page.locator('a[href="school.html#'+key+'"]').click()
         expect(page.locator('#name')).to_have_text('情報なし探索')
         print(width,'80 IS items OK',flush=True)
+        page.goto(base+'index.html')
+        page.locator('a[href="school.html#IM"]').click()
+        expect(page.locator('#item option')).to_have_count(95)
+        expect(page.locator('#guideAI')).to_be_hidden()
+        for i in range(95):
+            key=page.select_option('#item',index=i)[0]
+            expect(page.locator('#id')).to_contain_text('im-'+key+'　')
+            if key=='j17.IM.transaction-processing.outcome1':
+                for mode,reason,after in [('duplicate','主キー','3件、日数あり 2件、合計 7日'),
+                                          ('missing','外部キー','3件、日数あり 2件、合計 7日'),
+                                          ('valid','COMMIT','4件、日数あり 4件、合計 14日')]:
+                    page.select_option('#insert',mode)
+                    page.click('#runLoan')
+                    expect(page.locator('#loanReport')).to_contain_text(reason)
+                    expect(page.locator('#loanReport')).to_contain_text('処理後　B2の貸出 '+after)
+            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
+        page.goto(base+'audit.html#IM')
+        key='j17.IM.query-languages.outcome2'
+        page.fill('input',key)
+        page.locator('a[href="school.html#'+key+'"]').click()
+        expect(page.locator('#name')).to_have_text('表作成と集計')
+        print(width,'95 IM items OK',flush=True)
     assert not errors,errors
     page.close()
 

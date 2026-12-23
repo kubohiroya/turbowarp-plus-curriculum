@@ -28,12 +28,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #bayes td,#bayes th{border:1px solid #99b1b4;text-align:center;padding:.35rem}
 #bayes thead{background:#edf7f4;color:#153951}
 #bayes td:first-of-type{background:#fff1c9}
+#loanReport{display:block;white-space:pre-line;padding:.65rem;background:#edf7f4;margin-top:.5rem}
 </style>
-<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>中高57項目 CSV</a><a href="v1/development.csv" download>開発166項目 CSV</a><a href="v1/security.csv" download>情報セキュリティ99項目 CSV</a><a href="v1/intelligence.csv" download>人工知能80項目 CSV</a></nav>
+<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>中高57項目 CSV</a><a href="v1/development.csv" download>開発166項目 CSV</a><a href="v1/security.csv" download>情報セキュリティ99項目 CSV</a><a href="v1/intelligence.csv" download>人工知能80項目 CSV</a><a href="v1/management.csv" download>データ管理95項目 CSV</a></nav>
 <h1>中高情報・J17-CSの課題と評価</h1>
 </header><main>
 <section id="filters" hidden>
-<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option><option value="IAS">IAS 情報セキュリティ（99）</option><option value="IS">IS 人工知能・機械学習（80）</option></select></label>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option><option value="IAS">IAS 情報セキュリティ（99）</option><option value="IS">IS 人工知能・機械学習（80）</option><option value="IM">IM データ管理（95）</option></select></label>
 <label id="choice">評価する項目<select id="item"></select></label>
 </section>
 <p id="status" role="status">読み込み中…</p>
@@ -71,6 +72,16 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <p role="status" id="posterior"></p>
 <p>この表は確率の教材用に設定した例です。ポーズ実習の実測結果とは別に扱います。</p>
 </details></section>
+<section id="library" hidden>
+<p><b>図書室の記録</b>　蔵書4冊と貸出10件。貸出番号と蔵書IDは別のものです。L02の「 b2 」は空白を除いて大文字にし、L10の日数は不明のまま始めます。</p>
+<details id="checkout"><summary>訂正と新規貸出をまとめて試す</summary>
+<p>「森の地図」（B2）のL10を5日に訂正し、もう1件を登録します。両方が成功したときだけ確定します。失敗すると日数はどうなるでしょう？</p>
+<label>新しい貸出<select id="insert"><option value="duplicate">L02・B2（番号重複）</option><option value="missing">L11・B9（蔵書なし）</option><option value="valid">L11・B2（2日）</option></select></label>
+<button id="runLoan">元の10件から実行</button>
+<output id="loanReport" role="status"></output>
+<p>ここでは処理を模擬します。実際の制約エラー、取消、索引追加前後の実行計画は下のPython実習で確認できます。</p></details>
+<p class="screen"><a href="v1/library_lab.py" download>library_lab.py（Python 3.12・SQLite 3）</a>　データ同梱。メモリ内で実行し、終了すると初期状態に戻ります。</p>
+</section>
 <p><b>モコ</b>　<span id="task"></span></p>
 <p><b>プラ</b>　<span id="prompt"></span></p>
 <p id="condition"></p>
