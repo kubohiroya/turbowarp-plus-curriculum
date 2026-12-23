@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "id": "entry",
+      "title": {
+        "ja": "入門",
+        "en": "Get started"
+      },
+      "courses": [
+        {
+          "id": "intro",
+          "titleEn": "Plus Editor introduction",
+          "after": [],
+          "note": {
+            "ja": "56章をすべて終える必要はありません。必要な操作から。",
+            "en": "Select the essential chapters; all 56 are not required."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": {
+        "ja": "共通基礎",
+        "en": "Common foundations"
+      },
+      "courses": [
+        {
+          "id": "state-design",
+          "titleEn": "Variables, lists and state",
+          "after": [
+            "intro"
+          ]
+        },
+        {
+          "id": "functions",
+          "titleEn": "Functions",
+          "after": [
+            "state-design"
+          ]
+        },
+        {
+          "id": "events",
+          "titleEn": "Messages and concurrency",
+          "after": [
+            "state-design"
+          ]
+        },
+        {
+          "id": "debugging",
+          "titleEn": "Debugging and testing",
+          "after": [
+            "state-design"
+          ],
+          "note": {
+            "ja": "小さな作品を動かしながら早めに学ぶ。",
+            "en": "Start testing a small working project early."
+          }
+        },
+        {
+          "id": "git",
+          "titleEn": "Git",
+          "after": [
+            "intro"
+          ],
+          "note": {
+            "ja": "前編は早めに。後編・応用編は共同開発や公開の段階で。",
+            "en": "Start with Part 1; return to the later parts for collaboration and publishing."
+          }
+        }
+      ],
+      "note": {
+        "ja": "目的に必要な単元を選び、実習と並行して学びます。",
+        "en": "Choose the units you need alongside practice."
+      }
+    },
+    {
+      "id": "science",
+      "title": {
+        "ja": "情報科学",
+        "en": "Computer science"
+      },
+      "courses": [
+        {
+          "id": "algorithms",
+          "titleEn": "Algorithms and data structures",
+          "after": [
+            "state-design",
+            "functions"
+          ]
+        },
+        {
+          "id": "parallel",
+          "titleEn": "Parallel programming",
+          "after": [
+            "events",
+            "algorithms"
+          ],
+          "note": {
+            "ja": "メッセージによる並行処理から、計算の分担と効率の比較へ。",
+            "en": "Move from message-based concurrency to measuring and comparing divided computation."
+          }
+        }
+      ],
+      "note": {
+        "ja": "データ・計算の仕組みと効率を探究する。",
+        "en": "Explore data, computation and efficiency."
+      }
+    },
+    {
+      "id": "development",
+      "title": {
+        "ja": "ソフトウェア開発",
+        "en": "Software development"
+      },
+      "courses": [
+        {
+          "id": "refactoring",
+          "titleEn": "Refactoring",
+          "after": [
+            "functions",
+            "debugging",
+            "git"
+          ]
+        },
+        {
+          "id": "pair-programming",
+          "titleEn": "Pair programming",
+          "after": [
+            "debugging",
+            "git"
+          ],
+          "note": {
+            "ja": "基礎の実習からペアで始めることもできます。",
+            "en": "Pair work can also begin in the foundation exercises."
+          }
+        },
+        {
+          "id": "extension-authoring",
+          "titleEn": "Extension authoring",
+          "after": [
+            "functions",
+            "debugging"
+          ],
+          "note": {
+            "ja": "基本のコード設計を踏まえ、独自のブロックを作る。",
+            "en": "Build custom blocks on the basics of program design."
+          }
+        },
+        {
+          "id": "vibe-coding",
+          "titleEn": "Vibe coding",
+          "after": [
+            "functions",
+            "debugging",
+            "git"
+          ],
+          "note": {
+            "ja": "AIの変更を読んでテストし、必要なら元へ戻す。",
+            "en": "Review and test AI changes, and restore earlier versions when needed."
+          }
+        }
+      ],
+      "note": {
+        "ja": "変更の品質を高め、人やAIと協働する。",
+        "en": "Improve changes and work with people and AI."
+      }
+    },
+    {
+      "id": "creative",
+      "title": {
+        "ja": "作品制作・再利用",
+        "en": "Creation and reuse"
+      },
+      "courses": [
+        {
+          "id": "kamishibai-authoring",
+          "titleEn": "Kamishibai authoring",
+          "after": [
+            "intro"
+          ],
+          "note": {
+            "ja": "入門直後から始められます。",
+            "en": "You can start immediately after the introduction."
+          }
+        },
+        {
+          "id": "remix",
+          "titleEn": "Remix and reuse",
+          "after": [
+            "intro"
+          ],
+          "note": {
+            "ja": "既存作品の依存・許諾・出典を確かめる。",
+            "en": "Check dependencies, permissions and credits when reusing work."
+          }
+        }
+      ],
+      "note": {
+        "ja": "入門から直接始め、必要な基礎へ戻って学べます。",
+        "en": "Start from the introduction, then return to the foundations you need."
+      }
+    },
+    {
+      "id": "evaluate",
+      "title": {
+        "ja": "作品の評価と改善",
+        "en": "Evaluate and improve"
+      },
+      "courses": [
+        {
+          "id": "playtesting",
+          "titleEn": "Playtesting",
+          "after": [
+            "intro"
+          ],
+          "note": {
+            "ja": "どの経路でも、試せる作品ができたら利用者に試してもらい、改善する。",
+            "en": "Once you have a playable draft in any route, observe a user and improve it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "title": {
+        "ja": "発表・公開",
+        "en": "Share and publish"
+      },
+      "courses": [
+        {
+          "id": "distribution",
+          "titleEn": "Distribution and presentation",
+          "after": [
+            "playtesting"
+          ],
+          "note": {
+            "ja": "受け手の環境で開き直し、必要な許諾・出典・配布手順を確認する。",
+            "en": "Reopen in the recipient’s environment and verify permissions, credits and launch instructions."
+          }
+        }
+      ]
+    }
+  ]
+}

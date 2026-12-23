@@ -4,10 +4,12 @@ import shutil
 from collections import Counter
 from urllib.parse import quote
 if __package__:
+    from .course_paths import read_overview
     from .audit import export
     from .school import export_school
     from .build import ROOT, compile_data, read_parts, encode
 else:
+    from course_paths import read_overview
     from audit import export
     from school import export_school
     from build import ROOT, compile_data, read_parts, encode
@@ -54,6 +56,7 @@ def publish(data, dest):
     target = dest / VERSION
     target.mkdir(parents=True, exist_ok=True)
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
+    (target / 'course-paths.json').write_text(encode(read_overview(data['courses'])), encoding='utf-8')
     export(data, target)
     export_school(data, target)
     for src in (ROOT/'web').iterdir():
