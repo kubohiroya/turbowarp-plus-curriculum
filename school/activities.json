@@ -1848,7 +1848,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "共有可否と修正箇所",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.foundational-concepts-in-security.outcome3": {
     "lesson": "git/git-publish-safely",
@@ -1860,7 +1860,7 @@
       "具体例と用語を対応させ、成り立たない場合も説明できる"
     ],
     "artifact": "判断図",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。"
   },
   "work-principles-of-secure-design": {
     "lesson": "kamishibai-authoring/block-pose",
@@ -1872,7 +1872,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "案内と試遊記録",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-defensive-programming": {
     "lesson": "extension-authoring/extension-authoring-arguments",
@@ -1884,7 +1884,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "変更前後の記録",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.defensive-programming.outcome3": {
     "lesson": "extension-authoring/extension-authoring-async",
@@ -1896,7 +1896,7 @@
       "別の人が手順を再現でき、正常時と境界・例外時の予想と結果を照合できる"
     ],
     "artifact": "関数と試験表",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.defensive-programming.outcome4": {
     "lesson": "events/events-guard",
@@ -1908,7 +1908,7 @@
       "別の人が手順を再現でき、正常時と境界・例外時の予想と結果を照合できる"
     ],
     "artifact": "変更前後の作品",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.defensive-programming.outcome11": {
     "lesson": "extension-authoring/extension-authoring-async",
@@ -1920,7 +1920,7 @@
       "別の人が手順を再現でき、正常時と境界・例外時の予想と結果を照合できる"
     ],
     "artifact": "試験記録",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。公開待ちは0〜2秒とし、範囲外は拒否する。"
   },
   "ias-j17.IAS.threats-and-attacks.outcome5": {
     "lesson": "git/git-publish-safely",
@@ -1932,7 +1932,7 @@
       "具体例と用語を対応させ、成り立たない場合も説明できる"
     ],
     "artifact": "公開前点検票",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-threats-and-attacks": {
     "lesson": "state-design/state-design-scope",
@@ -1944,7 +1944,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "画面の比較",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-network-security": {
     "lesson": "distribution/distribution-format",
@@ -1956,7 +1956,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "配布物と確認表",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-web-security": {
     "lesson": "kamishibai-authoring/block-pose",
@@ -1968,7 +1968,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "終了手順と再開画面",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-platform-security": {
     "lesson": "kamishibai-authoring/block-pose",
@@ -1980,7 +1980,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "画面の注釈と変更文",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.security-policy-and-governance.outcome1": {
     "lesson": "git/git-publish-safely",
@@ -1992,7 +1992,7 @@
       "具体例と用語を対応させ、成り立たない場合も説明できる"
     ],
     "artifact": "公開判定表",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-security-policy-and-governance": {
     "lesson": "git/git-history",
@@ -2004,7 +2004,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "差分と判断理由",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "ias-j17.IAS.security-policy-and-governance.outcome5": {
     "lesson": "git/git-history",
@@ -2016,7 +2016,7 @@
       "具体例と用語を対応させ、成り立たない場合も説明できる"
     ],
     "artifact": "保管期限表",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-secure-software-engineering": {
     "lesson": "vibe-coding/vibe-review-diff",
@@ -2028,7 +2028,7 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "点検票と改訂版",
-    "condition": "架空の作品で試す。来場者は閲覧、制作係は閲覧と編集、公開係は閲覧と公開のみ。公開待ちは0〜2秒とする。"
+    "condition": "練習作品のコピーと架空の情報を使う。実際の公開や外部への送信は不要。"
   },
   "work-fundamental-issues": {
     "lesson": "events/events-entry",
@@ -2203,7 +2203,8 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "検索例と差分",
-    "condition": "練習作品のコピーと架空の情報を使う。共同作業を一人で代替した場合は、未実施の部分を記す。"
+    "condition": "練習作品のコピーと架空の情報を使う。共同作業を一人で代替した場合は、未実施の部分を記す。",
+    "lab": "inquiry"
   },
   "work-advanced-machine-learning": {
     "lesson": "playtesting/playtesting-iterate",
@@ -2293,8 +2294,8 @@
       "試した条件と結果を示し、別の条件では何が未確認か説明できる"
     ],
     "artifact": "変更前後の三つの値",
-    "condition": "練習作品のコピーと架空の情報を使う。共同作業を一人で代替した場合は、未実施の部分を記す。",
-    "lab": "inquiry"
+    "condition": "図書室の原表を残し、練習作品のコピーで貸出番号L10の空欄だけを変更する。",
+    "lab": "library"
   },
   "im-j17.IM.information-management-concepts.outcome7": {
     "lesson": "playtesting/playtesting-again",

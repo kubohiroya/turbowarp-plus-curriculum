@@ -87,3 +87,13 @@ class Coverage(TestCase):
                 self.assertTrue(s['guide'] and s['editor'] and s['pin'])
         for name in ['../booking.als','../festival-v1.csv','library_lab.py','library-data.json']:
             self.assertFalse((self.target/name).exists())
+
+    def test_activity_sources(self):
+        for table,code,lab in [('management','work-information-management-concepts','library'),
+                               ('intelligence','work-natural-language-processing','inquiry')]:
+            batch=json.loads((self.target/(table+'.json')).read_text())
+            records=[s for s in batch.values() if s['id']==code]
+            self.assertTrue(records)
+            for s in records:
+                self.assertTrue(s['sources'][0][1].endswith('/'+lab+'/'))
+                self.assertIn('/docs/'+lab+'/',s['sources'][1][1])
