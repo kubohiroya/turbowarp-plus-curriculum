@@ -56,7 +56,7 @@ async function start(){
     const i=r.item;
     return '<article><small>'+esc(r.id)+' ／ '+esc(r.tier)+'</small><h2>'+esc(r.focus||i.title)+'</h2>'+
       '<p>'+esc(i.summary||i.locator)+'</p><p>要求　'+esc(a.levels[i.expected]||'告示の項目文で照合')+'<br>初回 '+r.previous+' → <b>'+r.state+'</b>　'+a.levels[r.level]+'</p><p>'+esc(r.gap)+'</p>'+
-      ((i.standard.startsWith('mext-')||(/^j17\.(SDF|SE)\./.test(i.id)&&i.kind==='outcome'))?'<p>'+link('school.html#'+r.id,'横断課題と評価シート')+'</p>':'')+
+      ((i.standard.startsWith('mext-')||(/^j17\.(SDF|SE|IAS)\./.test(i.id)&&i.kind==='outcome'))?'<p>'+link('school.html#'+r.id,'横断課題と評価シート')+'</p>':'')+
       r.ms.map(evidence).join('')+r.extra.map(t=>'<p>'+link(t.url,'補足実習')+'　'+esc(t.task)+'</p>').join('')+
       '<p>'+link(i.url,'原典 '+i.version)+'　担当 '+issue(r.issue)+'</p></article>';
   }
