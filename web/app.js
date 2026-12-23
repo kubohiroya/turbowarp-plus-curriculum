@@ -6,6 +6,7 @@ const link = (url,title) => '<a target="_blank" rel="noopener" href="'+esc(url)+
 const level = ['未確認','説明','利用・実装','比較・評価'];
 const stages = {L0:'創作入門',L1:'中学校',L2:'情報Ⅰ',L3:'情報Ⅱ',L4:'大学・専門'};
 const plans = {
+ 'array-inspection':['配列の添字、条件分岐、反復','入力を変えて予想と履歴を比べる。何回操作したかと、何秒かかったかを分けて考える。','紙の上で添字、候補範囲、交換前後の値を追う。'],
  story:['クリックと文字入力','作った場面を友達に見せ、切り替わる理由を説明する。','紙に描いた絵コンテで順序を確かめる。'],
  remix:['作品を開いて保存できる','借りた素材と自分の変更を分け、出典と利用条件を記録する。','配布許可のある練習素材を使う。'],
  design:['動く作品と協力者','案内を一つだけ変え、同じ条件で観察した反応を比べる。','協力者がいない時は観察計画まで。実施とは区別する。'],
@@ -116,7 +117,7 @@ async function start(){
        'playtesting/playtesting-observe','vibe-coding/vibe-testing','distribution/distribution-instructions',
        'distribution/distribution-showcase'].map(k=>[k,media])
  ]);
- const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+(practice.get(key(l))||'')+'</div>';
+ const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,l.course==='template'?'観察条件と期待値':'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,l.course==='template'?'学習基準との対応':'この単元の用語')+(l.prepared||[]).map((url,i)=>link(url,i?'8を探す（未発見）':'9を探す（発見）')).join('')+(practice.get(key(l))||'')+'</div>';
  const transfer=l=>l.transfer?'<p><b>応用課題（練習用コピー）</b>　'+esc(l.transfer.task)+'</p><p><b>記録すること</b>　'+esc(l.transfer.record)+'</p>'+link(l.transfer.evidence,'応用課題の出典'):'';
  const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l)+transfer(l);
  const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>'+

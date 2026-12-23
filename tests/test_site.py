@@ -13,12 +13,18 @@ class Site(TestCase):
             dest = Path(folder)
             publish(compile_data(read_parts(ROOT/'data')), dest)
             data = json.loads((dest/'v1/curriculum.json').read_text())
-            self.assertEqual(len(data['lessons']), 196)
-            self.assertEqual(len({l['editor'] for l in data['lessons']}), 196)
+            self.assertEqual(len(data['lessons']), 198)
+            self.assertEqual(len({l['editor'] for l in data['lessons']}), 198)
             for unit in data['lessons']:
                 query = parse_qs(urlsplit(unit['editor']).query)
                 self.assertTrue(query['project_url'][0].endswith('.sb3'))
                 self.assertIn('guides-'+unit['course']+'/', unit['guide'])
+                if unit['course'] == 'template':
+                    sha = next(c['sha'] for c in data['courses'] if c['id'] == 'template')
+                    self.assertEqual(query['project_url'], ['https://raw.githubusercontent.com/kubohiroya/turbowarp-plus-guides-template/'+sha+'/story/inspector/'+unit['id']+'-4.0.sb3'])
+                    if unit['id'] == 'binary-search':
+                        self.assertEqual([parse_qs(urlsplit(link).query)['project_url'][0].split('/')[-1]
+                                          for link in unit['prepared']], ['prepared-9.sb3', 'prepared-8.sb3'])
                 if unit['id'].startswith('block-'):
                     self.assertIn('tutorial_url',query)
             self.assertEqual({p['stage'] for p in data['paths']},set('L'+str(i) for i in range(5)))

@@ -24,6 +24,19 @@ def publish(data, dest):
         project = root + ('talk-lessons/'+uid+'.sb3' if parallel else 'work/'+uid+'-4.0.sb3')
         params = 'lang=ja&screen=editor&' + ('' if parallel else 'autoplay=1&')
         lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
+        if course == 'template':
+            source = next(c for c in data['courses'] if c['id'] == course)
+            folder = source['sha'] + '/story/inspector/'
+            lesson['guide'] = source['repo'] + '/tree/' + folder
+            project = source['repo'].replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/' + folder + uid + '-4.0.sb3'
+            lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
+            if uid == 'binary-search':
+                # Start the preparation stack manually, before recording.
+                lesson['prepared'] = [
+                    BASE + 'turbowarp-plus-editor/editor.html?lang=ja&screen=editor&project_url=' +
+                    quote(project.rsplit('/', 1)[0] + '/prepared-' + key + '.sb3', safe='')
+                    for key in ('9', '8')
+                ]
         if course == 'kamishibai-authoring' and uid.startswith('block-'):
             stem = root+'blocks/'+uid[6:]
             lesson['guide'] = stem+'.html'
