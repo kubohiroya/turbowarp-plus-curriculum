@@ -38,3 +38,23 @@ class Contract(unittest.TestCase):
         del x['mappings'][0]['evidence']
         with self.assertRaises(ValueError):
             compile_data([x])
+
+    def test_alias_cycle_and_nonmutation(self):
+        x = example()
+        x['paths'][0]['lessons'] = ['c/old']
+        compile_data([x])
+        self.assertEqual(x['paths'][0]['lessons'], ['c/old'])
+        x['lessons'][0]['requires'] = ['c/b']
+        x['lessons'].append(dict(course='c', id='b', title='B', url='https://example.org/b', requires=['c/old']))
+        with self.assertRaises(ValueError):
+            compile_data([x])
+
+    def test_required_level_and_unassessed(self):
+        x = example()
+        x['items'][0]['expected'] = 3
+        with self.assertRaises(ValueError):
+            compile_data([x])
+        x['mappings'][0]['status'] = 'partial'
+        self.assertEqual(compile_data([x])['mappings'][0]['level'], 1)
+        x['mappings'] = []
+        self.assertEqual(len(compile_data([x])['items']), 1)
