@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>中学校D・情報Ⅰ・情報Ⅱの課題と評価｜プラとモコ</title>
+<title>中高情報・J17-CSの課題と評価｜プラとモコ</title>
 <link rel="stylesheet" href="style.css">
 <style>
-#sheet{display:grid;gap:1rem}
+#sheet{overflow-wrap:anywhere;display:grid;gap:1rem}
 #task{font-size:1.14rem;font-weight:600}
 #choice{flex-basis:60%}
 #goal{padding:.7rem 1rem;background:#edf7f4;border-left:4px solid #168675}
@@ -15,23 +15,30 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 @media print{
  nav,#filters,button,footer,#status,textarea,#sourceInfo,.screen,.actions{display:none!important}
  header,body{background:white;color:black}header,main,article{padding:0;border:0}
- h1,h2{font-size:14pt;margin:.2rem 0}#sheet{display:block}body,#task{font-size:10pt}
+ h1,h2{font-size:14pt;margin:.2rem 0}#sheet{overflow-wrap:anywhere;display:block}body,#task{font-size:10pt}
  #note{display:block;min-height:5rem;border-bottom:1px solid #777}select{font-size:10pt;padding:0}
  label,fieldset{break-inside:avoid}
 }
 </style>
-<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>57項目の評価表 CSV</a></nav>
-<h1>中学校D・情報Ⅰ・情報Ⅱの課題と評価</h1>
+<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>中高57項目 CSV</a><a href="v1/development.csv" download>開発166項目 CSV</a></nav>
+<h1>中高情報・J17-CSの課題と評価</h1>
 </header><main>
 <section id="filters" hidden>
-<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option></select></label>
-<label id="choice">学習指導要領の項目<select id="item"></select></label>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option></select></label>
+<label id="choice">評価する項目<select id="item"></select></label>
 </section>
 <p id="status" role="status">読み込み中…</p>
 <div id="sheet" hidden style="display:none">
 <article>
 <small id="id"></small><h2 id="name"></h2>
 <p id="goal"></p>
+<div id="case" hidden>
+<p><b>上映会の受付</b>　席はA・B、来場者はP・Q。初めは空席で、一人一席、一席一人。本人だけが取り消せます。拒否時は台帳を変えません。課題で別の指定があればそちらを使います。</p>
+<details id="lab" class="screen"><summary>予約の全探索を試す（2人・2席）</summary>
+<p>有効な台帳をすべて挙げ、各台帳で4通りの申込みを試します。取消や同時実行は対象外です。違反が起きる台帳を一つ予想してから実行しましょう。</p>
+<button type="button" id="bad">空席だけ確認</button>
+<button type="button" id="good">申込者も確認</button>
+<p role="status" id="result"></p></details></div>
 <p><b>モコ</b>　<span id="task"></span></p>
 <p><b>プラ</b>　<span id="prompt"></span></p>
 <p id="condition"></p>

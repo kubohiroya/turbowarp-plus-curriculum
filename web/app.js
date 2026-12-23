@@ -207,7 +207,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
- (i.standard.startsWith('mext-')?'<p>'+link('school.html#'+i.id,'横断課題と評価シート')+'</p>':'')+
+ ((i.standard.startsWith('mext-')||(/^j17\.(SDF|SE)\./.test(i.id)&&i.kind==='outcome'))?'<p>'+link('school.html#'+i.id,'横断課題と評価シート')+'</p>':'')+
  (projectionTasks.has(i.id)?'<p>'+projection+'　'+esc(projectionTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (theoryTasks.has(i.id)?'<p>'+theory+'　'+esc(theoryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (systemsTasks.has(i.id)?'<p>'+systems+'　'+esc(systemsTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+

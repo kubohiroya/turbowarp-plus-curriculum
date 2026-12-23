@@ -62,11 +62,14 @@ def build(data):
 
 
 def export_school(data,target):
-    rows=build(data)
-    (target/'school.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
-    with (target/'school.csv').open('w',encoding='utf-8-sig',newline='') as out:
+    write_rows(build(data),target,"school")
+
+
+def write_rows(rows,target,name):
+    (target/f'{name}.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+    with (target/f'{name}.csv').open('w',encoding='utf-8-sig',newline='') as out:
         writer=csv.writer(out)
-        writer.writerow('項目ID 告示版 参照位置 原典 要求行為 課題ID 版 前提単元 単元の固定版 単元課題 実習・補完 参照先 条件 横断課題 提出物 観点1 観点2 単元の個別根拠 前回版 前回判定 現在の単元判定'.split())
+        writer.writerow('項目ID 原典版 参照位置 原典 要求行為 課題ID 版 前提単元 単元の固定版 単元課題 実習・補完 参照先 条件 横断課題 提出物 観点1 観点2 単元の個別根拠 前回版 前回判定 現在の単元判定'.split())
         for r in rows.values():
             writer.writerow([r[k] for k in ('item','edition','locator','source','goal','id','version','lesson','pin','practice','kind')]+
                 ['\n'.join(url for _,url in r['sources']),r['condition'],r['task'],r['artifact'],*r['criteria'],
