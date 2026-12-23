@@ -65,7 +65,21 @@ async function start(){
    ['j17.IAS.principles-of-secure-design.outcome1','カメラ・マイクの権限が不要な理由を述べる。分離の設計は別課題。'],
    ['j17.IAS.principles-of-secure-design.outcome2','未定義の入力や待機していない応答を拒否する理由を説明する。']
  ]);
+ const control=link('https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/','追加実習　上映会の照明と入場列');
+ const controlTasks=new Map([
+   ['mext-jhs-d-3-a','明るさの計測、判定、出力、再計測を図にし、模擬入力との違いを示す。'],
+   ['mext-jhs-d-3-i','照明の切り替え回数を比べ、境界の幅と欠測時の動作を改善する。'],
+   ['mext-i-3-a-3','入場列の長さを、到着人数と受付人数で表す仕組みを説明する。'],
+   ['mext-i-3-i-3','到着の仮定と試行回数を変え、観測との差からモデルの改善案を考える。'],
+   ['j17.CN.introduction-to-modeling-and-simulation.outcome1','受付をモデル化するときに省いた条件を挙げる。'],
+   ['j17.CN.introduction-to-modeling-and-simulation.outcome3','毎分末の待ち人数を求める式を書き、12分間の推移を再現する。'],
+   ['j17.CN.modeling-and-simulation.outcome6','試行を増やしても残る実測との差について、原因を考察する。'],
+   ['j17.CN.modeling-and-simulation.outcome8','平均到着人数をそろえ、個別到着とペア到着で待ち人数が変わる理由を説明する。'],
+   ['j17.SF.state-and-state-machines.outcome1','点灯・消灯の状態と状態が変わる条件を説明する。'],
+   ['j17.SF.state-and-state-machines.outcome5','しきい値の前後と欠測時を含む照明の状態遷移図を描く。']
+ ]);
  const practice=new Map([
+   ...['state-design/state-design-owners','debugging/debugging-reproduce','debugging/debugging-regression'].map(k=>[k,control]),
    ...['events/events-message','events/events-guard','events/events-ownership'].map(k=>[k,network]),
    ...['state-design/state-design-model','state-design/state-design-reset'].map(k=>[k,digital]),
    ...['state-design/state-design-lists','functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
@@ -88,6 +102,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (controlTasks.has(i.id)?'<p>'+control+'　'+esc(controlTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (networkTasks.has(i.id)?'<p>'+network+'　'+esc(networkTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (digitalTasks.has(i.id)?'<p>'+digital+'　'+esc(digitalTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
@@ -109,7 +124,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
