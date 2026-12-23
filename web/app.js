@@ -105,7 +105,23 @@ async function start(){
    ['j17.IS.basic-machine-learning.outcome5','学習例からクラスの中心を計算し、別の例で分類の正解率を測る。'],
    ['j17.SP.privacy-and-civil-liberties.outcome5','撮影を伴う判定と架空データでの代替を比べ、保存・削除とプライバシーへの影響を評価する。']
  ]);
+ const inquiry=link('https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/','総合演習　「星」だけで本を探せる？');
+ const inquiryTasks=new Map([
+   ['mext-ii-4-a-2','蔵書検索の要件R1〜R3を設計、実装、試験、利用者評価の各記録と結ぶ。'],
+   ['mext-ii-4-a-3','入力、部分一致、結果一覧を担当するブロックを作り、入出力を説明する。'],
+   ['mext-ii-4-i-2','入力と検索の担当を分け、蔵書IDと書名が同じ行を指す条件を共有する。'],
+   ['mext-ii-4-i-3','初版からの差分をレビューし、結合テストT1〜T5と修正後の結果を残す。'],
+   ['mext-ii-5','図書室の利用者が探せなかった理由を調べ、改善の効果と次の課題を発表する。'],
+   ['j17.SDF.development-methods.outcome5','ペアで検索条件と一覧の初期化を点検し、相手の指摘と対応を記録する。'],
+   ['j17.SE.software-verification-and-validation.outcome5','複数一致、未発見、空欄、連続検索を結合・回帰テストに選んだ理由を述べる。'],
+   ['j17.HCI.user-centered-design-and-testing.outcome2','検索画面を紙で試作し、相手の反応を記録して案内を見直す。'],
+   ['j17.IM.information-management-concepts.outcome7','書名の一部を覚えている利用者と表紙だけを覚えている利用者に対する検索の限界を比べる。'],
+   ['j17.SP.professional-communication.outcome3','3分の実演で課題、差分、試験、利用者の反応を根拠に改善を説明する。']
+ ]);
  const practice=new Map([
+   ...['pair-programming/pair-programming-goal','pair-programming/pair-programming-switch','git/git-diff',
+       'functions/functions-cohesion','debugging/debugging-repair','refactoring/refactoring-baseline',
+       'vibe-coding/vibe-project-folder','distribution/distribution-fresh-open'].map(k=>[k,inquiry]),
    ...['kamishibai-authoring/block-pose','playtesting/playtesting-change','playtesting/playtesting-again'].map(k=>[k,pose]),
    ...['state-design/state-design-scope','debugging/debugging-find'].map(k=>[k,library]),
    ...['state-design/state-design-owners','debugging/debugging-reproduce','debugging/debugging-regression'].map(k=>[k,control]),
@@ -132,6 +148,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (inquiryTasks.has(i.id)?'<p>'+inquiry+'　'+esc(inquiryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (poseTasks.has(i.id)?'<p>'+pose+'　'+esc(poseTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (libraryTasks.has(i.id)?'<p>'+library+'　'+esc(libraryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (controlTasks.has(i.id)?'<p>'+control+'　'+esc(controlTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -156,7 +173,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
