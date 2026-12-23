@@ -15,7 +15,7 @@
 
 ## 講座一覧と教育課程の役割分担
 
-[全講座の推奨学習経路](https://kubohiroya.github.io/turbowarp-plus-packages/courses.html#recommended-learning-paths) は講座間のナビゲーションです。設計の正本は `overview/course-paths.json`。現在の講座ID、推奨する前の講座、発展経路を管理し、`scripts/site.py` が `v1/course-paths.json` に出力します。必須前提・教育課程の到達認定ではありません。各講座の公開URL・表示・公開状態は packages 側のカタログを使用し、講座内の単元順と教材は各講座が管理します。
+[全講座の推奨学習経路](https://kubohiroya.github.io/turbowarp-plus-packages/courses.html#recommended-learning-paths) は講座間のナビゲーションです。設計の正本は `overview/course-paths.json`。現在の講座ID、推奨する前の教材、学習段階、分野、タグ、講座内へのリンクを管理し、`scripts/site.py` が `v1/course-paths.json` に出力します。必須前提・教育課程の到達認定ではありません。単元数は固定インベントリから集計します。同一リポジトリの独立した短時間体験は activity として登録し、講座数と単元数とは区別します。各講座の公開URL・表示・公開状態は packages 側のカタログを使用し、講座内の単元順と教材は各講座が管理します。
 
 このリポジトリの `data/routes.json` は授業目的に合わせて単元を選ぶ詳細な学習経路、`data/mext.json` 等は教育課程対応、評価・監査の根拠を扱います。講座単位の全体図と単元単位の授業設計を区別します。新講座は正式公開に合わせて両リポジトリでIDを更新します。企画段階の講座は公開済みの経路に混ぜません。テンプレートの旧観察補助教材は単元別の根拠として保持しますが、公開講座の全体図からは除外します。
 

@@ -56,7 +56,7 @@ def publish(data, dest):
     target = dest / VERSION
     target.mkdir(parents=True, exist_ok=True)
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
-    (target / 'course-paths.json').write_text(encode(read_overview(data['courses'])), encoding='utf-8')
+    (target / 'course-paths.json').write_text(encode(read_overview(data['courses'], data['lessons'])), encoding='utf-8')
     audit = export(data, target)
     export_school(data, target, audit)
     for path in [dest/"booking.als", dest/"festival-v1.csv", target/"library_lab.py", target/"library-data.json"]:

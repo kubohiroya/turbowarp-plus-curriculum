@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "groups": [
     {
       "id": "entry",
@@ -9,13 +9,106 @@
       },
       "courses": [
         {
+          "id": "programming",
+          "kind": "activity",
+          "repoId": "intro",
+          "path": "programming/",
+          "titleEn": "First programming experience: One star, two points?",
+          "titleJa": "はじめてのプログラミング：星を1個取ったのに、もう2点？",
+          "description": {
+            "ja": "予想・実測・修正を通じて、イベント、変数、条件、繰り返し、定義ブロックを体験します。アカウント不要。",
+            "en": "Predict, observe and fix a small star game using events, variables, conditions, loops and custom blocks. No account required."
+          },
+          "level": "beginner",
+          "minutes": 40,
+          "activities": 5,
+          "after": [],
+          "tags": [
+            {
+              "ja": "プログラミング入門",
+              "en": "Programming basics"
+            },
+            {
+              "ja": "変数",
+              "en": "Variables"
+            },
+            {
+              "ja": "イベント",
+              "en": "Events"
+            },
+            {
+              "ja": "デバッグ",
+              "en": "Debugging"
+            }
+          ],
+          "note": {
+            "ja": "プログラミングが初めての人向け。Scratch経験者は省略できます。",
+            "en": "For first-time programmers; Scratch users may skip it."
+          }
+        },
+        {
           "id": "intro",
           "titleEn": "Plus Editor introduction",
-          "after": [],
+          "after": [
+            "programming"
+          ],
           "note": {
             "ja": "56章をすべて終える必要はありません。必要な操作から。",
             "en": "Select the essential chapters; all 56 are not required."
-          }
+          },
+          "kind": "course",
+          "level": "beginner",
+          "tags": [
+            {
+              "ja": "操作",
+              "en": "Editor"
+            },
+            {
+              "ja": "エディター",
+              "en": "Navigation"
+            },
+            {
+              "ja": "作品保存",
+              "en": "Saving"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "56単元の目次",
+                "en": "56-unit guide"
+              },
+              "path": "talk-lessons/index.html"
+            },
+            {
+              "title": {
+                "ja": "機能ガイド",
+                "en": "Feature guide"
+              },
+              "path": "features/"
+            },
+            {
+              "title": {
+                "ja": "練習環境・短縮コース・確認票",
+                "en": "Practice and checklists"
+              },
+              "path": "practice-guide.html"
+            },
+            {
+              "title": {
+                "ja": "学習の道しるべ",
+                "en": "Unit learning path"
+              },
+              "path": "learning-path.html"
+            },
+            {
+              "title": {
+                "ja": "用語索引",
+                "en": "Glossary"
+              },
+              "path": "glossary.html"
+            }
+          ]
         }
       ]
     },
@@ -31,6 +124,22 @@
           "titleEn": "Variables, lists and state",
           "after": [
             "intro"
+          ],
+          "kind": "course",
+          "level": "foundation",
+          "tags": [
+            {
+              "ja": "変数",
+              "en": "Variables"
+            },
+            {
+              "ja": "リスト",
+              "en": "Lists"
+            },
+            {
+              "ja": "状態",
+              "en": "State"
+            }
           ]
         },
         {
@@ -38,6 +147,22 @@
           "titleEn": "Functions",
           "after": [
             "state-design"
+          ],
+          "kind": "course",
+          "level": "foundation",
+          "tags": [
+            {
+              "ja": "関数",
+              "en": "Functions"
+            },
+            {
+              "ja": "定義ブロック",
+              "en": "Custom blocks"
+            },
+            {
+              "ja": "設計",
+              "en": "Design"
+            }
           ]
         },
         {
@@ -45,6 +170,22 @@
           "titleEn": "Messages and concurrency",
           "after": [
             "state-design"
+          ],
+          "kind": "course",
+          "level": "foundation",
+          "tags": [
+            {
+              "ja": "イベント",
+              "en": "Events"
+            },
+            {
+              "ja": "メッセージ",
+              "en": "Messages"
+            },
+            {
+              "ja": "並行処理",
+              "en": "Concurrency"
+            }
           ]
         },
         {
@@ -56,7 +197,23 @@
           "note": {
             "ja": "小さな作品を動かしながら早めに学ぶ。",
             "en": "Start testing a small working project early."
-          }
+          },
+          "kind": "course",
+          "level": "foundation",
+          "tags": [
+            {
+              "ja": "デバッグ",
+              "en": "Debugging"
+            },
+            {
+              "ja": "テスト",
+              "en": "Testing"
+            },
+            {
+              "ja": "観察",
+              "en": "Observation"
+            }
+          ]
         },
         {
           "id": "git",
@@ -67,7 +224,53 @@
           "note": {
             "ja": "前編は早めに。後編・応用編は共同開発や公開の段階で。",
             "en": "Start with Part 1; return to the later parts for collaboration and publishing."
-          }
+          },
+          "kind": "course",
+          "level": "foundation",
+          "tags": [
+            {
+              "ja": "Git",
+              "en": "Git"
+            },
+            {
+              "ja": "履歴",
+              "en": "History"
+            },
+            {
+              "ja": "共同制作",
+              "en": "Collaboration"
+            },
+            {
+              "ja": "GitHub",
+              "en": "GitHub"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "前編：GitHubなしで学ぶGit",
+                "en": "Part 1: Git without GitHub"
+              },
+              "path": "talk-lessons/local.html",
+              "units": 10
+            },
+            {
+              "title": {
+                "ja": "後編：GitHubで共同制作",
+                "en": "Part 2: Collaborate on GitHub"
+              },
+              "path": "talk-lessons/github.html",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "応用編：紙芝居を共同制作",
+                "en": "Applied: collaborative Kamishibai"
+              },
+              "path": "talk-lessons/applied.html",
+              "units": 10
+            }
+          ]
         }
       ],
       "note": {
@@ -88,6 +291,52 @@
           "after": [
             "state-design",
             "functions"
+          ],
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "探索",
+              "en": "Search"
+            },
+            {
+              "ja": "整列",
+              "en": "Sorting"
+            },
+            {
+              "ja": "データ構造",
+              "en": "Data structures"
+            },
+            {
+              "ja": "計算量",
+              "en": "Complexity"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "前編：探索・整列",
+                "en": "Part 1: Search and sorting"
+              },
+              "path": "talk-lessons/index.html#p1",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "中編：データ構造",
+                "en": "Part 2: Data structures"
+              },
+              "path": "talk-lessons/index.html#p2",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "後編：再帰・グラフ・計算量",
+                "en": "Part 3: Recursion, graphs and complexity"
+              },
+              "path": "talk-lessons/index.html#p3",
+              "units": 5
+            }
           ]
         },
         {
@@ -100,7 +349,53 @@
           "note": {
             "ja": "メッセージによる並行処理から、計算の分担と効率の比較へ。",
             "en": "Move from message-based concurrency to measuring and comparing divided computation."
-          }
+          },
+          "kind": "course",
+          "level": "advanced",
+          "tags": [
+            {
+              "ja": "並行処理",
+              "en": "Concurrency"
+            },
+            {
+              "ja": "並列処理",
+              "en": "Parallelism"
+            },
+            {
+              "ja": "Wasm",
+              "en": "Wasm"
+            },
+            {
+              "ja": "WebGPU",
+              "en": "WebGPU"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "前編：同時に進める",
+                "en": "Part 1: Concurrent tasks"
+              },
+              "path": "talk-lessons/index.html#p1",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "中編：分担して集める",
+                "en": "Part 2: Distributing tasks"
+              },
+              "path": "talk-lessons/index.html#p2",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "後編：速さの理由を調べる",
+                "en": "Part 3: Measuring performance"
+              },
+              "path": "talk-lessons/index.html#p3",
+              "units": 5
+            }
+          ]
         }
       ],
       "note": {
@@ -126,7 +421,53 @@
           "note": {
             "ja": "シンプルな契約を設計・移植し、同じ部品を二作品で検証。",
             "en": "Design and transfer a simple contract; verify one component in two projects."
-          }
+          },
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "部品",
+              "en": "Components"
+            },
+            {
+              "ja": "再利用",
+              "en": "Reuse"
+            },
+            {
+              "ja": "設計",
+              "en": "Design"
+            },
+            {
+              "ja": "テスト",
+              "en": "Testing"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "前編：シンプルさと境界",
+                "en": "Part 1: Simplicity and boundaries"
+              },
+              "path": "talk-lessons/index.html#p1",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "中編：二つの作品で使う",
+                "en": "Part 2: Use in two projects"
+              },
+              "path": "talk-lessons/index.html#p2",
+              "units": 5
+            },
+            {
+              "title": {
+                "ja": "後編：渡して、育てる",
+                "en": "Part 3: Transfer and maintain"
+              },
+              "path": "talk-lessons/index.html#p3",
+              "units": 5
+            }
+          ]
         },
         {
           "id": "refactoring",
@@ -136,6 +477,22 @@
             "debugging",
             "git",
             "component-design"
+          ],
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "リファクタリング",
+              "en": "Refactoring"
+            },
+            {
+              "ja": "設計",
+              "en": "Design"
+            },
+            {
+              "ja": "テスト",
+              "en": "Testing"
+            }
           ]
         },
         {
@@ -148,7 +505,23 @@
           "note": {
             "ja": "基礎の実習からペアで始めることもできます。",
             "en": "Pair work can also begin in the foundation exercises."
-          }
+          },
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "共同制作",
+              "en": "Collaboration"
+            },
+            {
+              "ja": "レビュー",
+              "en": "Review"
+            },
+            {
+              "ja": "Git",
+              "en": "Git"
+            }
+          ]
         },
         {
           "id": "extension-authoring",
@@ -161,7 +534,23 @@
           "note": {
             "ja": "基本のコード設計を踏まえ、独自のブロックを作る。",
             "en": "Build custom blocks on the basics of program design."
-          }
+          },
+          "kind": "course",
+          "level": "advanced",
+          "tags": [
+            {
+              "ja": "拡張",
+              "en": "Extensions"
+            },
+            {
+              "ja": "JavaScript",
+              "en": "JavaScript"
+            },
+            {
+              "ja": "ブロック",
+              "en": "Blocks"
+            }
+          ]
         },
         {
           "id": "vibe-coding",
@@ -175,7 +564,36 @@
           "note": {
             "ja": "AIの変更を読んでテストし、必要なら元へ戻す。",
             "en": "Review and test AI changes, and restore earlier versions when needed."
-          }
+          },
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "AI",
+              "en": "AI"
+            },
+            {
+              "ja": "共同制作",
+              "en": "Collaboration"
+            },
+            {
+              "ja": "レビュー",
+              "en": "Review"
+            },
+            {
+              "ja": "テスト",
+              "en": "Testing"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "実AIを使う実習",
+                "en": "Practice with real AI"
+              },
+              "path": "talk-lessons/real-ai.html"
+            }
+          ]
         }
       ],
       "note": {
@@ -199,7 +617,41 @@
           "note": {
             "ja": "入門直後から始められます。",
             "en": "You can start immediately after the introduction."
-          }
+          },
+          "kind": "course",
+          "level": "beginner",
+          "tags": [
+            {
+              "ja": "紙芝居",
+              "en": "Kamishibai"
+            },
+            {
+              "ja": "台本",
+              "en": "Scripts"
+            },
+            {
+              "ja": "物語",
+              "en": "Storytelling"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "入門編",
+                "en": "Introductory part"
+              },
+              "path": "talk-lessons/",
+              "units": 6
+            },
+            {
+              "title": {
+                "ja": "ブロック台本編",
+                "en": "Block script part"
+              },
+              "path": "blocks/",
+              "units": 19
+            }
+          ]
         },
         {
           "id": "remix",
@@ -210,7 +662,23 @@
           "note": {
             "ja": "入門から実践可能。配布する部品の設計は「再利用のための部品づくり」で深める。",
             "en": "Start after the introduction; study reusable component design to make components for others."
-          }
+          },
+          "kind": "course",
+          "level": "beginner",
+          "tags": [
+            {
+              "ja": "再利用",
+              "en": "Reuse"
+            },
+            {
+              "ja": "リミックス",
+              "en": "Remix"
+            },
+            {
+              "ja": "出典",
+              "en": "Credits"
+            }
+          ]
         }
       ],
       "note": {
@@ -234,7 +702,23 @@
           "note": {
             "ja": "どの経路でも、試せる作品ができたら利用者に試してもらい、改善する。",
             "en": "Once you have a playable draft in any route, observe a user and improve it."
-          }
+          },
+          "kind": "course",
+          "level": "beginner",
+          "tags": [
+            {
+              "ja": "評価",
+              "en": "Evaluation"
+            },
+            {
+              "ja": "観察",
+              "en": "Observation"
+            },
+            {
+              "ja": "改善",
+              "en": "Improvement"
+            }
+          ]
         }
       ]
     },
@@ -254,7 +738,23 @@
           "note": {
             "ja": "受け手の環境で開き直し、必要な許諾・出典・配布手順を確認する。",
             "en": "Reopen in the recipient’s environment and verify permissions, credits and launch instructions."
-          }
+          },
+          "kind": "course",
+          "level": "intermediate",
+          "tags": [
+            {
+              "ja": "公開",
+              "en": "Publishing"
+            },
+            {
+              "ja": "発表",
+              "en": "Presentation"
+            },
+            {
+              "ja": "配布",
+              "en": "Distribution"
+            }
+          ]
         }
       ]
     }

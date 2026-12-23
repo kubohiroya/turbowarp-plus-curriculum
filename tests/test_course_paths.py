@@ -15,16 +15,21 @@ class CoursePaths(TestCase):
     def setUpClass(cls):
         cls.data = compile_data(read_parts(ROOT / 'data'))
         cls.courses = cls.data['courses']
-        cls.overview = read_overview(cls.courses)
+        cls.overview = read_overview(cls.courses, cls.data['lessons'])
 
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
-        self.assertEqual(len(nodes), 17)
-        self.assertEqual({n['id'] for n in nodes}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
+        self.assertEqual(len(nodes), 18)
+        self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 1)
+        self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
         by_id = {n['id']: n for n in nodes}
         self.assertEqual(by_id['kamishibai-authoring']['after'], ['intro'])
         self.assertEqual(by_id['git']['after'], ['intro'])
+        self.assertEqual(by_id['programming']['minutes'], 40)
+        self.assertEqual(by_id['programming']['path'], 'programming/')
+        self.assertEqual(by_id['intro']['units'], 56)
+        self.assertEqual(by_id['intro']['after'], ['programming'])
         self.assertIn('debugging', by_id['vibe-coding']['after'])
         self.assertIn('git', by_id['vibe-coding']['after'])
         self.assertIn('events', by_id['parallel']['after'])
