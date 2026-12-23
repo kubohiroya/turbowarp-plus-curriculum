@@ -75,6 +75,10 @@ def report(data):
         state,level,gap=classify(i,now[k])
         if k in gaps and state=='部分対応':
             gap=gaps[k]
+        if i['standard'] in SCHOOL and state=='部分対応' and k not in gaps:
+            missing=[a['gap'] for m in now[k] for a in m.get('assessments',[]) if a.get('gap')]
+            if missing:
+                gap=' '.join(missing)
         if not counted:
             gap='分類見出し・トピック。下位目標へ継承しない'
         if any(m['version']!=i['version'] for m in before[k]):

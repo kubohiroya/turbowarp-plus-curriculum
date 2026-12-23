@@ -35,7 +35,7 @@ class Coverage(TestCase):
         b = self.audit['initial']
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
-        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),25)
+        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),44)
         self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),100)
         self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),93)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')
@@ -58,3 +58,21 @@ class Coverage(TestCase):
                 self.assertNotIn(None,row)
                 if row['単元']:
                     self.assertTrue(row['固定根拠'] and row['評価課題'])
+
+    def test_school(self):
+        tasks=json.loads((self.target/'school.json').read_text())
+        self.assertEqual(set(tasks),{k for k in self.rows if k.startswith('mext-')})
+        self.assertEqual(len({r['id'] for r in tasks.values()}),57)
+        self.assertEqual(Counter(r['standard'] for r in tasks.values() if r['decision']=='部分対応'),
+                         {'mext-jhs-d':4,'mext-i':12,'mext-ii':11})
+        self.assertEqual(sum(r['previous']=='部分対応' for r in tasks.values()),8)
+        for uid,r in tasks.items():
+            self.assertEqual(r['decision'].removeprefix('直接根拠は'),self.rows[uid]['state'])
+            self.assertEqual(len(set(r['criteria'])),2)
+            self.assertIn('/blob/',r['pin'])
+            self.assertTrue(r['artifact'] and r['condition'])
+            self.assertTrue(r['kind']=='code' or len(r['sources'])==2)
+        with (self.target/'school.csv').open(encoding='utf-8-sig',newline='') as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual([r['項目ID'] for r in rows],list(tasks))
+        self.assertTrue(all(None not in r for r in rows))
