@@ -1,0 +1,45 @@
+"""Generate a self-contained Pages directory from the pinned curriculum."""
+from pathlib import Path
+import shutil
+from collections import Counter
+from urllib.parse import quote
+if __package__:
+    from .build import ROOT, compile_data, read_parts, encode
+else:
+    from build import ROOT, compile_data, read_parts, encode
+
+BASE = 'https://kubohiroya.github.io/'
+VERSION = 'v1'
+
+
+def publish(data, dest):
+    numbers = Counter()
+    for lesson in data['lessons']:
+        course, uid = lesson['course'], lesson['id']
+        numbers[course] += 1
+        n = f'{numbers[course]:02}'
+        root = BASE + 'turbowarp-plus-guides-' + course + '/'
+        parallel = course == 'parallel'
+        lesson['guide'] = root + 'talk-lessons/' + (n+'.html' if parallel else '#chapter-'+n)
+        project = root + ('talk-lessons/'+uid+'.sb3' if parallel else 'work/'+uid+'-4.0.sb3')
+        params = 'lang=ja&screen=editor&' + ('' if parallel else 'autoplay=1&')
+        lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
+        if course == 'kamishibai-authoring' and uid.startswith('block-'):
+            stem = root+'blocks/'+uid[6:]
+            lesson['guide'] = stem+'.html'
+            lesson['editor'] = (BASE+'turbowarp-plus-editor/editor.html?lang=ja&mode=edit&screen=editor'
+                                +'&tutorial_url='+quote(stem+'-talk-4.0.sb3',safe='')
+                                +'&project_url='+quote(stem+'.sb3',safe=''))
+    for route in data['paths']:
+        selected = {x['course']+'/'+x['id']:x for x in data['lessons'] if x['course']+'/'+x['id'] in route['lessons']}
+        route['minutes'] = sum(x.get('minutes', 15) for x in selected.values())
+        route['estimated'] = any('minutes' not in x for x in selected.values())
+    target = dest / VERSION
+    target.mkdir(parents=True, exist_ok=True)
+    (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
+    for src in (ROOT/'web').iterdir():
+        shutil.copyfile(src, dest/src.name)
+
+
+if __name__ == '__main__':
+    publish(compile_data(read_parts(ROOT/'data')), ROOT/'build/site')

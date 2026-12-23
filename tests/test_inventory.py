@@ -10,7 +10,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual({c['id']: c['sha'] for c in DATA['courses']}, REVISIONS)
         counts = Counter(x['course'] for x in DATA['lessons'])
         self.assertEqual(counts.pop('parallel'), 15)
-        self.assertEqual((len(counts), sum(counts.values())), (14, 152))
+        self.assertEqual((len(counts), sum(counts.values())), (14, 171))
         self.assertEqual(counts['intro'], 56)
         self.assertEqual(counts['git'], 15)
         for unit in DATA['lessons']:
@@ -27,7 +27,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual([x[:2] for x in git], ['前編']*10 + ['後編']*5)
         self.assertEqual(sum(any(a.startswith('操作待ち') for a in u['activities']) for u in units), 13)
         planned = {x['id'] for x in units if x['notes']=='計画のみ'}
-        self.assertEqual(len(planned), 14)
+        self.assertEqual(len(planned), 0)
         self.assertEqual({m['lesson'].split('/')[1] for m in DATA['mappings'] if m['level']==0}, planned)
         unit = next(u for u in units if u['id']=='debugging-repair')
         changed = list(links(dict(id='debugging', sha='a'*40), unit, unit['url'], False))

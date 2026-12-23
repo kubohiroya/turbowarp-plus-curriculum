@@ -1,0 +1,89 @@
+'use strict';
+const $ = s => document.querySelector(s);
+const results = $('#results'), statusLine = $('#status'), search = $('input'), filter = $('select');
+const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = (url,title) => '<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(title)+' ↗</a>';
+const level = ['未確認','説明','利用・実装','比較・評価'];
+const stages = {L0:'創作入門',L1:'中学校',L2:'情報Ⅰ',L3:'情報Ⅱ',L4:'大学・専門'};
+const plans = {
+ story:['クリックと文字入力','作った場面を友達に見せ、切り替わる理由を説明する。','紙に描いた絵コンテで順序を確かめる。'],
+ remix:['作品を開いて保存できる','借りた素材と自分の変更を分け、出典と利用条件を記録する。','配布許可のある練習素材を使う。'],
+ design:['動く作品と協力者','案内を一つだけ変え、同じ条件で観察した反応を比べる。','協力者がいない時は観察計画まで。実施とは区別する。'],
+ 'debug-to-refactor':['変数とメッセージ','失敗を再現し、修正後に同じ検査をする。整理後も結果が変わらないことを示す。','停止できない環境では値を表に書き出す。'],
+ teams:['分岐・反復を使える','運転役と観察役を交代し、原因と修正をそれぞれ説明する。','遠隔共有の代わりに1台を交代で使う。'],
+ parallel:['緑の旗、反復、メッセージ','同じ結果を確認してから所要時間と応答性を比べ、端末差を述べる。','Worker・Wasm・WebGPUの非対応時は対応端末の班が記録した実験結果を読み、実測と区別する。'],
+ 'git-local':['SB3の保存と読み込み','変更を一つずつ記録し、過去の版と比較する。GitHub不要。','練習フォルダを使い、自分の作品を保護する。'],
+ 'git-remote':['Git前編、GitHubアカウント、練習先の権限','変更を共有し、レビューを経て取り込んだ版を2人で照合する。','認証できない時は図解で手順を追い、実操作は未実施と記録する。']
+};
+const key = l=>l.course+'/'+l.id;
+const index = rows=>new Map(rows.map(x=>[x.id,x]));
+const normalize = s=>s.normalize('NFKC').toLowerCase();
+async function start(){
+ const res=await fetch('v1/curriculum.json');
+ if(!res.ok) throw Error(res.status);
+ const d=await res.json(), items=index(d.items), courses=index(d.courses), standards=index(d.standards);
+ const lessons=new Map(d.lessons.map(l=>[key(l),l]));
+ const byItem=new Map(), byLesson=new Map();
+ for(const m of d.mappings){
+   for(const [map,k] of [[byItem,m.item],[byLesson,m.lesson]]){
+     if(!map.has(k)) map.set(k,[]);
+     map.get(k).push(m);
+   }
+ }
+ const targets=d.items.filter(i=>i.standard==='j17'?i.kind==='outcome':i.kind!=='section');
+ const met=i=>(byItem.get(i.id)||[]).some(m=>m.status==='reviewed'&&m.level>=(i.expected||1));
+ const related=i=>(byItem.get(i.id)||[]).some(m=>m.level>0);
+ const state=i=>met(i)?'確認済み':related(i)?'部分対応':'対応根拠なし';
+ const label=i=>standards.get(i.standard).title+' · '+i.locator;
+ const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+'</div>';
+ const info=l=>'<p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l);
+ const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
+ const standardLinks=l=>(byLesson.get(key(l))||[]).map(m=>{
+   const i=items.get(m.item);
+   return '<details><summary>'+esc(label(i))+'</summary>'+esc(i.summary||i.title)+evidence(m)+link(i.url,'原典')+'</details>';
+ }).join('')||'<p>'+esc(l.notes)+'</p>';
+ const unit=l=>'<article><small>'+esc(courses.get(l.course).title)+'</small><h2>'+esc(l.title)+'</h2>'+info(l)+standardLinks(l)+'</article>';
+ const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
+ '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
+ (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
+ const path=p=>{
+   const [pre,task,alt]=plans[p.id];
+   return '<article><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p><p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
+   p.lessons.map((k,n)=>{const l=lessons.get(k);return '<details><summary>'+(n+1)+'　'+esc(l.title)+'</summary>'+info(l)+standardLinks(l)+'</details>';}).join('')+'</details></article>';
+ };
+ let mode,limit;
+ function refresh(){
+   const q=normalize(search.value.trim()), group=filter.value;
+   const matches=parts=>!q||normalize(parts.join(' ')).includes(q);
+   let rows, render, note='';
+   if(mode==='paths'){
+     rows=d.paths;render=path;note='標準時間が未設定の単元は15分で概算。複数経路を通した実習は重複を除いて約'+[...new Set(rows.flatMap(p=>p.lessons))].reduce((n,k)=>n+(lessons.get(k).minutes||15),0)+'分。';
+   }else if(mode==='lessons'){
+     rows=d.lessons.filter(l=>(!group||l.course===group)&&matches([key(l),courses.get(l.course).title,l.title,l.assessment,...l.goals,...(byLesson.get(key(l))||[]).map(m=>m.item)])); render=unit;
+   }else{
+     const scoped=i=>!group||i.standard===group;
+     const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
+     note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+   }
+   statusLine.textContent=rows.length+'件　'+note;
+   results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
+   const more=results.querySelector('button');
+   if(more)more.onclick=()=>{const n=limit;limit+=40;refresh();const el=results.children[n];el.tabIndex=-1;el.focus()};
+ }
+ function reset(){
+   const [tab,id]=location.hash.slice(1).split('/');
+   mode=['items','lessons','gaps'].includes(tab)?tab:'paths';
+   for(const a of document.querySelectorAll('#tabs a')){
+     if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   }
+   $('#filters').hidden=mode==='paths';
+   filter.replaceChildren(new Option('すべて',''),...[...(mode==='lessons'?courses:standards).values()].map(x=>new Option(x.title,x.id)));
+   if(id&&Array.from(filter.options).some(x=>x.value===id))filter.value=id;
+   limit=40;search.value='';refresh();
+ }
+ search.oninput=filter.onchange=()=>{limit=40;refresh()};
+ window.onhashchange=reset;reset();
+}
+start().catch(e=>{statusLine.textContent='読み込みに失敗しました。上の全講座一覧からも教材を開けます。';console.error(e)});

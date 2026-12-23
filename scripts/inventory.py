@@ -1,6 +1,5 @@
 """Extract pinned evidence from local, unmodified course checkouts (#275)."""
 import argparse
-import csv
 import json
 from pathlib import Path
 import re
@@ -19,7 +18,7 @@ REVISIONS = {
     'intro': '00e60dc799082d216ba3c91c9ed1c8e66bdfbe15',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
-    'parallel': '2e6fcac49a49f55fa9b5a6b010d544264701f6f0',
+    'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
     'remix': 'cc67b50997aa23c2b8dd9ea919f6c58f65f7677e',
@@ -68,6 +67,9 @@ def links(course, lesson, url, reviewed):
     uid = lesson['id']
     key = f"{course['id']}/{uid}"
     area = next((a for a, ids in OVERRIDES.items() if uid in ids.split()), AREAS.get(course['id']))
+    if course['id']=='kamishibai-authoring' and uid.startswith('block-'):
+        lesson['notes'] += '／基準未調査'
+        return
     if not area:
         if reviewed and course['id'] == 'intro':
             lesson['notes'] += '／対応なし（単独の画面操作・保存先等の確認。別の作品に適用する課題を要する）'
@@ -112,28 +114,25 @@ def script_evidence(path, presentation):
 def units(folder, course):
     base = f"{course['repo']}/blob/{course['sha']}/story/"
     story = folder / 'story'
-    if course['id'] == 'parallel' and not (story/'course.json').exists():
-        rows = csv.DictReader((story/'course.tsv').read_text().splitlines(), delimiter='\t')
-        for i, row in enumerate(rows, 1):
-            # The TSV has no IDs. Preserve the provisional keys until an explicit migration.
-            unit = dict(id=f'parallel-{i:02d}', title=row['題名'], goals=[row['目標']],
-                        url=base + f'course.tsv#L{i+1}', activities=[row['操作とブロック']],
-                        assessment=row['評価の観点'], environment=row['端末'], notes='計画のみ')
-            if i == 1:
-                src = 'lessons/parallel-start.k4.yml'
-                var, anchor, line, _ = script_evidence(story/src, {})
-                if row['題名'] != var['title']:
-                    raise ValueError('parallel pilot mismatch')
-                unit.update(url=base + src + f'#L{line}', notes=f'{anchor}／体験版')
-            yield unit
-        return
     manifest = read(story/'course.json')
-    checks = read(story/'assessment-checks.json') if course['id'] != 'git' else {}
+    checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel') else {}
     for spec in manifest['lessons']:
         uid = spec['id']
         presentation = read(story/spec['presentation'])
         if presentation['id'] != uid:
             raise ValueError(f'{uid}: presentation mismatch')
+        if course['id'] == 'parallel':
+            source = (story/spec['source']).read_text()
+            anchor = 'try-' + uid[-2:]
+            marker = f'"anchor": "{anchor}"'
+            if source.count(marker) != 1 or not (folder/'docs'/presentation['project']).is_file():
+                raise ValueError('parallel source mismatch: ' + uid)
+            line = source[:source.index(marker)].count('\n') + 1
+            yield dict(id=uid, title=presentation['title'], goals=[presentation['goal']],
+                       activities=[presentation['practice']], assessment=presentation['rubric'],
+                       url=base + spec['source'] + f'#L{line}', notes=anchor,
+                       environment=presentation['requires'] + ' 端末区分 ' + presentation['device'])
+            continue
         var, anchor, line, waits = script_evidence(story/spec['source'], presentation)
         unit = dict(id=uid, title=var['title'], goals=[var['summary']], url=base + spec['source'] + f'#L{line}',
                     notes=anchor, activities=waits)
@@ -143,6 +142,16 @@ def units(folder, course):
         else:
             unit['assessment'] = checks[uid]
         yield unit
+    if course['id'] == 'kamishibai-authoring':
+        import yaml
+        for name, check in read(story/'blocks/assessment-checks.json').items():
+            rel = f'blocks/{name}.k4.yml'
+            source = (story/rel).read_text()
+            v = yaml.safe_load(source)['variables']
+            line = next(i for i,t in enumerate(source.splitlines(),1) if 'anchor: practice-' in t)
+            yield dict(id='block-'+name, title=v['title'], goals=[v['summary']],
+                       url=base+rel+f'#L{line}', assessment=check,
+                       notes='ブロック台本編', activities=[check])
 
 
 def generate(root):

@@ -1,0 +1,27 @@
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from unittest import TestCase
+import json
+from urllib.parse import urlsplit, parse_qs
+from scripts.build import ROOT, compile_data, read_parts
+from scripts.site import publish
+
+
+class Site(TestCase):
+    def test_public_contract(self):
+        with TemporaryDirectory() as folder:
+            dest = Path(folder)
+            publish(compile_data(read_parts(ROOT/'data')), dest)
+            data = json.loads((dest/'v1/curriculum.json').read_text())
+            self.assertEqual(len(data['lessons']), 186)
+            self.assertEqual(len({l['editor'] for l in data['lessons']}), 186)
+            for unit in data['lessons']:
+                query = parse_qs(urlsplit(unit['editor']).query)
+                self.assertTrue(query['project_url'][0].endswith('.sb3'))
+                self.assertIn('guides-'+unit['course']+'/', unit['guide'])
+                if unit['id'].startswith('block-'):
+                    self.assertIn('tutorial_url',query)
+            self.assertEqual({p['stage'] for p in data['paths']},set('L'+str(i) for i in range(5)))
+            for p in data['paths']:
+                self.assertIn(p['id'], (dest/'app.js').read_text())
+                self.assertGreater(p['minutes'],0)
