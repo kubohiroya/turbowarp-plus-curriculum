@@ -24,6 +24,12 @@ def publish(data, dest):
         project = root + ('talk-lessons/'+uid+'.sb3' if parallel else 'work/'+uid+'-4.0.sb3')
         params = 'lang=ja&screen=editor&' + ('' if parallel else 'autoplay=1&')
         lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
+        if course == 'template':
+            source = next(c for c in data['courses'] if c['id'] == course)
+            folder = source['sha'] + '/story/inspector/'
+            lesson['guide'] = source['repo'] + '/tree/' + folder
+            project = source['repo'].replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/' + folder + uid + '-4.0.sb3'
+            lesson['editor'] = BASE + 'turbowarp-plus-editor/editor.html?' + params + 'project_url=' + quote(project, safe='')
         if course == 'kamishibai-authoring' and uid.startswith('block-'):
             stem = root+'blocks/'+uid[6:]
             lesson['guide'] = stem+'.html'

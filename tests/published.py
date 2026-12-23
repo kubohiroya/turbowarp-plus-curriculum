@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     # This smoke test targets the deployed release, including during a staged rollout.
     published = page.request.get(BASE+'packages/curriculum/v1/curriculum.json').json()
     git_count = sum(l['course']=='git' for l in published['lessons'])
-    assert (git_count, len(published['lessons']), len(published['paths'])) in ((15,186,8),(25,196,9))
+    assert (git_count, len(published['lessons']), len(published['paths'])) in ((15,186,8),(25,196,9),(25,198,10))
     expect(page.locator('#results article')).to_have_count(len(published['paths']), timeout=30000)
     page.locator('a[href="#items"]').click()
     page.locator('select').select_option('mext-i')

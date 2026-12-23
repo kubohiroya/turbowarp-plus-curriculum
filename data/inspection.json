@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "courses": [
+    {
+      "id": "template",
+      "title": "プラとモコの観察実習（補助教材）",
+      "repo": "https://github.com/kubohiroya/turbowarp-plus-guides-template",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd"
+    }
+  ],
+  "lessons": [
+    {
+      "course": "template",
+      "id": "binary-search",
+      "title": "二分探索で候補を絞る",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10",
+      "minutes": 25,
+      "goals": [
+        "整列が必要な理由と、次に除外する範囲を説明できる。"
+      ],
+      "activities": [
+        "9を探すときに読む位置を予想する。履歴の2〜4件目で low・mid・high を書き、8でも試す。",
+        "「観察を開く」で実習の数列を選び、記録開始後に X の山を実行する。記録を終了して履歴を読む。"
+      ],
+      "environment": "TurboWarp Plus Editor。手動では「コード → データ構造の観察」。表示できないときは紙に添字と値を書く。",
+      "assessment": "整列が必要な理由と、次に除外する範囲を説明できる。 完成例から比較条件を一つ変え、予想・変更箇所・記録の有無による結果・理由を提出する。",
+      "notes": "完成例を使う実習。操作回数と実行時間を区別する。"
+    },
+    {
+      "course": "template",
+      "id": "bubble-sort",
+      "title": "バブルソートで交換と確定区間を追う",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10",
+      "minutes": 25,
+      "goals": [
+        "比較6回と交換3回を区別し、同じ値を交換しない理由と各周で確定する位置を説明できる。"
+      ],
+      "activities": [
+        "[3,1,3,2] の最初の交換を予想する。4件目に戻し、交換の前後を記す。",
+        "「観察を開く」で実習の数列を選び、記録開始後に X の山を実行する。記録を終了して履歴を読む。"
+      ],
+      "environment": "TurboWarp Plus Editor。手動では「コード → データ構造の観察」。表示できないときは紙に添字と値を書く。",
+      "assessment": "比較6回と交換3回を区別し、同じ値を交換しない理由と各周で確定する位置を説明できる。 完成例から比較条件を一つ変え、予想・変更箇所・記録の有無による結果・理由を提出する。",
+      "notes": "完成例を使う実習。操作回数と実行時間を区別する。"
+    }
+  ],
+  "mappings": [
+    {
+      "lesson": "template/binary-search",
+      "item": "mext-i-3-a-2",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。"
+    },
+    {
+      "lesson": "template/binary-search",
+      "item": "j17.AL.fundamental-data-structures-and-algorithms.outcome2",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "整列が必要な理由と、次に除外する範囲を説明できる。 入力規模と計算量の一般的な関係は別課題。"
+    },
+    {
+      "lesson": "template/binary-search",
+      "item": "j17.SDF.algorithms-and-design",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/binary-search.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "実行前の予想を履歴と照合する。アルゴリズムの独力設計は別課題。"
+    },
+    {
+      "lesson": "template/bubble-sort",
+      "item": "mext-i-3-a-2",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "実行手順を追い、条件を変更して出力を検証する。全体の独力実装は別課題。"
+    },
+    {
+      "lesson": "template/bubble-sort",
+      "item": "j17.AL.fundamental-data-structures-and-algorithms.outcome2",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "比較6回と交換3回を区別し、同じ値を交換しない理由と各周で確定する位置を説明できる。 入力規模と計算量の一般的な関係は別課題。"
+    },
+    {
+      "lesson": "template/bubble-sort",
+      "item": "j17.SDF.algorithms-and-design",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-template/blob/76984c37925bb721dd13ad882f45a8d4f465dedd/story/inspector/bubble-sort.presentation.json#L10",
+      "sha": "76984c37925bb721dd13ad882f45a8d4f465dedd",
+      "reason": "実行前の予想を履歴と照合する。アルゴリズムの独力設計は別課題。"
+    }
+  ],
+  "paths": [
+    {
+      "stage": "L2",
+      "id": "array-inspection",
+      "title": "配列を観察して探索と整列を説明する",
+      "lessons": [
+        "template/binary-search",
+        "template/bubble-sort"
+      ]
+    }
+  ]
+}
