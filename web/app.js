@@ -37,7 +37,8 @@ async function start(){
  const state=i=>met(i)?'確認済み':related(i)?'部分対応':'対応根拠なし';
  const label=i=>standards.get(i.standard).title+' · '+i.locator;
  const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+'</div>';
- const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l);
+ const transfer=l=>l.transfer?'<p><b>応用課題（練習用コピー）</b>　'+esc(l.transfer.task)+'</p><p><b>記録すること</b>　'+esc(l.transfer.record)+'</p>'+link(l.transfer.evidence,'応用課題の出典'):'';
+ const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l)+transfer(l);
  const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
  const standardLinks=l=>(byLesson.get(key(l))||[]).map(m=>{
    const i=items.get(m.item);
@@ -61,7 +62,7 @@ async function start(){
    if(mode==='paths'){
      rows=d.paths;render=path;note='標準時間が未設定の単元は15分で概算。複数経路を通した実習は重複を除いて約'+[...new Set(rows.flatMap(p=>p.lessons))].reduce((n,k)=>n+(lessons.get(k).minutes||15),0)+'分。';
    }else if(mode==='lessons'){
-     rows=d.lessons.filter(l=>(!group||l.course===group)&&matches([key(l),courses.get(l.course).title,l.title,l.assessment,...l.goals,...(byLesson.get(key(l))||[]).map(m=>m.item)])); render=unit;
+     rows=d.lessons.filter(l=>(!group||l.course===group)&&matches([key(l),courses.get(l.course).title,l.title,l.assessment,l.transfer?.task,l.transfer?.record,...l.goals,...(byLesson.get(key(l))||[]).map(m=>m.item)])); render=unit;
    }else{
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
