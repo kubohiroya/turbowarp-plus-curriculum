@@ -91,7 +91,21 @@ async function start(){
    ['j17.CN.interactive-visualization.outcome4','ページ数と貸出日数の関連を読み取り、別の説明を挙げる。'],
    ['j17.CN.interactive-visualization.outcome5','貸出番号の確認と傾向の比較に表と散布図を使い分ける。']
  ]);
+ const pose=link('https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/','追加実習　ポーズ判定の評価');
+ const poseTasks=new Map([
+   ['mext-ii-1-a-3','ポーズで進む紙芝居が演じ手と作り手の表現をどう変えるか説明する。'],
+   ['mext-ii-1-i-3','誤判定や撮影を望まない場合を踏まえ、ボタン操作を併用する意義を考える。'],
+   ['mext-ii-3-a-2','腕の高さと背景から各クラスの中心を求め、近い中心を使って分類する。'],
+   ['mext-ii-3-a-3','学習・比較・最終確認を分け、混同行列からクラス別の誤り率を求める。'],
+   ['mext-ii-3-i-1','腕と正解を固定し、両方の背景を同数ずつ学習できるようにする。'],
+   ['mext-ii-3-i-2','学習した分類器と人が決めたルールを、減らしたい誤りに即して選ぶ。'],
+   ['mext-ii-3-i-3','背景変更で正解率が変わらなくても予測が変わる例を示し、適用限界を述べる。'],
+   ['j17.IS.basic-machine-learning.outcome2','ポーズ判定で入力する二つの特徴量と予測対象を区別する。'],
+   ['j17.IS.basic-machine-learning.outcome5','学習例からクラスの中心を計算し、別の例で分類の正解率を測る。'],
+   ['j17.SP.privacy-and-civil-liberties.outcome5','撮影を伴う判定と架空データでの代替を比べ、保存・削除とプライバシーへの影響を評価する。']
+ ]);
  const practice=new Map([
+   ...['kamishibai-authoring/block-pose','playtesting/playtesting-change','playtesting/playtesting-again'].map(k=>[k,pose]),
    ...['state-design/state-design-scope','debugging/debugging-find'].map(k=>[k,library]),
    ...['state-design/state-design-owners','debugging/debugging-reproduce','debugging/debugging-regression'].map(k=>[k,control]),
    ...['events/events-message','events/events-guard','events/events-ownership'].map(k=>[k,network]),
@@ -117,6 +131,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (poseTasks.has(i.id)?'<p>'+pose+'　'+esc(poseTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (libraryTasks.has(i.id)?'<p>'+library+'　'+esc(libraryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (controlTasks.has(i.id)?'<p>'+control+'　'+esc(controlTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (networkTasks.has(i.id)?'<p>'+network+'　'+esc(networkTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -140,7 +155,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
