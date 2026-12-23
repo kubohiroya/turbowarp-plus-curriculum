@@ -116,12 +116,26 @@
       },
       "courses": [
         {
+          "id": "component-design",
+          "titleEn": "Building reusable components",
+          "after": [
+            "state-design",
+            "functions",
+            "debugging"
+          ],
+          "note": {
+            "ja": "シンプルな契約を設計・移植し、同じ部品を二作品で検証。",
+            "en": "Design and transfer a simple contract; verify one component in two projects."
+          }
+        },
+        {
           "id": "refactoring",
           "titleEn": "Refactoring",
           "after": [
             "functions",
             "debugging",
-            "git"
+            "git",
+            "component-design"
           ]
         },
         {
@@ -141,7 +155,8 @@
           "titleEn": "Extension authoring",
           "after": [
             "functions",
-            "debugging"
+            "debugging",
+            "component-design"
           ],
           "note": {
             "ja": "基本のコード設計を踏まえ、独自のブロックを作る。",
@@ -154,7 +169,8 @@
           "after": [
             "functions",
             "debugging",
-            "git"
+            "git",
+            "component-design"
           ],
           "note": {
             "ja": "AIの変更を読んでテストし、必要なら元へ戻す。",
@@ -192,8 +208,8 @@
             "intro"
           ],
           "note": {
-            "ja": "既存作品の依存・許諾・出典を確かめる。",
-            "en": "Check dependencies, permissions and credits when reusing work."
+            "ja": "入門から実践可能。配布する部品の設計は「再利用のための部品づくり」で深める。",
+            "en": "Start after the introduction; study reusable component design to make components for others."
           }
         }
       ],

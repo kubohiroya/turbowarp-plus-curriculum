@@ -19,7 +19,7 @@ class CoursePaths(TestCase):
 
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
-        self.assertEqual(len(nodes), 16)
+        self.assertEqual(len(nodes), 17)
         self.assertEqual({n['id'] for n in nodes}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
         by_id = {n['id']: n for n in nodes}
@@ -28,7 +28,8 @@ class CoursePaths(TestCase):
         self.assertIn('debugging', by_id['vibe-coding']['after'])
         self.assertIn('git', by_id['vibe-coding']['after'])
         self.assertIn('events', by_id['parallel']['after'])
-        self.assertNotIn('component-design', by_id)  # planned, not published
+        self.assertEqual(by_id['component-design']['after'], ['state-design','functions','debugging'])
+        self.assertIn('component-design', by_id['refactoring']['after'])
         with TemporaryDirectory() as folder:
             dest = Path(folder)
             publish(deepcopy(self.data), dest)
