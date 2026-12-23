@@ -224,7 +224,7 @@ async function start(){
    return '<article id="path-'+esc(p.id)+'"><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p>'+(['remix','design'].includes(p.id)?'<p>'+media+'（別枠で50分×2）</p>':'')+'<p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
    p.lessons.map((k,n)=>{const l=lessons.get(k);return '<details><summary>'+(n+1)+'　'+esc(l.title)+'</summary>'+info(l)+standardLinks(l)+'</details>';}).join('')+'</details></article>';
  };
- let mode,limit;
+ let mode,limit,arriving=true;
  function refresh(){
    const q=normalize(search.value.trim()), group=filter.value;
    const matches=parts=>!q||normalize(parts.join(' ')).includes(q);
@@ -255,8 +255,13 @@ async function start(){
    if(id&&Array.from(filter.options).some(x=>x.value===id))filter.value=id;
    limit=40;search.value='';refresh();
    if(mode==='paths' && tab.startsWith('path-'))document.getElementById(tab)?.scrollIntoView();
+   // A link from another page names a view; bring it into sight. The tabs themselves stay put.
+   else if(arriving && ['paths','items','lessons','gaps'].includes(tab))$('#finder').scrollIntoView();
+   arriving=false;
  }
  search.oninput=filter.onchange=()=>{limit=40;refresh()};
- window.onhashchange=reset;reset();
+ window.onhashchange=()=>{if(!['#finder','#labs','#sheets'].includes(location.hash))reset();};
+ reset();
+ if(['#labs','#sheets'].includes(location.hash))document.querySelector(location.hash).scrollIntoView();
 }
 start().catch(e=>{statusLine.textContent='読み込みに失敗しました。上の全講座一覧からも教材を開けます。';console.error(e)});

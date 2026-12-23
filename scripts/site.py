@@ -63,8 +63,22 @@ def publish(data, dest):
     write_rows(development(data, audit), target, "development")
     write_rows(development(data, audit, "security"), target, "security")
     export_school(data, target)
+    # The family header, tabs and footer are the same on every page, so they are kept once.
+    parts = {name: (ROOT/'web'/(name+'.html')).read_text(encoding='utf-8') for name in ('family', 'footer')}
     for src in (ROOT/'web').iterdir():
-        shutil.copyfile(src, dest/src.name)
+        if src.stem in parts:
+            continue
+        if src.suffix != '.html':
+            shutil.copyfile(src, dest/src.name)
+            continue
+        page = src.read_text(encoding='utf-8')
+        for name, part in parts.items():
+            if name == 'family':
+                part = part.replace(' data-here', ' aria-current="'+('page' if src.name == 'index.html' else 'true')+'"')
+            marker = '<!--'+name+'-->\n'
+            assert page.count(marker) == 1, (src.name, name)
+            page = page.replace(marker, part)
+        (dest/src.name).write_text(page, encoding='utf-8')
 
 
 if __name__ == '__main__':
