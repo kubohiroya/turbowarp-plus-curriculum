@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "refactoring/refactoring-extract",
+      "item": "j17.SDF.development-methods.outcome7",
+      "version": "2017",
+      "status": "partial",
+      "level": 2,
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-refactoring/blob/704f2af96289b2a228ad781a5238bbba56c3ace4/story/lessons/refactoring-extract.k4.yml#L97",
+      "sha": "704f2af96289b2a228ad781a5238bbba56c3ace4",
+      "reason": "重複する処理を定義に抽出し、2か所の呼び出しとテストを確認する。抽出すべき箇所を自分で見つける判断は別課題。"
+    },
+    {
+      "lesson": "debugging/debugging-pause",
+      "item": "j17.SDF.development-methods.outcome8",
+      "version": "2017",
+      "status": "partial",
+      "level": 2,
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-pause.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "一時停止で得点の変化を追い、誤加点の場所を絞る。複数の検査方法を使えるかは回帰テストと合わせて確認する。"
+    },
+    {
+      "lesson": "debugging/debugging-regression",
+      "item": "j17.SDF.development-methods.outcome8",
+      "version": "2017",
+      "status": "partial",
+      "level": 2,
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-debugging/blob/72fa85ce6f92ddba52f0910a1c555cf7d8c1c602/story/lessons/debugging-regression.k4.yml#L106",
+      "sha": "72fa85ce6f92ddba52f0910a1c555cf7d8c1c602",
+      "reason": "同じ検査を修正前後に適用して結果の違いを説明する。検査を自分で選べるかは未評価。"
+    },
+    {
+      "lesson": "playtesting/playtesting-again",
+      "item": "j17.HCI.foundations.outcome5",
+      "version": "2017",
+      "status": "partial",
+      "level": 2,
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-again.k4.yml#L106",
+      "sha": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
+      "reason": "同一条件で利用者の反応を比較する。協力者がいない場合の自己確認はユーザビリティテストの実施に含めない。"
+    },
+    {
+      "lesson": "git/git-pr-review",
+      "item": "j17.SE.tools-and-environments.outcome3",
+      "version": "2017",
+      "status": "partial",
+      "level": 2,
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191",
+      "sha": "b437142349057321563998f6050c02cb76baaca6",
+      "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。"
+    }
+  ],
+  "paths": [
+    {
+      "id": "debug-to-refactor",
+      "title": "二重加点を直し、動きを保ったまま整理する",
+      "stage": "L2",
+      "lessons": [
+        "debugging/debugging-reproduce",
+        "debugging/debugging-find",
+        "debugging/debugging-pause",
+        "debugging/debugging-repair",
+        "debugging/debugging-regression",
+        "debugging/debugging-handoff",
+        "refactoring/refactoring-baseline",
+        "refactoring/refactoring-rename",
+        "refactoring/refactoring-extract",
+        "refactoring/refactoring-duplicate",
+        "refactoring/refactoring-move",
+        "refactoring/refactoring-steps"
+      ]
+    }
+  ]
+}
