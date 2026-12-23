@@ -159,14 +159,29 @@ async function start(){
    ['j17.PL.syntax-analysis.outcome3','括弧の有無で演算の優先順位と木がどう変わるかを示す。'],
    ['j17.PL.basic-type-systems.outcome3','真偽値と数の加算に対する型エラーと実行時のゼロ除算を区別する。']
  ]);
+ const projection=link('https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/media/','発展実習　いちばん高い塔はどれ？');
+ const projectionTasks=new Map([
+   ['j17.GV.fundamental-concepts.outcome2','コア1　同じ図を異なる解像度で描き、斜線が画素の集まりで表現されることを説明する。'],
+   ['j17.GV.fundamental-concepts.outcome3','コア1　塔の輪郭や文字の読みやすさを比較し、表示サイズを考慮して解像度を選ぶ。'],
+   ['j17.MR.sampling-quantization-and-compression.outcome3','コア2　RGBA各8ビットで描画幅を4倍にすると非圧縮容量が16倍になる理由を示す。'],
+   ['j17.GV.basic-rendering.outcome4','専門選択　相似な三角形から透視投影した塔の高さを求め、平行投影と比較する。'],
+   ['j17.GV.basic-rendering.outcome5','専門選択　灯りを拡大・回転・平行移動し、操作順の違いを座標で示す。'],
+   ['j17.GV.visualization.outcome2','専門選択　高さの順位の正確さと画素読出しを含む描画負荷を分けて比較する。'],
+   ['j17.GV.visualization.outcome4','専門選択　高さ当ての正答割合と時間を基に、比較に適した投影を判断する。'],
+   ['j17.HCI.user-centered-design-and-testing.outcome4','専門選択　観察・聞き取り・回答時間を組み合わせ、変更前後を同じ端末で評価する。'],
+   ['j17.PBD.introduction.outcome4','専門選択　入力方法、権限、描画性能の制約に応じた代替手段と代償を説明する。'],
+   ['j17.PBD.mobile-platforms.outcome2','専門選択　タッチ端末で数字キーやカメラが使えない場合の操作を検証する。']
+ ]);
  const practice=new Map([
+   ...['extension-authoring/extension-authoring-contract','playtesting/playtesting-iterate'].map(k=>[k,projection]),
    ...['algorithms/recursion','algorithms/merge-sort','algorithms/complexity','functions/functions-role'].map(k=>[k,theory]),
    ...['parallel/parallel-04','parallel/parallel-05','parallel/parallel-08','parallel/parallel-09','parallel/parallel-10','parallel/parallel-12'].map(k=>[k,systems]),
    ...['functions/functions-inputs','functions/functions-refactor','template/binary-search'].map(k=>[k,mapLab]),
    ...['pair-programming/pair-programming-goal','pair-programming/pair-programming-switch','git/git-diff',
        'functions/functions-cohesion','debugging/debugging-repair','refactoring/refactoring-baseline',
        'vibe-coding/vibe-project-folder','distribution/distribution-fresh-open'].map(k=>[k,inquiry]),
-   ...['kamishibai-authoring/block-pose','playtesting/playtesting-change','playtesting/playtesting-again'].map(k=>[k,pose]),
+   ['kamishibai-authoring/block-pose',pose],
+   ...['playtesting/playtesting-change','playtesting/playtesting-again'].map(k=>[k,pose+projection]),
    ...['state-design/state-design-scope','debugging/debugging-find'].map(k=>[k,library]),
    ...['state-design/state-design-owners','debugging/debugging-reproduce','debugging/debugging-regression'].map(k=>[k,control]),
    ...['events/events-message','events/events-guard','events/events-ownership'].map(k=>[k,network]),
@@ -192,6 +207,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (projectionTasks.has(i.id)?'<p>'+projection+'　'+esc(projectionTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (theoryTasks.has(i.id)?'<p>'+theory+'　'+esc(theoryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (systemsTasks.has(i.id)?'<p>'+systems+'　'+esc(systemsTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (mapTasks.has(i.id)?'<p>'+mapLab+'　'+esc(mapTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -220,7 +236,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,theoryTasks.get(i.id),systemsTasks.get(i.id),mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,projectionTasks.get(i.id),theoryTasks.get(i.id),systemsTasks.get(i.id),mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');

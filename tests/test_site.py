@@ -39,10 +39,16 @@ class Site(TestCase):
         js = (ROOT/'web/app.js').read_text()
         table = js.split('const practice=new Map([')[1].split(']);')[0]
         entries = re.findall(r"'([a-z-]+/[a-z0-9-]+)'", table)
-        self.assertEqual(len(set(entries)), 43)
+        self.assertEqual(len(set(entries)), 45)
         self.assertFalse(set(entries) - ids)
-        for table in ('digitalTasks', 'networkTasks', 'controlTasks', 'libraryTasks', 'poseTasks', 'inquiryTasks', 'mapTasks', 'systemsTasks', 'theoryTasks'):
+        for table in ('digitalTasks', 'networkTasks', 'controlTasks', 'libraryTasks', 'poseTasks', 'inquiryTasks', 'mapTasks', 'systemsTasks', 'theoryTasks', 'projectionTasks'):
             tasks = js.split('const '+table+'=new Map([')[1].split(']);')[0]
             refs = re.findall(r"\['([^']+)',", tasks)
             self.assertEqual(len(set(refs)), 10)
             self.assertFalse(set(refs) - {i['id'] for i in data['items']})
+
+        tiers = {i['id']:i['details']['tier'] for i in data['items'] if i['kind']=='outcome' and i['standard']=='j17'}
+        tasks = js.split('const projectionTasks=new Map([')[1].split(']);')[0]
+        labels = {'Core-Tier1':'コア1','Core-Tier2':'コア2','Elective':'専門選択'}
+        for ref,label in re.findall(r"\['([^']+)','([^　]+)　",tasks):
+            self.assertEqual(label,labels[tiers[ref]])
