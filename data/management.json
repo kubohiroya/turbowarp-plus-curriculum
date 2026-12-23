@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "intro/keyword-search",
+      "item": "j17.IM.information-management-concepts.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
+      "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
+      "reason": "キーワードで対象の処理を複数箇所から探す。異なる利用者の情報要求と入口を説明する。",
+      "assessments": [
+        {
+          "id": "open-search",
+          "version": 1,
+          "anchor": "open-search",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "指定した語が使われているスプライトと処理を二か所探す。",
+          "gap": "異なる利用者の情報要求と入口を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "state-design/state-design-model",
+      "item": "j17.IM.information-management-concepts.outcome5",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-state-design/blob/64d0e5a0b4e7516ab991c317c288700f23ac49b9/story/lessons/state-design-model.k4.yml#L108",
+      "sha": "64d0e5a0b4e7516ab991c317c288700f23ac49b9",
+      "reason": "項目名・意味・持ち主・初期値を記録する。保存した定義を実際のデータ検査に使う。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "名前・意味・持ち主・初期値の四項目を練習用の値から一つずつ記す。",
+          "gap": "保存した定義を実際のデータ検査に使う。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-publish-safely",
+      "item": "j17.IM.information-management-concepts.outcome10",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "公開範囲と作者情報、履歴に残る内容を確認する。整合性・保存・回復の対策まで説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "公開可否を理由付きで判断。実公開は任意。",
+          "gap": "整合性・保存・回復の対策まで説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "intro/keyword-search",
+      "item": "j17.IM.information-storage-and-retrieval.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
+      "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
+      "reason": "語から該当する処理の位置を確かめる。保存・索引・検索結果の関係を説明する。",
+      "assessments": [
+        {
+          "id": "open-search",
+          "version": 1,
+          "anchor": "open-search",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "指定した語が使われているスプライトと処理を二か所探す。",
+          "gap": "保存・索引・検索結果の関係を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/binary-search",
+      "item": "j17.IM.information-storage-and-retrieval.outcome3",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/binary-search.k4.yml#L264",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "整列条件と未発見時の探索範囲を説明する。手掛かり別に適した検索方式を比較する。",
+      "assessments": [
+        {
+          "id": "practicePura",
+          "version": 1,
+          "anchor": "practicePura",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。",
+          "gap": "手掛かり別に適した検索方式を比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-fresh-open",
+      "item": "j17.IM.information-storage-and-retrieval.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-fresh-open.k4.yml#L106",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "配布物と編集版を分けて保存し別の環境で開く。形式移行と長期的な保全計画を示す。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "保存済みファイルから新しく開き直し、作者の編集画面なしで同じ操作ができるか確認する。",
+          "gap": "形式移行と長期的な保全計画を示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-audience",
+      "item": "j17.IM.multimedia-systems.outcome1",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "受け手の機器と入力手段を確認する。媒体ごとの入力・保存・出力装置を説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+          "gap": "媒体ごとの入力・保存・出力装置を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/block-sound",
+      "item": "j17.IM.multimedia-systems.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/sound.k4.yml#L86",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "音楽と効果音の役割と鳴る時点を確かめる。映像や配色を含む表現の適否を評価する。",
+      "assessments": [
+        {
+          "id": "practice-1",
+          "version": 1,
+          "anchor": "practice-1",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "曲と効果音の役割を区別し、効果音が選んだ時点で一度鳴るか確認する。",
+          "gap": "映像や配色を含む表現の適否を評価する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+      "item": "j17.IM.multimedia-systems.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "待ち時間を変えて表示中にせりふを読み切れるか比べる。複数媒体の組合せを根拠付きで批評する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+          "gap": "複数媒体の組合せを根拠付きで批評する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/kamishibai-authoring-finish",
+      "item": "j17.IM.multimedia-systems.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-finish.k4.yml#L105",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "変更した作品を保存し再生順と表示を確認する。複数媒体を含む独自の作品を実装する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "自分のSB3を別名保存して開き直し、昼のセリフ、夜の星の色、答えの順を確認する。",
+          "gap": "複数媒体を含む独自の作品を実装する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-version",
+      "item": "j17.IM.multimedia-systems.outcome6",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-version.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "版と確認した環境と結果を対応付ける。対応規格と支援ツール・必要性能を示す。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "配布するファイル名・版・確認した環境と結果を対応させる。",
+          "gap": "対応規格と支援ツール・必要性能を示す。"
+        }
+      ]
+    }
+  ]
+}

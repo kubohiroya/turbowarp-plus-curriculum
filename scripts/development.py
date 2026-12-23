@@ -1,9 +1,9 @@
 """Keep supplemental assignments separate from audited course evidence."""
 from pathlib import Path
 if __package__:
-    from . import security, intelligence
+    from . import security, intelligence, management
 else:
-    import security, intelligence
+    import security, intelligence, management
 
 BASELINE = '99f03966e29f5af9f638baabbde3515a72548119'
 PRIOR = {'j17.SDF.development-methods.outcome7','j17.SDF.development-methods.outcome8',
@@ -24,6 +24,7 @@ def development(data,audit,collection='development'):
     areas,prefix,baseline,case = {
         'development': (('SDF','SE'),'dev-',BASELINE,None),
         'security': (('IAS',),'ias-',security.BASELINE,security.security_case),
+        'management': (('IM',),'im-',management.BASELINE,management.case),
         'intelligence': (('IS',),'is-',intelligence.BASELINE,intelligence.case),
     }[collection]
     items = {i['id']:i for i in data['items']}

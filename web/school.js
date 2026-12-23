@@ -3,6 +3,7 @@ const get=id=>document.getElementById(id);
 const records=new Map();
 const fields=['mode','memo','mark1','mark2'];
 const prompts={
+  IM:'一行は何を表すのかな？　空欄と0を区別して、元の記録から結果を確かめよう。',
   IS:'入力と出力を書こう。条件を一つ変えたとき、同じ考え方がどこまで通用するかな？',
   IAS:'誰の、何を守るのかな？　対策後にも残る心配と、その確認方法を一つずつ書こう。',
   SDF:'同じ人が続けて申し込んだら？　実行する前に予想と理由を書こう。',
@@ -57,13 +58,14 @@ function checkBookings(checkGuest){
 async function start(){
   get('bad').onclick=()=>checkBookings(false);
   get('good').onclick=()=>checkBookings(true);
-  const tables=await Promise.all(['school','development','security','intelligence'].map(async name=>{
+  const tables=await Promise.all(['school','development','security','intelligence','management'].map(async name=>{
     const res=await fetch('v1/'+name+'.json');
     if(!res.ok)throw Error(res.status);
     return Object.values(await res.json());
   }));
   const rows=tables.flat();
   setupFestival();
+  setupLoans();
   setupBayes();
   for(const id of ['mark1','mark2']){
     for(const [v,label] of [['','未観察'],['0','0　根拠なし'],['1','1　一部'],['2','2　全体']])
@@ -76,7 +78,10 @@ async function start(){
     const isDev=r.item.startsWith('j17.');
     const ias=r.standard==='IAS';
     const isAI=r.standard==='IS';
-    get('case').hidden=!isDev||ias||isAI;
+    const im=r.standard==='IM';
+    get('case').hidden=!isDev||ias||isAI||im;
+    get('library').hidden=!im;
+    get('checkout').open=im&&/transaction-processing|relational-databases\.outcome2$|query-languages\.outcome1$/.test(r.item);
     get('guideAI').hidden=!isAI;
     get('bayes').open=isAI&&(/reasoning-under-uncertainty|basic-knowledge-representation-and-reasoning.outcome3/.test(r.item));
     get('festival').hidden=!ias;
@@ -88,7 +93,7 @@ async function start(){
     const options=rows.filter(x=>x.standard===r.standard);
     get('item').replaceChildren(...options.map((x,i)=>new Option((i+1)+'　'+x.title,x.item)));
     get('item').value=r.item;
-    get('status').textContent=(ias||isAI)?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
+    get('status').textContent=(ias||isAI||im)?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
     for(const [id,value] of Object.entries({
       id:r.id+'　v'+r.version+' ／ '+r.edition+(isDev?' J17-CS　':'年告示　')+r.locator,
       name:r.title,goal:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
@@ -99,7 +104,7 @@ async function start(){
     for(const [label,url] of r.sources)link(label==='実習の固定版'?'sources':'links',url,label);
     link('links',r.guide,'先に学ぶ　'+r.titleLesson);
     link('links',r.editor,'練習作品を開く');
-    if(ias||isAI)link('links','audit.html#'+r.standard,r.standard+'の監査結果');
+    if(ias||isAI||im)link('links','audit.html#'+r.standard,r.standard+'の監査結果');
     if(r.kind==='code'||r.kind==='SDF')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
     link('sources',r.source,isDev?'J17-CS 原典':'学習指導要領');
     link('sources',r.pin,'前提単元の固定版');
@@ -212,4 +217,42 @@ function setupBayes(){
   prior.onchange=()=>show(false);
   get('reveal').onclick=()=>show(true);
   show(false);
+}
+
+function setupLoans(){
+  const report=get('loanReport');
+  const select=get('insert');
+  const run=get('runLoan');
+  let data;
+  select.onchange=()=>{report.textContent=''};
+  run.onclick=async()=>{
+    run.disabled=select.disabled=true;
+    try{
+      if(!data){
+        const response=await fetch('v1/library-data.json');
+        if(!response.ok)throw Error(response.status);
+        data=await response.json();
+      }
+      const rows=data.loans.map(r=>({...r,book:r.book.trim().toUpperCase(),days:r.days===''?null:Number(r.days)}));
+      const summary=list=>{
+        const all=list.filter(r=>r.book==='B2');
+        const known=all.filter(r=>r.days!==null);
+        const sum=known.reduce((v,r)=>v+r.days,0);
+        return 'B2の貸出 '+all.length+'件、日数あり '+known.length+'件、合計 '+sum+'日';
+      };
+      const draft=rows.map(r=>r.loan==='L10'?{...r,days:5}:r);
+      const loan=select.value==='duplicate'?'L02':'L11';
+      const book=select.value==='missing'?'B9':'B2';
+      const error=rows.some(r=>r.loan===loan)?'主キーの重複':
+        !data.books.some(b=>b.book===book)?'外部キーの参照先なし':'';
+      const after=error?rows:[...draft,{loan,book,days:2}];
+      report.textContent=['変更前　'+summary(rows),'訂正中　'+summary(draft),
+        error?error+'。両方を取消（ROLLBACK）':'両方を確定（COMMIT）',
+        '処理後　'+summary(after)+'。L10は'+(error?'不明':'5日')+'。'].join('\n');
+    }catch{
+      report.textContent='貸出記録を読み込めませんでした。もう一度実行してください。';
+    }finally{
+      run.disabled=select.disabled=false;
+    }
+  };
 }

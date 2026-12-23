@@ -65,7 +65,7 @@ def report(data):
     targets = {k for k,i in items.items() if (i['kind']=='outcome' if i['standard']=='j17' else i['kind']!='section')}
     if not set(extra)<=targets or not set(before)<=items.keys():
         raise ValueError('unresolved audit reference')
-    if set(focus)!={k for k in targets if k.startswith(('j17.SDF.','j17.SE.','j17.IAS.','j17.IS.'))}:
+    if set(focus)!={k for k in targets if k.startswith(('j17.SDF.','j17.SE.','j17.IAS.','j17.IS.','j17.IM.'))}:
         raise ValueError('check J17 focus numbering')
     rows=[]
     for k,i in items.items():
@@ -75,7 +75,7 @@ def report(data):
         state,level,gap=classify(i,now[k])
         if k in gaps and state=='部分対応':
             gap=gaps[k]
-        if (i['standard'] in SCHOOL or area in ('IAS','IS')) and state=='部分対応' and k not in gaps:
+        if (i['standard'] in SCHOOL or area in ('IAS','IS','IM')) and state=='部分対応' and k not in gaps:
             missing=[a['gap'] for m in now[k] for a in m.get('assessments',[]) if a.get('gap')]
             if missing:
                 gap=' '.join(missing)

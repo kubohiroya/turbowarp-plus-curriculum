@@ -28,14 +28,14 @@ class Coverage(TestCase):
         areas = [area for o in self.audit['owners'] for area in o['areas']]
         self.assertCountEqual(areas,list(counts))
         self.assertEqual([counts[k] for k in ['mext-jhs-d','mext-i','mext-ii','SDF','SE']],[8,24,25,39,127])
-        self.assertEqual(sum(bool(r['focus']) for r in self.rows.values()),345)
+        self.assertEqual(sum(bool(r['focus']) for r in self.rows.values()),440)
         self.assertNotIn('j17.SDF',self.rows)
 
     def test_snapshot_and_distinct_targets(self):
         b = self.audit['initial']
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
-        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),88)
+        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),98)
         self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),100)
         self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),93)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')
@@ -123,3 +123,41 @@ class Coverage(TestCase):
         self.assertFalse(rows['j17.IS.basic-machine-learning.outcome5']['evidence'])
         with (self.target/'intelligence.csv').open(encoding='utf-8-sig') as stream:
             self.assertEqual(len(list(csv.reader(stream))),81)
+
+    def test_management(self):
+        rows=json.loads((self.target/'management.json').read_text())
+        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area']=='IM'})
+        self.assertEqual(len({r['task'] for r in rows.values()}),95)
+        self.assertEqual(Counter(r['decision'] for r in rows.values()),{'部分対応':10,'未確認':85})
+        self.assertEqual(sum(r['external'] for r in rows.values()),17)
+        for key,r in rows.items():
+            self.assertEqual(r['decision'],self.rows[key]['state'])
+            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
+            self.assertEqual(len(set(r['criteria'])),2)
+            self.assertEqual(r['external'],'外部補完' in r['condition'])
+            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
+            self.assertIn('#page=',r['source'])
+        self.assertFalse(rows['j17.IM.query-languages.outcome2']['evidence'])
+        with (self.target/'management.csv').open(encoding='utf-8-sig') as stream:
+            self.assertEqual(len(list(csv.reader(stream))),96)
+
+    def test_library_lab(self):
+        import runpy
+        import sqlite3
+        from contextlib import closing
+        lab=runpy.run_path(str(self.target/'library_lab.py'))
+        data=json.loads((self.target/'library-data.json').read_text())
+        self.assertEqual(len(data['loans']),10)
+        self.assertEqual(data['loans'][1]['book'],' b2 ')
+        with closing(sqlite3.connect(':memory:',isolation_level=None)) as db:
+            lab['load'](db)
+            self.assertEqual(lab['counts'](db),(3,2,7))
+            for a,b,err in [('L02','B2','PRIMARYKEY'),('L11','B9','FOREIGNKEY')]:
+                self.assertEqual(lab['trial'](db,a,b),'ROLLBACK SQLITE_CONSTRAINT_'+err)
+                self.assertEqual(lab['counts'](db),(3,2,7))
+            self.assertEqual(lab['trial'](db,'L11','B2'),'COMMIT')
+            self.assertEqual(lab['counts'](db),(4,4,14))
+            query="SELECT loan FROM loans WHERE book='B2' ORDER BY loan"
+            before=db.execute(query).fetchall()
+            db.execute('CREATE INDEX by_book ON loans(book,loan)')
+            self.assertEqual(before,db.execute(query).fetchall())
