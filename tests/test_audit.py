@@ -28,14 +28,14 @@ class Coverage(TestCase):
         areas = [area for o in self.audit['owners'] for area in o['areas']]
         self.assertCountEqual(areas,list(counts))
         self.assertEqual([counts[k] for k in ['mext-jhs-d','mext-i','mext-ii','SDF','SE']],[8,24,25,39,127])
-        self.assertEqual(sum(bool(r['focus']) for r in self.rows.values()),265)
+        self.assertEqual(sum(bool(r['focus']) for r in self.rows.values()),345)
         self.assertNotIn('j17.SDF',self.rows)
 
     def test_snapshot_and_distinct_targets(self):
         b = self.audit['initial']
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
-        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),84)
+        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),88)
         self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),100)
         self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),93)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')
@@ -106,3 +106,20 @@ class Coverage(TestCase):
             self.assertTrue((self.target.parent/r['sources'][1][1]).is_file())
         with (self.target/'security.csv').open(encoding='utf-8-sig') as stream:
             self.assertEqual(len(list(csv.reader(stream))),100)
+
+    def test_intelligence(self):
+        rows=json.loads((self.target/'intelligence.json').read_text())
+        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area']=='IS'})
+        self.assertEqual(len({r['task'] for r in rows.values()}),80)
+        self.assertEqual(Counter(r['decision'] for r in rows.values()),{'部分対応':4,'未確認':76})
+        self.assertEqual(sum(r['external'] for r in rows.values()),43)
+        for key,r in rows.items():
+            self.assertEqual(r['decision'],self.rows[key]['state'])
+            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
+            self.assertEqual(len(set(r['criteria'])),2)
+            self.assertEqual(r['external'],'外部補完' in r['condition'])
+            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
+            self.assertIn('#page=',r['source'])
+        self.assertFalse(rows['j17.IS.basic-machine-learning.outcome5']['evidence'])
+        with (self.target/'intelligence.csv').open(encoding='utf-8-sig') as stream:
+            self.assertEqual(len(list(csv.reader(stream))),81)

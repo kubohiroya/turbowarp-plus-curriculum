@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "algorithms/graph",
+      "item": "j17.IS.basic-search-strategies.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "地点と移動可能な辺を隣接行列で表す。自然言語の問題から初期状態・目標・操作を定義する。",
+      "assessments": [
+        {
+          "id": "graph-practice-2",
+          "version": 1,
+          "anchor": "graph-practice-2",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。",
+          "gap": "自然言語の問題から初期状態・目標・操作を定義する。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/graph-search",
+      "item": "j17.IS.basic-search-strategies.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/graph-search.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "幅優先と深さ優先の訪問順と閉路の停止条件を比べる。探索を自分で選択・実装し時間と空間の計算量を示す。",
+      "assessments": [
+        {
+          "id": "graph-search-practice-2",
+          "version": 1,
+          "anchor": "graph-search-practice-2",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。",
+          "gap": "探索を自分で選択・実装し時間と空間の計算量を示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/block-pose",
+      "item": "j17.IS.basic-machine-learning.outcome2",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "腕の位置が異なる二つの姿勢を見分け、進行の変化を確認する。入力特徴と出力ラベルを明記し別の分類例を示す。",
+      "assessments": [
+        {
+          "id": "practice-1",
+          "version": 1,
+          "anchor": "practice-1",
+          "type": "task",
+          "condition": "固定版の教材を使用。カメラ利用を許可された環境で周囲の人を映さない。手動版だけの場合は保留。",
+          "artifact": "手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
+          "gap": "入力特徴と出力ラベルを明記し別の分類例を示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/block-pose",
+      "item": "j17.IS.perception-and-computer-vision.outcome1",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "姿勢の判定で場面が進む応用例を体験する。複数の画像認識の応用と役割を説明する。",
+      "assessments": [
+        {
+          "id": "practice-1",
+          "version": 1,
+          "anchor": "practice-1",
+          "type": "task",
+          "condition": "固定版の教材を使用。カメラ利用を許可された環境で周囲の人を映さない。手動版だけの場合は保留。",
+          "artifact": "手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
+          "gap": "複数の画像認識の応用と役割を説明する。"
+        }
+      ]
+    }
+  ]
+}

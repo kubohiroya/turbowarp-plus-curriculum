@@ -92,6 +92,30 @@ def verify(browser,base):
         page.locator('a[href="school.html#'+key+'"]').click()
         expect(page.locator('#name')).to_have_text('本人確認と権限')
         print(width,'99 IAS items OK',flush=True)
+        page.goto(base+'index.html')
+        page.locator('a[href="school.html#IS"]').click()
+        expect(page.locator('#item option')).to_have_count(80)
+        expect(page.locator('#festival')).to_be_hidden()
+        expect(page.locator('#case')).to_be_hidden()
+        for i in range(80):
+            key=page.select_option('#item',index=i)[0]
+            expect(page.locator('#id')).to_contain_text('is-'+key+'　')
+            if key=='j17.IS.basic-machine-learning.outcome5':
+                expect(page.locator('#links a[href$="/pose/"]')).to_be_visible()
+            if key=='j17.IS.basic-search-strategies.outcome1':
+                expect(page.locator('#links a[href$="/map/"]')).to_be_visible()
+            if key=='j17.IS.reasoning-under-uncertainty.outcome1':
+                for n,answer in [('10','47.1%'),('50','88.9%'),('0','0.0%'),('100','100.0%')]:
+                    page.select_option('#prior',n)
+                    page.click('#reveal')
+                    expect(page.locator('#posterior')).to_contain_text(answer)
+            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
+        page.goto(base+'audit.html#IS')
+        key='j17.IS.basic-search-strategies.outcome4'
+        page.fill('input',key)
+        page.locator('a[href="school.html#'+key+'"]').click()
+        expect(page.locator('#name')).to_have_text('情報なし探索')
+        print(width,'80 IS items OK',flush=True)
     assert not errors,errors
     page.close()
 
