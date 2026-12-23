@@ -112,6 +112,91 @@
             }
           ],
           "recommendations": []
+        },
+        {
+          "id": "programming-basics",
+          "titleEn": "Scratch / TurboWarp Plus programming basics",
+          "note": {
+            "ja": "全16単元で自分の作品を作る。40分体験や機能案内の修了は不要。",
+            "en": "Build your own project in 16 units; the short activity and reference guide are optional."
+          },
+          "kind": "course",
+          "tags": [
+            {
+              "ja": "プログラミング入門",
+              "en": "Programming basics"
+            },
+            {
+              "ja": "標準Scratchブロック",
+              "en": "Standard Scratch blocks"
+            },
+            {
+              "ja": "作品制作",
+              "en": "Project creation"
+            },
+            {
+              "ja": "テスト",
+              "en": "Testing"
+            }
+          ],
+          "links": [
+            {
+              "title": {
+                "ja": "16単元の目次",
+                "en": "16 units"
+              },
+              "path": "talk-lessons/index.html"
+            },
+            {
+              "title": {
+                "ja": "練習環境・確認票",
+                "en": "Practice and checklists"
+              },
+              "path": "practice-guide.html"
+            },
+            {
+              "title": {
+                "ja": "英語の単元一覧",
+                "en": "English overview"
+              },
+              "path": "en.html"
+            }
+          ],
+          "recommendations": [
+            {
+              "from": "programming",
+              "kind": "optional",
+              "fromUnits": [],
+              "toUnits": [
+                "first-project",
+                "debug-test"
+              ],
+              "reason": {
+                "ja": "40分体験で予想・修正を試す。未経験者も直接開始できる。",
+                "en": "Try prediction and repair in the optional 40-minute experience."
+              }
+            },
+            {
+              "from": "intro",
+              "kind": "optional",
+              "fromUnits": [
+                "chapter_02",
+                "chapter_03",
+                "chapter_04",
+                "chapter_05",
+                "chapter_37"
+              ],
+              "toUnits": [
+                "first-project",
+                "coordinates",
+                "present"
+              ],
+              "reason": {
+                "ja": "画面・開き方・スプライト・ステージ・保存の必要な操作だけ参照。",
+                "en": "Refer to selected editor, sprite, stage and saving operations only."
+              }
+            }
+          ]
         }
       ]
     },
@@ -152,6 +237,23 @@
               "reason": {
                 "ja": "初体験で得点と記録リストを観察してから状態を学ぶ。",
                 "en": "For beginners, observe score and history before studying state."
+              }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "variables",
+                "lists"
+              ],
+              "toUnits": [
+                "state-design-model",
+                "state-design-lists",
+                "state-design-reset"
+              ],
+              "reason": {
+                "ja": "値の更新・初期化・複数項目の経験を状態設計へ。",
+                "en": "Extend values, initialization and records to state design."
               }
             }
           ]
@@ -203,6 +305,22 @@
                 "ja": "外部状態と副作用の区別に役立つ。",
                 "en": "Useful for distinguishing external state and side effects."
               }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "custom-blocks",
+                "arguments"
+              ],
+              "toUnits": [
+                "functions-role",
+                "functions-inputs"
+              ],
+              "reason": {
+                "ja": "定義・呼び出し・引数を関数設計へ。",
+                "en": "Extend definitions, calls and arguments to function design."
+              }
             }
           ]
         },
@@ -243,6 +361,22 @@
                 "ja": "値の更新担当と初期化を競合・終了条件に活用。",
                 "en": "Apply ownership and initialization to races and termination."
               }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "input-events",
+                "messages"
+              ],
+              "toUnits": [
+                "events-entry",
+                "events-message"
+              ],
+              "reason": {
+                "ja": "入力と単純なメッセージの理解を、イベントの役割分担へ。",
+                "en": "Extend input events and one-way messages to event responsibilities."
+              }
             }
           ]
         },
@@ -281,6 +415,22 @@
               "reason": {
                 "ja": "二重加点の再現・修正からテストへつなぐ。",
                 "en": "Connect reproduction and repair of double scoring to testing."
+              }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "debug-test"
+              ],
+              "toUnits": [
+                "debugging-reproduce",
+                "debugging-repair",
+                "debugging-regression"
+              ],
+              "reason": {
+                "ja": "不具合の再現・最小修正・再開始の経験を体系的な診断へ。",
+                "en": "Extend reproducing, repairing and retesting to structured debugging."
               }
             }
           ]
@@ -461,6 +611,25 @@
               "reason": {
                 "ja": "定義・引数を再帰に活用。探索・整列には先行必須ではない。",
                 "en": "Definitions and arguments help with recursion, not a prerequisite for search and sorting."
+              }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "repeat",
+                "conditions",
+                "variables",
+                "lists"
+              ],
+              "toUnits": [
+                "algorithm",
+                "arrays",
+                "linear-search"
+              ],
+              "reason": {
+                "ja": "繰り返し・条件・入力データを手順の比較へ。",
+                "en": "Extend loops, conditions and data to comparing procedures."
               }
             }
           ],
@@ -707,6 +876,24 @@
               "reason": {
                 "ja": "利用側で依存・移植を体験すると設計の理由が明確になる。",
                 "en": "User-side dependencies and transfer clarify why design matters."
+              }
+            },
+            {
+              "from": "programming-basics",
+              "kind": "optional",
+              "fromUnits": [
+                "custom-blocks",
+                "arguments",
+                "debug-test"
+              ],
+              "toUnits": [
+                "simplicity",
+                "responsibility",
+                "parameter"
+              ],
+              "reason": {
+                "ja": "定義・引数と確認の経験を部品設計へ。契約・スコープは別講座で補う。",
+                "en": "Extend definitions, inputs and testing to components; learn contracts and scope separately."
               }
             }
           ]
@@ -1255,7 +1442,24 @@
               "en": "Improvement"
             }
           ],
-          "recommendations": []
+          "recommendations": [
+            {
+              "from": "programming-basics",
+              "kind": "recommended",
+              "fromUnits": [
+                "present"
+              ],
+              "toUnits": [
+                "playtesting-question",
+                "playtesting-observe",
+                "playtesting-change"
+              ],
+              "reason": {
+                "ja": "試用・改善の経験を観察・評価の設計へ。",
+                "en": "Extend trial and improvement to structured observation and evaluation."
+              }
+            }
+          ]
         }
       ]
     },

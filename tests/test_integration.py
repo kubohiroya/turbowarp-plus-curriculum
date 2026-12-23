@@ -22,5 +22,5 @@ class Curriculum(TestCase):
     def test_report_counts(self):
         data = compile_data(read_parts(ROOT / 'data'))
         baseline = {x['lesson'] for x in data['mappings'] if x['level'] and not x['lesson'].startswith('parallel/')}
-        self.assertEqual(len(baseline), 213)
+        self.assertEqual(len(baseline), 229)
         self.assertEqual(sum('対応なし' in x['notes'] for x in data['lessons']), 0)

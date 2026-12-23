@@ -22,17 +22,20 @@ class CoursePaths(TestCase):
 
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
-        self.assertEqual(len(nodes), 19)
+        self.assertEqual(len(nodes), 20)
         self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 2)
         self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
-        self.assertEqual(sum(n.get('units', 0) for n in nodes), 226)
+        self.assertEqual(sum(n.get('units', 0) for n in nodes), 242)
         by_id = {n['id']: n for n in nodes}
         self.assertEqual(by_id['programming']['minutes'], 40)
         self.assertEqual(by_id['programming']['path'], 'programming/')
         self.assertEqual(by_id['tekona-workshop']['sourceRepo'], 'turbowarp-kamishibai-samples-tekona')
         self.assertEqual(by_id['tekona-workshop']['path'], 'ws40/')
         self.assertEqual(by_id['tekona-workshop']['recommendations'], [])
+        self.assertEqual(by_id['programming-basics']['units'], 16)
+        self.assertEqual(by_id['programming-basics']['entryLevel'], 'beginner')
+        self.assertEqual(by_id['programming-basics']['exitLevel'], 'intermediate')
         self.assertEqual(by_id['intro']['units'], 56)
         self.assertEqual(by_id['intro']['recommendations'], [])
         self.assertEqual(by_id['kamishibai-authoring']['recommendations'], [])
@@ -57,7 +60,7 @@ class CoursePaths(TestCase):
             publish(deepcopy(self.data), dest)
             self.assertEqual(json.loads((dest/'v1/course-paths.json').read_text()), self.overview)
             exported=json.loads((dest/'v1/curriculum.json').read_text())
-            self.assertEqual(sum('learning' in l for l in exported['lessons']),226)
+            self.assertEqual(sum('learning' in l for l in exported['lessons']),242)
             lookup={(l['course'],l['id']):l for l in exported['lessons']}
             for node in nodes:
                 for unit in node.get('unitLearning', []):

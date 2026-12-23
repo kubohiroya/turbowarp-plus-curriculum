@@ -22,6 +22,7 @@ REVISIONS = {
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
     'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
+    'programming-basics': 'b62b47e7ed054f122d1cccd1242a5deac403aff2',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
     'remix': 'cc67b50997aa23c2b8dd9ea919f6c58f65f7677e',
     'state-design': '64d0e5a0b4e7516ab991c317c288700f23ac49b9',
@@ -31,7 +32,7 @@ REVISIONS = {
 # Area-level relevance only. Levels describe the assessed activity, not completion
 # of a J17 unit or proof of a student's mastery. Keys are stable lesson IDs.
 AREAS = {
-    'algorithms': 'AL', 'component-design': 'SE',
+    'algorithms': 'AL', 'component-design': 'SE', 'programming-basics': 'SDF',
     'debugging': 'SDF', 'distribution': 'SE', 'events': 'SDF',
     'extension-authoring': 'PBD', 'functions': 'SDF', 'git': 'SE',
     'kamishibai-authoring': 'MR', 'pair-programming': 'SE', 'parallel': 'PD',
@@ -107,6 +108,26 @@ def links(course, lesson, url, reviewed):
             lesson['notes'] += '／基準未調査'
         return
     items = ['j17.' + area] + [k for k, ids in SECONDARY.items() if uid in ids.split()]
+    if course['id']=='programming-basics':
+        concept = ('fundamental-data-structures' if uid in ('variables','lists') else
+                   'development-methods' if uid in ('debug-test','build','present') else
+                   'algorithms-and-design' if uid in ('repeat','conditions','logic-stop','plan') else
+                   'fundamental-programming-concepts')
+        items = ['j17.SDF', 'j17.SDF.'+concept]
+        if uid in ('first-project','coordinates','input-events','repeat','forever','conditions','variables','logic-stop','messages','lists','custom-blocks','arguments','build'):
+            items.append('mext-i-3-a-2')
+        if uid in ('debug-test','plan','build','present'):
+            items.append('mext-i-3-i-2')
+        for item in items:
+            row = dict(lesson=key, item=item, version='2017' if item.startswith('j17.') else '2018',
+                       evidence=url, sha=course['sha'])
+            if not reviewed:
+                yield dict(row, status='unknown', level=0, reason='教材版の再確認が必要。')
+            else:
+                gap='標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。'
+                yield dict(row, status='partial', level=2 if uid in ('build','present') else 1,
+                           reason='予想・自分で作成・実行確認：'+lesson['assessment']+' '+gap)
+        return
     if course['id']=='component-design':
         # Explicitly limited to the evaluated component task, not attainment
         # of all software engineering outcomes or an Information II system.
@@ -175,6 +196,22 @@ def units(folder, course):
     base = f"{course['repo']}/blob/{course['sha']}/story/"
     story = folder / 'story'
     manifest = read(story/'course.json')
+    if course['id'] == 'programming-basics':
+        rows = read(story/'units.json')
+        checks = read(story/'assessment-checks.json')
+        if [r[0] for r in rows] != [u['id'] for u in manifest['lessons']]:
+            raise ValueError('programming-basics: unit order drift')
+        lines = (story/'units.json').read_text().splitlines()
+        for row, spec in zip(rows, manifest['lessons']):
+            uid, title, _, stage, minutes, _, _, goal, question, action, modify, rubric, *_ = row
+            presentation = read(story/spec['presentation'])
+            if checks[uid] != rubric or presentation['rubric'] != rubric or presentation['goal'] != goal:
+                raise ValueError('programming-basics: assessment drift '+uid)
+            line = next(n for n,line in enumerate(lines,1) if line.lstrip().startswith('["'+uid+'"'))
+            yield dict(id=uid,title=title,goals=[goal],activities=[action,modify],assessment=rubric,
+                       url=base+'units.json#L'+str(line),notes='単元原案・評価条件',minutes=minutes,
+                       environment='標準Scratchブロック、アカウント不要。PC編集。')
+        return
     checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel','algorithms','component-design') else {}
     tasks = {}
     task_file = story/'transfer-checks.json'
