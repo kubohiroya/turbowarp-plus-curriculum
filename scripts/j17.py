@@ -7,6 +7,18 @@ TIERS = ("Core-Tier1", "Core-Tier2", "Elective")
 # Short editorial paraphrases for the initial teaching paths. No assessment
 # evidence is implied by a Japanese summary or by reaching an area-level link.
 SUMMARIES = {
+    "j17.SF.parallelism.outcome2": "複数の処理が進む様子を時系列で示す。",
+    "j17.SF.parallelism.outcome6": "問題の規模と計算資源を変え、並列化の効果を測る。",
+    "j17.SF.evaluation.outcome3": "性能を調べる実験を計画し、実施する。",
+    "j17.SF.evaluation.outcome4": "計測ツールを使って性能を分析する。",
+    "j17.SF.evaluation.outcome2": "アムダールの法則とその限界を説明する。",
+    "j17.PD.parallel-decomposition.outcome1": "具体的な並列プログラムで同期が必要な理由を述べる。",
+    "j17.PD.parallel-decomposition.outcome2": "逐次処理から独立して実行できる部分を見つける。",
+    "j17.PD.parallel-decomposition.outcome5": "データの分割によって処理を並列化する。",
+    "j17.PD.parallel-performance.outcome1": "負荷の偏りを発見し、分担を改善する。",
+    "j17.PD.parallel-performance.outcome2": "並列化できる割合から性能向上の限界を計算する。",
+    "j17.PD.parallel-performance.outcome3": "データの配置や分け方と通信コストの関係を説明する。",
+    "j17.PD.parallel-performance.outcome5": "処理を割り当てる順序が性能に与える影響を説明する。",
     "j17.SE.tools-and-environments.outcome3": "小規模なチームで管理対象を特定し、ソースの版管理ツールを使う。",
     "j17.AL.basic-analysis.outcome6": "入力規模を変えて実測し、理論から予測した所要時間の傾向を検討する。",
     "j17.AL.fundamental-data-structures-and-algorithms.outcome2": "複数の探索法を実装し、計算時間の増え方が異なる理由を示す。",

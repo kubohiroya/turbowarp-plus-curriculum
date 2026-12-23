@@ -37,7 +37,7 @@ async function start(){
  const state=i=>met(i)?'確認済み':related(i)?'部分対応':'対応根拠なし';
  const label=i=>standards.get(i.standard).title+' · '+i.locator;
  const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+'</div>';
- const info=l=>'<p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l);
+ const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l);
  const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
  const standardLinks=l=>(byLesson.get(key(l))||[]).map(m=>{
    const i=items.get(m.item);
