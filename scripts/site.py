@@ -4,8 +4,10 @@ import shutil
 from collections import Counter
 from urllib.parse import quote
 if __package__:
+    from .audit import export
     from .build import ROOT, compile_data, read_parts, encode
 else:
+    from audit import export
     from build import ROOT, compile_data, read_parts, encode
 
 BASE = 'https://kubohiroya.github.io/'
@@ -50,6 +52,7 @@ def publish(data, dest):
     target = dest / VERSION
     target.mkdir(parents=True, exist_ok=True)
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
+    export(data, target)
     for src in (ROOT/'web').iterdir():
         shutil.copyfile(src, dest/src.name)
 
