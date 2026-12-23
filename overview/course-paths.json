@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "groups": [
     {
       "id": "entry",
@@ -19,10 +19,8 @@
             "ja": "予想・実測・修正を通じて、イベント、変数、条件、繰り返し、定義ブロックを体験します。アカウント不要。",
             "en": "Predict, observe and fix a small star game using events, variables, conditions, loops and custom blocks. No account required."
           },
-          "level": "beginner",
           "minutes": 40,
           "activities": 5,
-          "after": [],
           "tags": [
             {
               "ja": "プログラミング入門",
@@ -44,20 +42,24 @@
           "note": {
             "ja": "プログラミングが初めての人向け。Scratch経験者は省略できます。",
             "en": "For first-time programmers; Scratch users may skip it."
+          },
+          "recommendations": [],
+          "learning": {
+            "stage": "beginner",
+            "priorSkills": [],
+            "environments": [
+              "editor"
+            ]
           }
         },
         {
           "id": "intro",
           "titleEn": "Plus Editor introduction",
-          "after": [
-            "programming"
-          ],
           "note": {
-            "ja": "56章をすべて終える必要はありません。必要な操作から。",
-            "en": "Select the essential chapters; all 56 are not required."
+            "ja": "必要な操作を単元から選ぶ機能ガイド。56単元の修了は不要。",
+            "en": "A reference for selected operations; completing all 56 units is unnecessary."
           },
           "kind": "course",
-          "level": "beginner",
           "tags": [
             {
               "ja": "操作",
@@ -108,7 +110,8 @@
               },
               "path": "glossary.html"
             }
-          ]
+          ],
+          "recommendations": []
         }
       ]
     },
@@ -122,11 +125,7 @@
         {
           "id": "state-design",
           "titleEn": "Variables, lists and state",
-          "after": [
-            "intro"
-          ],
           "kind": "course",
-          "level": "foundation",
           "tags": [
             {
               "ja": "変数",
@@ -140,16 +139,27 @@
               "ja": "状態",
               "en": "State"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "programming",
+              "kind": "optional",
+              "fromUnits": [],
+              "toUnits": [
+                "state-design-model",
+                "state-design-lists"
+              ],
+              "reason": {
+                "ja": "初体験で得点と記録リストを観察してから状態を学ぶ。",
+                "en": "For beginners, observe score and history before studying state."
+              }
+            }
           ]
         },
         {
           "id": "functions",
           "titleEn": "Functions",
-          "after": [
-            "state-design"
-          ],
           "kind": "course",
-          "level": "foundation",
           "tags": [
             {
               "ja": "関数",
@@ -163,16 +173,43 @@
               "ja": "設計",
               "en": "Design"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "programming",
+              "kind": "optional",
+              "fromUnits": [],
+              "toUnits": [
+                "functions-role",
+                "functions-inputs"
+              ],
+              "reason": {
+                "ja": "定義と呼び出しを体験してから理解を深める。",
+                "en": "Try a definition and call before studying them in depth."
+              }
+            },
+            {
+              "from": "state-design",
+              "kind": "optional",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-scope",
+                "state-design-owners"
+              ],
+              "toUnits": [
+                "functions-effects"
+              ],
+              "reason": {
+                "ja": "外部状態と副作用の区別に役立つ。",
+                "en": "Useful for distinguishing external state and side effects."
+              }
+            }
           ]
         },
         {
           "id": "events",
           "titleEn": "Messages and concurrency",
-          "after": [
-            "state-design"
-          ],
           "kind": "course",
-          "level": "foundation",
           "tags": [
             {
               "ja": "イベント",
@@ -186,20 +223,37 @@
               "ja": "並行処理",
               "en": "Concurrency"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "state-design",
+              "kind": "optional",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-owners",
+                "state-design-reset"
+              ],
+              "toUnits": [
+                "events-parallel",
+                "events-race",
+                "events-guard",
+                "events-ownership"
+              ],
+              "reason": {
+                "ja": "値の更新担当と初期化を競合・終了条件に活用。",
+                "en": "Apply ownership and initialization to races and termination."
+              }
+            }
           ]
         },
         {
           "id": "debugging",
           "titleEn": "Debugging and testing",
-          "after": [
-            "state-design"
-          ],
           "note": {
             "ja": "小さな作品を動かしながら早めに学ぶ。",
             "en": "Start testing a small working project early."
           },
           "kind": "course",
-          "level": "foundation",
           "tags": [
             {
               "ja": "デバッグ",
@@ -213,20 +267,32 @@
               "ja": "観察",
               "en": "Observation"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "programming",
+              "kind": "optional",
+              "fromUnits": [],
+              "toUnits": [
+                "debugging-reproduce",
+                "debugging-repair",
+                "debugging-regression"
+              ],
+              "reason": {
+                "ja": "二重加点の再現・修正からテストへつなぐ。",
+                "en": "Connect reproduction and repair of double scoring to testing."
+              }
+            }
           ]
         },
         {
           "id": "git",
           "titleEn": "Git",
-          "after": [
-            "intro"
-          ],
           "note": {
             "ja": "前編は早めに。後編・応用編は共同開発や公開の段階で。",
             "en": "Start with Part 1; return to the later parts for collaboration and publishing."
           },
           "kind": "course",
-          "level": "foundation",
           "tags": [
             {
               "ja": "Git",
@@ -270,6 +336,29 @@
               "path": "talk-lessons/applied.html",
               "units": 10
             }
+          ],
+          "recommendations": [
+            {
+              "from": "kamishibai-authoring",
+              "kind": "optional",
+              "fromUnits": [
+                "kamishibai-authoring-plan",
+                "kamishibai-authoring-scene",
+                "kamishibai-authoring-assets",
+                "kamishibai-authoring-navigate",
+                "kamishibai-authoring-finish"
+              ],
+              "toUnits": [
+                "git-story-tour",
+                "git-story-home",
+                "git-story-lines",
+                "git-story-assets"
+              ],
+              "reason": {
+                "ja": "紙芝居の台本・素材編集の経験をGit応用編で活用。Git前編には不要。",
+                "en": "Use script and asset experience in applied Git, not the local Git part."
+              }
+            }
           ]
         }
       ],
@@ -288,12 +377,7 @@
         {
           "id": "algorithms",
           "titleEn": "Algorithms and data structures",
-          "after": [
-            "state-design",
-            "functions"
-          ],
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "探索",
@@ -337,21 +421,62 @@
               "path": "talk-lessons/index.html#p3",
               "units": 5
             }
-          ]
+          ],
+          "recommendations": [
+            {
+              "from": "state-design",
+              "kind": "recommended",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-lists",
+                "state-design-reset"
+              ],
+              "toUnits": [
+                "algorithm",
+                "arrays",
+                "linear-search",
+                "binary-search",
+                "bubble-sort",
+                "stack",
+                "queue",
+                "linked-list",
+                "tree",
+                "heap"
+              ],
+              "reason": {
+                "ja": "値・リスト・初期化の基本を探索やデータ構造に活用。",
+                "en": "Use values, lists and initialization in search and data structures."
+              }
+            },
+            {
+              "from": "functions",
+              "kind": "optional",
+              "fromUnits": [
+                "functions-role",
+                "functions-inputs"
+              ],
+              "toUnits": [
+                "recursion"
+              ],
+              "reason": {
+                "ja": "定義・引数を再帰に活用。探索・整列には先行必須ではない。",
+                "en": "Definitions and arguments help with recursion, not a prerequisite for search and sorting."
+              }
+            }
+          ],
+          "note": {
+            "ja": "前編は変数・リスト・基本制御で開始可能。後編の再帰などで関数を参照。",
+            "en": "Start with variables, lists and control flow; consult functions for recursion later."
+          }
         },
         {
           "id": "parallel",
           "titleEn": "Parallel programming",
-          "after": [
-            "events",
-            "algorithms"
-          ],
           "note": {
-            "ja": "メッセージによる並行処理から、計算の分担と効率の比較へ。",
-            "en": "Move from message-based concurrency to measuring and comparing divided computation."
+            "ja": "イベントと繰り返しから開始可能。探索・整列の全編は不要。Worker、Wasm、GPUの条件は実習別。",
+            "en": "Start with events and loops, not an entire algorithms course. Worker, Wasm and GPU requirements vary by exercise."
           },
           "kind": "course",
-          "level": "advanced",
           "tags": [
             {
               "ja": "並行処理",
@@ -395,6 +520,47 @@
               "path": "talk-lessons/index.html#p3",
               "units": 5
             }
+          ],
+          "recommendations": [
+            {
+              "from": "events",
+              "kind": "recommended",
+              "fromUnits": [
+                "events-entry",
+                "events-message",
+                "events-parallel"
+              ],
+              "toUnits": [
+                "parallel-01",
+                "parallel-02",
+                "parallel-03",
+                "parallel-04",
+                "parallel-05"
+              ],
+              "reason": {
+                "ja": "メッセージ・待つ処理から並行と並列へ。",
+                "en": "Move from messages and waiting to concurrency and parallelism."
+              }
+            },
+            {
+              "from": "algorithms",
+              "kind": "optional",
+              "fromUnits": [
+                "algorithm",
+                "arrays",
+                "complexity"
+              ],
+              "toUnits": [
+                "parallel-06",
+                "parallel-10",
+                "parallel-12",
+                "parallel-15"
+              ],
+              "reason": {
+                "ja": "基本的な分割・集約と操作回数の比較に役立つ。全15単元は不要。",
+                "en": "Basic computation and operation counts help with partitioning and measurement; not all 15 units."
+              }
+            }
           ]
         }
       ],
@@ -413,17 +579,11 @@
         {
           "id": "component-design",
           "titleEn": "Building reusable components",
-          "after": [
-            "state-design",
-            "functions",
-            "debugging"
-          ],
           "note": {
             "ja": "シンプルな契約を設計・移植し、同じ部品を二作品で検証。",
             "en": "Design and transfer a simple contract; verify one component in two projects."
           },
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "部品",
@@ -467,19 +627,94 @@
               "path": "talk-lessons/index.html#p3",
               "units": 5
             }
+          ],
+          "recommendations": [
+            {
+              "from": "state-design",
+              "kind": "recommended",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-scope",
+                "state-design-owners"
+              ],
+              "toUnits": [
+                "responsibility",
+                "contract",
+                "local-state",
+                "dependency"
+              ],
+              "reason": {
+                "ja": "値の持ち主・共有範囲・更新責任を部品の境界に活用。",
+                "en": "Apply value ownership, scope and update responsibility to component boundaries."
+              }
+            },
+            {
+              "from": "functions",
+              "kind": "recommended",
+              "fromUnits": [
+                "functions-role",
+                "functions-inputs",
+                "functions-cohesion",
+                "functions-effects",
+                "functions-testing"
+              ],
+              "toUnits": [
+                "simplicity",
+                "responsibility",
+                "contract",
+                "local-state",
+                "small-test",
+                "parameter",
+                "dependency",
+                "replaceable",
+                "two-clients"
+              ],
+              "reason": {
+                "ja": "定義、引数、副作用、テストを設計に活用。",
+                "en": "Apply definitions, arguments, side effects and tests to design."
+              }
+            },
+            {
+              "from": "debugging",
+              "kind": "recommended",
+              "fromUnits": [
+                "debugging-reproduce",
+                "debugging-repair",
+                "debugging-regression"
+              ],
+              "toUnits": [
+                "small-test",
+                "replaceable",
+                "invalid-input",
+                "two-clients"
+              ],
+              "reason": {
+                "ja": "再現性・期待値・回帰の確認を独立テストへ。",
+                "en": "Apply reproduction, expectations and regression checks to component tests."
+              }
+            },
+            {
+              "from": "remix",
+              "kind": "optional",
+              "fromUnits": [
+                "remix-dependencies",
+                "remix-transfer"
+              ],
+              "toUnits": [
+                "dependency",
+                "transfer"
+              ],
+              "reason": {
+                "ja": "利用側で依存・移植を体験すると設計の理由が明確になる。",
+                "en": "User-side dependencies and transfer clarify why design matters."
+              }
+            }
           ]
         },
         {
           "id": "refactoring",
           "titleEn": "Refactoring",
-          "after": [
-            "functions",
-            "debugging",
-            "git",
-            "component-design"
-          ],
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "リファクタリング",
@@ -493,21 +728,90 @@
               "ja": "テスト",
               "en": "Testing"
             }
-          ]
+          ],
+          "recommendations": [
+            {
+              "from": "functions",
+              "kind": "recommended",
+              "fromUnits": [
+                "functions-role",
+                "functions-cohesion",
+                "functions-refactor"
+              ],
+              "toUnits": [
+                "refactoring-extract",
+                "refactoring-duplicate"
+              ],
+              "reason": {
+                "ja": "定義への抽出とまとまりの判断を既存コードの改善に活用。",
+                "en": "Apply extraction and cohesion to existing code."
+              }
+            },
+            {
+              "from": "debugging",
+              "kind": "recommended",
+              "fromUnits": [
+                "debugging-reproduce",
+                "debugging-repair",
+                "debugging-regression"
+              ],
+              "toUnits": [
+                "refactoring-baseline",
+                "refactoring-extract",
+                "refactoring-duplicate",
+                "refactoring-move",
+                "refactoring-steps"
+              ],
+              "reason": {
+                "ja": "変更前後で振る舞いを保つ確認を先に学ぶ。",
+                "en": "Learn to verify unchanged behavior before restructuring."
+              }
+            },
+            {
+              "from": "state-design",
+              "kind": "optional",
+              "fromUnits": [
+                "state-design-scope",
+                "state-design-owners"
+              ],
+              "toUnits": [
+                "refactoring-move"
+              ],
+              "reason": {
+                "ja": "値を変更する責任の所在を整理する際に役立つ。",
+                "en": "Helps move state changes to their owner."
+              }
+            },
+            {
+              "from": "git",
+              "kind": "optional",
+              "fromUnits": [
+                "git-snapshot",
+                "git-diff",
+                "git-stage"
+              ],
+              "toUnits": [
+                "refactoring-steps"
+              ],
+              "reason": {
+                "ja": "Gitで小さな変更を記録する場合に参照。",
+                "en": "Consult when recording small changes with Git."
+              }
+            }
+          ],
+          "note": {
+            "ja": "関数・テストの基礎から開始可能。部品づくりとは並行して学べる。",
+            "en": "Begin with functions and testing; study alongside component design."
+          }
         },
         {
           "id": "pair-programming",
           "titleEn": "Pair programming",
-          "after": [
-            "debugging",
-            "git"
-          ],
           "note": {
-            "ja": "基礎の実習からペアで始めることもできます。",
-            "en": "Pair work can also begin in the foundation exercises."
+            "ja": "初めての実習から二人で取り組める。Git連携時のみ履歴・認証などを確認。",
+            "en": "Pair up from the first exercises; check history and authorization only for Git-connected work."
           },
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "共同制作",
@@ -521,22 +825,53 @@
               "ja": "Git",
               "en": "Git"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "git",
+              "kind": "optional",
+              "fromUnits": [
+                "git-snapshot",
+                "git-diff",
+                "git-branch",
+                "git-clone",
+                "git-remote"
+              ],
+              "toUnits": [
+                "pair-programming-switch",
+                "pair-programming-handoff"
+              ],
+              "reason": {
+                "ja": "Git連携した実作業での交代・未記録変更・共有に利用。口頭ペアには不要。",
+                "en": "Useful for Git-connected handoff and sharing, not ordinary face-to-face pairing."
+              }
+            },
+            {
+              "from": "debugging",
+              "kind": "optional",
+              "fromUnits": [
+                "debugging-reproduce",
+                "debugging-regression"
+              ],
+              "toUnits": [
+                "pair-programming-goal",
+                "pair-programming-disagree"
+              ],
+              "reason": {
+                "ja": "二人で同じ条件・期待値を使って比較する場合に参照。",
+                "en": "Use shared reproduction conditions and expectations when comparing alternatives."
+              }
+            }
           ]
         },
         {
           "id": "extension-authoring",
           "titleEn": "Extension authoring",
-          "after": [
-            "functions",
-            "debugging",
-            "component-design"
-          ],
           "note": {
-            "ja": "基本のコード設計を踏まえ、独自のブロックを作る。",
-            "en": "Build custom blocks on the basics of program design."
+            "ja": "見本の観察から始め、自作にはJavaScriptの基礎を補う。",
+            "en": "Start with examples; supplement JavaScript basics for original implementations."
           },
           "kind": "course",
-          "level": "advanced",
           "tags": [
             {
               "ja": "拡張",
@@ -550,23 +885,99 @@
               "ja": "ブロック",
               "en": "Blocks"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "functions",
+              "kind": "recommended",
+              "fromUnits": [
+                "functions-role",
+                "functions-inputs"
+              ],
+              "toUnits": [
+                "extension-authoring-contract",
+                "extension-authoring-arguments"
+              ],
+              "reason": {
+                "ja": "定義と入出力の考え方を追加ブロックの宣言・実装に活用。",
+                "en": "Apply definitions and input/output to extension declarations and implementations."
+              }
+            },
+            {
+              "from": "debugging",
+              "kind": "recommended",
+              "fromUnits": [
+                "debugging-reproduce",
+                "debugging-regression"
+              ],
+              "toUnits": [
+                "extension-authoring-share"
+              ],
+              "reason": {
+                "ja": "配布する追加ブロックをテストし確認条件を伝える。",
+                "en": "Test extension blocks and communicate verification conditions before sharing."
+              }
+            },
+            {
+              "from": "state-design",
+              "kind": "optional",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-scope",
+                "state-design-reset"
+              ],
+              "toUnits": [
+                "extension-authoring-state"
+              ],
+              "reason": {
+                "ja": "状態を持つ拡張の共有範囲と初期化に役立つ。",
+                "en": "Helps with scope and initialization of stateful extensions."
+              }
+            },
+            {
+              "from": "events",
+              "kind": "optional",
+              "fromUnits": [
+                "events-parallel",
+                "events-race",
+                "events-guard"
+              ],
+              "toUnits": [
+                "extension-authoring-async"
+              ],
+              "reason": {
+                "ja": "待機・中断の考え方を非同期処理に活用。",
+                "en": "Apply waiting and interruption concepts to asynchronous processing."
+              }
+            },
+            {
+              "from": "component-design",
+              "kind": "optional",
+              "fromUnits": [
+                "contract",
+                "small-test",
+                "replaceable"
+              ],
+              "toUnits": [
+                "extension-authoring-contract",
+                "extension-authoring-arguments",
+                "extension-authoring-share"
+              ],
+              "reason": {
+                "ja": "公開するブロックの契約と検査を深める。",
+                "en": "Deepen contracts and verification for published blocks."
+              }
+            }
           ]
         },
         {
           "id": "vibe-coding",
           "titleEn": "Vibe coding",
-          "after": [
-            "functions",
-            "debugging",
-            "git",
-            "component-design"
-          ],
           "note": {
-            "ja": "AIの変更を読んでテストし、必要なら元へ戻す。",
-            "en": "Review and test AI changes, and restore earlier versions when needed."
+            "ja": "固定例で全単元を学べる。実AIやGitHubの操作は許可済み環境でのみ行う。",
+            "en": "Study all units using fixed examples; use real AI and GitHub only when authorized."
           },
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "AI",
@@ -593,6 +1004,96 @@
               },
               "path": "talk-lessons/real-ai.html"
             }
+          ],
+          "recommendations": [
+            {
+              "from": "debugging",
+              "kind": "recommended",
+              "fromUnits": [
+                "debugging-reproduce",
+                "debugging-find",
+                "debugging-pause",
+                "debugging-repair",
+                "debugging-regression"
+              ],
+              "toUnits": [
+                "vibe-testing",
+                "vibe-debug"
+              ],
+              "reason": {
+                "ja": "AIの生成結果を検査し、再現・最小修正・回帰を確かめる。",
+                "en": "Inspect AI results and verify reproduction, minimal repairs and regression."
+              }
+            },
+            {
+              "from": "git",
+              "kind": "recommended",
+              "fromUnits": [
+                "git-diff",
+                "git-history-intro",
+                "git-recovery",
+                "git-branch",
+                "git-pr-review",
+                "git-pr-merge"
+              ],
+              "toUnits": [
+                "vibe-review-diff",
+                "vibe-restore",
+                "vibe-alternatives",
+                "vibe-pr-review"
+              ],
+              "reason": {
+                "ja": "差分、復元、ブランチ、PRレビューの該当箇所に接続。",
+                "en": "Connect diff, restoration, branches and PR review to the relevant exercises."
+              }
+            },
+            {
+              "from": "state-design",
+              "kind": "optional",
+              "fromUnits": [
+                "state-design-model",
+                "state-design-owners",
+                "state-design-reset"
+              ],
+              "toUnits": [
+                "vibe-spec"
+              ],
+              "reason": {
+                "ja": "状態と初期化を仕様化する際に参照。",
+                "en": "Consult when specifying state and initialization."
+              }
+            },
+            {
+              "from": "functions",
+              "kind": "optional",
+              "fromUnits": [
+                "functions-cohesion"
+              ],
+              "toUnits": [
+                "vibe-decompose"
+              ],
+              "reason": {
+                "ja": "処理のまとまりを設計し分解する際に参照。",
+                "en": "Consult when decomposing work."
+              }
+            },
+            {
+              "from": "component-design",
+              "kind": "optional",
+              "fromUnits": [
+                "simplicity",
+                "responsibility",
+                "contract"
+              ],
+              "toUnits": [
+                "vibe-spec",
+                "vibe-decompose"
+              ],
+              "reason": {
+                "ja": "最小限の責務と契約を考える際に参照。",
+                "en": "Consult for minimal responsibilities and contracts."
+              }
+            }
           ]
         }
       ],
@@ -611,15 +1112,11 @@
         {
           "id": "kamishibai-authoring",
           "titleEn": "Kamishibai authoring",
-          "after": [
-            "intro"
-          ],
           "note": {
-            "ja": "入門直後から始められます。",
-            "en": "You can start immediately after the introduction."
+            "ja": "物語制作から直接開始可能。ブロック台本編はプログラミングへの別の入口。",
+            "en": "Start directly with storytelling; the block-script part offers another route into programming."
           },
           "kind": "course",
-          "level": "beginner",
           "tags": [
             {
               "ja": "紙芝居",
@@ -651,20 +1148,17 @@
               "path": "blocks/",
               "units": 19
             }
-          ]
+          ],
+          "recommendations": []
         },
         {
           "id": "remix",
           "titleEn": "Remix and reuse",
-          "after": [
-            "intro"
-          ],
           "note": {
-            "ja": "入門から実践可能。配布する部品の設計は「再利用のための部品づくり」で深める。",
-            "en": "Start after the introduction; study reusable component design to make components for others."
+            "ja": "入門から実践可能。部品の利用と移植を体験し、設計は部品づくりで深める。",
+            "en": "Start early with using and transferring components; deepen design in component design."
           },
           "kind": "course",
-          "level": "beginner",
           "tags": [
             {
               "ja": "再利用",
@@ -678,7 +1172,8 @@
               "ja": "出典",
               "en": "Credits"
             }
-          ]
+          ],
+          "recommendations": []
         },
         {
           "id": "tekona-workshop",
@@ -691,10 +1186,8 @@
             "ja": "求婚者のポーズを描きかえ、AI画像とポーズ認識モデルを作品に組み込み、試演・保存します。",
             "en": "Redraw a suitor’s pose, integrate AI art and a pose-recognition model into a Kamishibai, then try and save it."
           },
-          "level": "beginner",
           "minutes": 40,
           "activities": 8,
-          "after": [],
           "tags": [
             {
               "ja": "紙芝居",
@@ -716,12 +1209,21 @@
           "note": {
             "ja": "独立したワークショップ教材。AI利用には年齢条件・利用許可に応じた準備が必要です。",
             "en": "Standalone workshop. Prepare AI access according to age and authorization requirements."
+          },
+          "recommendations": [],
+          "learning": {
+            "stage": "beginner",
+            "priorSkills": [],
+            "environments": [
+              "ai",
+              "camera"
+            ]
           }
         }
       ],
       "note": {
-        "ja": "入門から直接始め、必要な基礎へ戻って学べます。",
-        "en": "Start from the introduction, then return to the foundations you need."
+        "ja": "物語制作・リミックスなどの興味から直接始め、必要な知識へ戻れます。",
+        "en": "Start directly from storytelling or remixing and return to the foundations when needed."
       }
     },
     {
@@ -734,15 +1236,11 @@
         {
           "id": "playtesting",
           "titleEn": "Playtesting",
-          "after": [
-            "intro"
-          ],
           "note": {
-            "ja": "どの経路でも、試せる作品ができたら利用者に試してもらい、改善する。",
-            "en": "Once you have a playable draft in any route, observe a user and improve it."
+            "ja": "試せる作品があれば早期から実施。協力者がいない場合は利用者観察を未実施とする。",
+            "en": "Start early with a playable draft; without a participant, mark user observation as not performed."
           },
           "kind": "course",
-          "level": "beginner",
           "tags": [
             {
               "ja": "評価",
@@ -756,7 +1254,8 @@
               "ja": "改善",
               "en": "Improvement"
             }
-          ]
+          ],
+          "recommendations": []
         }
       ]
     },
@@ -770,15 +1269,11 @@
         {
           "id": "distribution",
           "titleEn": "Distribution and presentation",
-          "after": [
-            "playtesting"
-          ],
           "note": {
-            "ja": "受け手の環境で開き直し、必要な許諾・出典・配布手順を確認する。",
-            "en": "Reopen in the recipient’s environment and verify permissions, credits and launch instructions."
+            "ja": "練習作品で開始可能。実際の配布前に受け手の環境・許諾・出典・版を確認。",
+            "en": "Start with a practice project. Check environment, permissions, credits and version before real distribution."
           },
           "kind": "course",
-          "level": "intermediate",
           "tags": [
             {
               "ja": "公開",
@@ -791,6 +1286,27 @@
             {
               "ja": "配布",
               "en": "Distribution"
+            }
+          ],
+          "recommendations": [
+            {
+              "from": "playtesting",
+              "kind": "optional",
+              "fromUnits": [
+                "playtesting-question",
+                "playtesting-observe",
+                "playtesting-ask",
+                "playtesting-again"
+              ],
+              "toUnits": [
+                "distribution-instructions",
+                "distribution-fresh-open",
+                "distribution-showcase"
+              ],
+              "reason": {
+                "ja": "実際の公開前に初見利用者の観察を活用。練習教材は独立して開始できる。",
+                "en": "Apply first-time user observations before real publication; practice can start independently."
+              }
             }
           ]
         }
