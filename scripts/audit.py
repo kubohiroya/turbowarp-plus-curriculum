@@ -67,6 +67,9 @@ def report(data):
         raise ValueError('unresolved audit reference')
     if set(focus)!={k for k in targets if k.startswith(('j17.SDF.','j17.SE.','j17.IAS.','j17.IS.','j17.IM.'))}:
         raise ValueError('check J17 focus numbering')
+    review=load('review.json')
+    if not review.keys() <= targets:
+        raise ValueError('unknown review target')
     rows=[]
     for k,i in items.items():
         counted=k in targets
@@ -84,7 +87,8 @@ def report(data):
         if any(m['version']!=i['version'] for m in before[k]):
             raise ValueError('standard revision changed '+k)
         rows.append(dict(id=k,area=area,issue=owner[area],counted=counted,state=state,level=level,
-                         previous=old,base=base,gap=gap,focus=focus.get(k,''),extra=extra.get(k,[])))
+                         category=review.get(k,{}).get('category','未精査'),activity=review.get(k,{}).get('activity',''),
+                         reason=review.get(k,{}).get('reason',''),previous=old,base=base,gap=gap,focus=focus.get(k,''),extra=extra.get(k,[])))
     return dict(initial=initial,owners=owners,rows=rows,schools=SCHOOL,levels=LEVEL)
 
 
@@ -98,7 +102,7 @@ def export(data,target):
     for name in ('targets','all'):
         with (target/f'audit-{name}.csv').open('w',encoding='utf-8-sig',newline='') as out:
             writer=csv.writer(out)
-            writer.writerow('項目ID 分野 版 種類 分母 項目 確認観点 原典位置 原典 区分 要求 初回 初回水準 初回単元 現在 現水準 残る確認 単元 教材 評価課題 判定理由 固定根拠 課題別根拠 補足のみ 担当Issue'.split())
+            writer.writerow('項目ID 分野 版 種類 分母 項目 確認観点 原典位置 原典 区分 要求 初回 初回水準 初回単元 現在 現水準 残る確認 単元 教材 評価課題 判定理由 固定根拠 課題別根拠 補足のみ 担当Issue 教材区分 課題ID 精査理由'.split())
             for r in audit['rows']:
                 if name=='targets' and not r['counted']:
                     continue
@@ -113,7 +117,8 @@ def export(data,target):
                     r['gap'],or_empty(ms,'lesson'),or_empty(ls,'guide'),or_empty(ls,'assessment'),or_empty(ms,'reason'),
                     or_empty(ms,'evidence'),json.dumps([a for m in ms for a in m.get('assessments',[])],ensure_ascii=False),
                     '\n'.join(t['task']+' '+t['url'] for t in r['extra']),
-                    'https://github.com/kubohiroya/turbowarp-plus-packages/issues/'+str(r['issue'])])
+                    'https://github.com/kubohiroya/turbowarp-plus-packages/issues/'+str(r['issue']),
+                    r['category'],r['activity'],r['reason']])
 
 
     return audit

@@ -5,17 +5,13 @@ from collections import Counter
 from urllib.parse import quote
 if __package__:
     from .course_paths import read_overview
-    from .development import development
-    from .management import export_lab
     from .audit import export
-    from .school import export_school, write_rows
+    from .school import export_school
     from .build import ROOT, compile_data, read_parts, encode
 else:
     from course_paths import read_overview
-    from development import development
-    from management import export_lab
     from audit import export
-    from school import export_school, write_rows
+    from school import export_school
     from build import ROOT, compile_data, read_parts, encode
 
 BASE = 'https://kubohiroya.github.io/'
@@ -62,12 +58,9 @@ def publish(data, dest):
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
     (target / 'course-paths.json').write_text(encode(read_overview(data['courses'])), encoding='utf-8')
     audit = export(data, target)
-    write_rows(development(data, audit), target, "development")
-    write_rows(development(data, audit, "security"), target, "security")
-    write_rows(development(data, audit, "intelligence"), target, "intelligence")
-    write_rows(development(data, audit, "management"), target, "management")
-    export_lab(target)
-    export_school(data, target)
+    export_school(data, target, audit)
+    for path in [dest/"booking.als", dest/"festival-v1.csv", target/"library_lab.py", target/"library-data.json"]:
+        path.unlink(missing_ok=True)
     # The family header, tabs and footer are the same on every page, so they are kept once.
     parts = {name: (ROOT/'web'/(name+'.html')).read_text(encoding='utf-8') for name in ('family', 'footer')}
     for src in (ROOT/'web').iterdir():

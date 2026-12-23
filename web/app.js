@@ -25,6 +25,7 @@ const normalize = s=>s.normalize('NFKC').toLowerCase();
 async function start(){
  const res=await fetch('v1/curriculum.json');
  if(!res.ok) throw Error(res.status);
+ const review=new Map((await (await fetch('v1/audit.json')).json()).rows.map(r=>[r.id,r]));
  const d=await res.json(), items=index(d.items), courses=index(d.courses), standards=index(d.standards);
  const lessons=new Map(d.lessons.map(l=>[key(l),l]));
  const byItem=new Map(), byLesson=new Map();
@@ -88,9 +89,7 @@ async function start(){
    ['mext-ii-3-a-1','蔵書IDの空白と大小文字を統一し、照合できるようにする。'],
    ['mext-ii-3-i-2','回帰式を使って返却までの日数を予測し、相関と因果を区別する。'],
    ['mext-ii-3-i-3','短い本だけを選んだ標本の偏りと外挿の危険を説明する。'],
-   ['mext-ii-4-i-3','貸出記録を集計するブロックを調べ、SQLと照合して欠損の扱いを改善する。'],
-   ['j17.IM.relational-databases.outcome2','貸出IDの重複と蔵書にないIDの参照を試し、制約の違いを説明する。'],
-   ['j17.IM.query-languages.outcome2','SQLiteで蔵書表と貸出表を作り、結合と検索で別の本の集計を求める。'],
+   ['j17.IM.relational-databases.outcome2','リストで貸出番号の重複と蔵書にない番号を探し、表示を分ける。'],
    ['j17.CN.interactive-visualization.outcome4','ページ数と貸出日数の関連を読み取り、別の説明を挙げる。'],
    ['j17.CN.interactive-visualization.outcome5','貸出番号の確認と傾向の比較に表と散布図を使い分ける。']
  ]);
@@ -207,7 +206,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
- ((i.standard.startsWith('mext-')||(/^j17\.(SDF|SE|IAS|IS|IM)\./.test(i.id)&&i.kind==='outcome'))?'<p>'+link('school.html#'+i.id,'横断課題と評価シート')+'</p>':'')+
+ (review.get(i.id)?.activity?'<p>'+link('school.html#'+i.id,'作品の課題と評価シート')+'</p>':review.get(i.id)?.category==='C'?'<p>'+link('audit.html#'+i.id,'教員用の参照項目')+'</p>':'')+
  (projectionTasks.has(i.id)?'<p>'+projection+'　'+esc(projectionTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (theoryTasks.has(i.id)?'<p>'+theory+'　'+esc(theoryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (systemsTasks.has(i.id)?'<p>'+systems+'　'+esc(systemsTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+

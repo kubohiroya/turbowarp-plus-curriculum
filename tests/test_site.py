@@ -60,7 +60,7 @@ class Site(TestCase):
         for table in ('digitalTasks', 'networkTasks', 'controlTasks', 'libraryTasks', 'poseTasks', 'inquiryTasks', 'mapTasks', 'systemsTasks', 'theoryTasks', 'projectionTasks'):
             tasks = js.split('const '+table+'=new Map([')[1].split(']);')[0]
             refs = re.findall(r"\['([^']+)',", tasks)
-            self.assertEqual(len(set(refs)), 10)
+            self.assertEqual(len(set(refs)), 8 if table == 'libraryTasks' else 10)
             self.assertFalse(set(refs) - {i['id'] for i in data['items']})
 
         tiers = {i['id']:i['details']['tier'] for i in data['items'] if i['kind']=='outcome' and i['standard']=='j17'}

@@ -1,0 +1,2487 @@
+{
+  "mext-jhs-d-1-a": {
+    "category": "B",
+    "activity": "school-mext-jhs-d-1-a",
+    "reason": "作品の入力値と表示・音の違いを比べる。計算問題で終わらせない。"
+  },
+  "mext-jhs-d-1-i": {
+    "category": "B",
+    "activity": "school-mext-jhs-d-1-i",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-jhs-d-2-a": {
+    "category": "A",
+    "activity": "school-mext-jhs-d-2-a",
+    "reason": "送信・受信を区別し、通信できない環境では画面上の模擬結果と明記する。"
+  },
+  "mext-jhs-d-2-i": {
+    "category": "A",
+    "activity": "school-mext-jhs-d-2-i",
+    "reason": "送信・受信を区別し、通信できない環境では画面上の模擬結果と明記する。"
+  },
+  "mext-jhs-d-3-a": {
+    "category": "A",
+    "activity": "school-mext-jhs-d-3-a",
+    "reason": "入力条件を一つ変え、境界での状態変化を記録する。模擬入力と実測は分ける。"
+  },
+  "mext-jhs-d-3-i": {
+    "category": "A",
+    "activity": "school-mext-jhs-d-3-i",
+    "reason": "入力条件を一つ変え、境界での状態変化を記録する。模擬入力と実測は分ける。"
+  },
+  "mext-jhs-d-4-a": {
+    "category": "B",
+    "activity": "school-mext-jhs-d-4-a",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-jhs-d-4-i": {
+    "category": "B",
+    "activity": "school-mext-jhs-d-4-i",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-a-1": {
+    "category": "A",
+    "activity": "school-mext-i-1-a-1",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-a-2": {
+    "category": "B",
+    "activity": "school-mext-i-1-a-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-a-3": {
+    "category": "B",
+    "activity": "school-mext-i-1-a-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-i-1": {
+    "category": "B",
+    "activity": "school-mext-i-1-i-1",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-i-2": {
+    "category": "B",
+    "activity": "school-mext-i-1-i-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-1-i-3": {
+    "category": "B",
+    "activity": "school-mext-i-1-i-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-2-a-1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。歴史資料は教員向けに残す。共同編集はGitの変更履歴を実際に比較する。"
+  },
+  "mext-i-2-a-2": {
+    "category": "A",
+    "activity": "school-mext-i-2-a-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-2-a-3": {
+    "category": "A",
+    "activity": "school-mext-i-2-a-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-2-i-1": {
+    "category": "B",
+    "activity": "school-mext-i-2-i-1",
+    "reason": "作品の入力値と表示・音の違いを比べる。計算問題で終わらせない。"
+  },
+  "mext-i-2-i-2": {
+    "category": "A",
+    "activity": "school-mext-i-2-i-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-2-i-3": {
+    "category": "A",
+    "activity": "school-mext-i-2-i-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-i-3-a-1": {
+    "category": "B",
+    "activity": "school-mext-i-3-a-1",
+    "reason": "作品の入力値と表示・音の違いを比べる。計算問題で終わらせない。"
+  },
+  "mext-i-3-a-2": {
+    "category": "A",
+    "activity": "school-mext-i-3-a-2",
+    "reason": "同じ入力を使い、対象の処理と比較回数を観察する。"
+  },
+  "mext-i-3-a-3": {
+    "category": "A",
+    "activity": "school-mext-i-3-a-3",
+    "reason": "入力条件を一つ変え、境界での状態変化を記録する。模擬入力と実測は分ける。"
+  },
+  "mext-i-3-i-1": {
+    "category": "B",
+    "activity": "school-mext-i-3-i-1",
+    "reason": "作品の入力値と表示・音の違いを比べる。計算問題で終わらせない。"
+  },
+  "mext-i-3-i-2": {
+    "category": "A",
+    "activity": "school-mext-i-3-i-2",
+    "reason": "同じ入力を使い、対象の処理と比較回数を観察する。"
+  },
+  "mext-i-3-i-3": {
+    "category": "A",
+    "activity": "school-mext-i-3-i-3",
+    "reason": "入力条件を一つ変え、境界での状態変化を記録する。模擬入力と実測は分ける。"
+  },
+  "mext-i-4-a-1": {
+    "category": "B",
+    "activity": "school-mext-i-4-a-1",
+    "reason": "送信・受信を区別し、通信できない環境では画面上の模擬結果と明記する。"
+  },
+  "mext-i-4-a-2": {
+    "category": "A",
+    "activity": "school-mext-i-4-a-2",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-i-4-a-3": {
+    "category": "A",
+    "activity": "school-mext-i-4-a-3",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-i-4-i-1": {
+    "category": "B",
+    "activity": "school-mext-i-4-i-1",
+    "reason": "送信・受信を区別し、通信できない環境では画面上の模擬結果と明記する。"
+  },
+  "mext-i-4-i-2": {
+    "category": "B",
+    "activity": "school-mext-i-4-i-2",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-i-4-i-3": {
+    "category": "A",
+    "activity": "school-mext-i-4-i-3",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-ii-1-a-1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。歴史資料は教員向けに残す。共同編集はGitの変更履歴を実際に比較する。"
+  },
+  "mext-ii-1-a-2": {
+    "category": "B",
+    "activity": "school-mext-ii-1-a-2",
+    "reason": "歴史資料は教員向けに残す。共同編集はGitの変更履歴を実際に比較する。"
+  },
+  "mext-ii-1-a-3": {
+    "category": "A",
+    "activity": "school-mext-ii-1-a-3",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-1-i-1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。歴史資料は教員向けに残す。共同編集はGitの変更履歴を実際に比較する。"
+  },
+  "mext-ii-1-i-2": {
+    "category": "A",
+    "activity": "school-mext-ii-1-i-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-1-i-3": {
+    "category": "A",
+    "activity": "school-mext-ii-1-i-3",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-2-a-1": {
+    "category": "A",
+    "activity": "school-mext-ii-2-a-1",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-2-a-2": {
+    "category": "A",
+    "activity": "school-mext-ii-2-a-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-2-a-3": {
+    "category": "A",
+    "activity": "school-mext-ii-2-a-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-2-i-1": {
+    "category": "B",
+    "activity": "school-mext-ii-2-i-1",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-2-i-2": {
+    "category": "A",
+    "activity": "school-mext-ii-2-i-2",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-2-i-3": {
+    "category": "A",
+    "activity": "school-mext-ii-2-i-3",
+    "reason": "試遊の観察、素材の出典、配布形式のいずれかを自作作品で確かめる。"
+  },
+  "mext-ii-3-a-1": {
+    "category": "A",
+    "activity": "school-mext-ii-3-a-1",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-ii-3-a-2": {
+    "category": "A",
+    "activity": "school-mext-ii-3-a-2",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-3-a-3": {
+    "category": "A",
+    "activity": "school-mext-ii-3-a-3",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-3-i-1": {
+    "category": "A",
+    "activity": "school-mext-ii-3-i-1",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-3-i-2": {
+    "category": "B",
+    "activity": "school-mext-ii-3-i-2",
+    "reason": "CSVとリストで照合する。SQL実行・照合ボタン・SQLとの一致を求める達成条件を外す。"
+  },
+  "mext-ii-3-i-3": {
+    "category": "A",
+    "activity": "school-mext-ii-3-i-3",
+    "reason": "撮影なしの例と作品の動作を区別し、入力と予測結果の差を説明する。"
+  },
+  "mext-ii-4-a-1": {
+    "category": "B",
+    "activity": "school-mext-ii-4-a-1",
+    "reason": "送信・受信を区別し、通信できない環境では画面上の模擬結果と明記する。"
+  },
+  "mext-ii-4-a-2": {
+    "category": "A",
+    "activity": "school-mext-ii-4-a-2",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "mext-ii-4-a-3": {
+    "category": "A",
+    "activity": "school-mext-ii-4-a-3",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "mext-ii-4-i-1": {
+    "category": "B",
+    "activity": "school-mext-ii-4-i-1",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "mext-ii-4-i-2": {
+    "category": "A",
+    "activity": "school-mext-ii-4-i-2",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "mext-ii-4-i-3": {
+    "category": "A",
+    "activity": "school-mext-ii-4-i-3",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "mext-ii-5": {
+    "category": "A",
+    "activity": "school-mext-ii-5",
+    "reason": "作品の要求と改訂前後の結果をつなぐ。貸出集計とのSQL照合は不要。"
+  },
+  "j17.SDF.algorithms-and-design.outcome1": {
+    "category": "B",
+    "activity": "work-algorithms-and-design",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome2": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome2",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome3",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome4",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome5",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome6",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome7",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome8",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome9": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome9",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome10": {
+    "category": "B",
+    "activity": "work-algorithms-and-design",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.algorithms-and-design.outcome11": {
+    "category": "A",
+    "activity": "dev-j17.SDF.algorithms-and-design.outcome11",
+    "reason": "同じ予約リストを使い、処理順と比較回数を観察する。部品の置換は独自ブロックで試す。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome1": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome1",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome2": {
+    "category": "B",
+    "activity": "work-fundamental-programming-concepts",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome3": {
+    "category": "B",
+    "activity": "work-fundamental-programming-concepts",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome4",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome5",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome6": {
+    "category": "B",
+    "activity": "work-fundamental-programming-concepts",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome7",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome8",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-programming-concepts.outcome9": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-programming-concepts.outcome9",
+    "reason": "文字列と数の扱い、初期化、保存後の再現を作品上で比べる。言語固有の型保証やファイルAPIは評価しない。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome1": {
+    "category": "B",
+    "activity": "work-fundamental-data-structures",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome2": {
+    "category": "B",
+    "activity": "work-fundamental-data-structures",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome3": {
+    "category": "B",
+    "activity": "work-fundamental-data-structures",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-data-structures.outcome4",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-data-structures.outcome5",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome6": {
+    "category": "B",
+    "activity": "work-fundamental-data-structures",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.fundamental-data-structures.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SDF.fundamental-data-structures.outcome7",
+    "reason": "既存の配列・スタック・キューを一つずつ動かし、状態を記録する。多種類の一括実装は外す。"
+  },
+  "j17.SDF.development-methods.outcome1": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome1",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome2": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome2",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome3",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome4",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome5",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome6",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome7",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome8",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome9": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome9",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome11": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome11",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SDF.development-methods.outcome12": {
+    "category": "A",
+    "activity": "dev-j17.SDF.development-methods.outcome12",
+    "reason": "処理を止めて変数を読み、差分と再試験を残す。標準ライブラリ固有の呼出しは外す。"
+  },
+  "j17.SE.software-processes.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome3": {
+    "category": "B",
+    "activity": "work-software-processes",
+    "reason": "工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome4": {
+    "category": "B",
+    "activity": "work-software-processes",
+    "reason": "工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome8": {
+    "category": "B",
+    "activity": "work-software-processes",
+    "reason": "工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome11": {
+    "category": "B",
+    "activity": "work-software-processes",
+    "reason": "工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome12": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-processes.outcome14": {
+    "category": "B",
+    "activity": "work-software-processes",
+    "reason": "工程の比較は初版・試遊・改訂版の記録に限定する。組織の成熟度や規模管理は授業の主題から外す。"
+  },
+  "j17.SE.software-project-management.outcome1": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome1",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome2": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome3",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome4": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome5",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome7": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome10": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome10",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome11": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome12": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome12",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome13": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome14": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome15": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome16": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome17": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-project-management.outcome17",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome18": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome19": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome20": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome21": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome22": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome23": {
+    "category": "B",
+    "activity": "work-software-project-management",
+    "reason": "ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome24": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.software-project-management.outcome25": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ペアの役割交代、変更の合意、引継ぎに絞る。一般的な経営・工数・リスク管理は別領域。"
+  },
+  "j17.SE.tools-and-environments.outcome1": {
+    "category": "B",
+    "activity": "work-tools-and-environments",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.tools-and-environments.outcome2": {
+    "category": "A",
+    "activity": "dev-j17.SE.tools-and-environments.outcome2",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.tools-and-environments.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.tools-and-environments.outcome3",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.tools-and-environments.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SE.tools-and-environments.outcome4",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.tools-and-environments.outcome5": {
+    "category": "B",
+    "activity": "work-tools-and-environments",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.tools-and-environments.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SE.tools-and-environments.outcome6",
+    "reason": "保存対象を選び、二人の版を統合して確認する。GitHubを使う操作は応用編で扱う。"
+  },
+  "j17.SE.requirements-engineering.outcome1": {
+    "category": "B",
+    "activity": "work-requirements-engineering",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome2": {
+    "category": "B",
+    "activity": "work-requirements-engineering",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome3",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome4",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome5": {
+    "category": "B",
+    "activity": "work-requirements-engineering",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome6",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome7": {
+    "category": "B",
+    "activity": "work-requirements-engineering",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome8",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome9": {
+    "category": "B",
+    "activity": "work-requirements-engineering",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome10": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome10",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome11": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome11",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome12": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome12",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome13": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome13",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.requirements-engineering.outcome14": {
+    "category": "A",
+    "activity": "dev-j17.SE.requirements-engineering.outcome14",
+    "reason": "遊び手の要望を一つ選び、変更箇所と確認方法を対応させる。規格との適合判定は外す。"
+  },
+  "j17.SE.software-design.outcome1": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome1",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome2": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome2",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome3",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome4": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome5": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome6",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome7",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome8",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome9": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome11": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome11",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome12": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome12",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome13": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome14": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome14",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome15": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome15",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome16": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome17": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome18": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome18",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome19": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome19",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome20": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome21": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome22": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-design.outcome22",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-design.outcome23": {
+    "category": "B",
+    "activity": "work-software-design",
+    "reason": "表示と処理を分けて、入力・出力・メッセージを試す。サーバー構成や分散設計まで扱わない。"
+  },
+  "j17.SE.software-construction.outcome1": {
+    "category": "B",
+    "activity": "work-software-construction",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome2": {
+    "category": "B",
+    "activity": "work-software-construction",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome3": {
+    "category": "B",
+    "activity": "work-software-construction",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-construction.outcome4",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-construction.outcome5",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome6": {
+    "category": "B",
+    "activity": "work-software-construction",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-construction.outcome7",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-construction.outcome10": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-construction.outcome10",
+    "reason": "空欄・範囲外をブロックで試し、処理の分担と変更の影響を記録する。外部実装の分析は外す。"
+  },
+  "j17.SE.software-verification-and-validation.outcome1": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome1",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome2": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome2",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome3",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome4": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome4",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome5",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome6",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome7": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome7",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome8": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome8",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome9": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome9",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome10": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome10",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome11": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome11",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome12": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome12",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome13": {
+    "category": "B",
+    "activity": "work-software-verification-and-validation",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome14": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome14",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome15": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome16": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-verification-and-validation.outcome17": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-verification-and-validation.outcome17",
+    "reason": "期待値と実測、修正前後の差を残す。継承モデルはクローンの独立性に限定し、欠陥推定は扱わない。"
+  },
+  "j17.SE.software-evolution.outcome1": {
+    "category": "B",
+    "activity": "work-software-evolution",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-evolution.outcome2": {
+    "category": "B",
+    "activity": "work-software-evolution",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-evolution.outcome3": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-evolution.outcome3",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-evolution.outcome4": {
+    "category": "B",
+    "activity": "work-software-evolution",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-evolution.outcome5": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-evolution.outcome5",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-evolution.outcome6": {
+    "category": "A",
+    "activity": "dev-j17.SE.software-evolution.outcome6",
+    "reason": "旧版を開き、同じ操作をやり直す。製品の移行計画には広げない。"
+  },
+  "j17.SE.software-reliability.outcome1": {
+    "category": "B",
+    "activity": "work-software-reliability",
+    "reason": "重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome3": {
+    "category": "B",
+    "activity": "work-software-reliability",
+    "reason": "重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome6": {
+    "category": "B",
+    "activity": "work-software-reliability",
+    "reason": "重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.software-reliability.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。重複イベントとリセット直後の誤動作を再現する。専門的な信頼性モデルは扱わない。"
+  },
+  "j17.SE.formal-methods.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二重予約を生む操作を作品内で試し、拒否条件を直す。Alloyや形式検証の達成には結び付けない。"
+  },
+  "j17.SE.formal-methods.outcome2": {
+    "category": "B",
+    "activity": "work-formal-methods",
+    "reason": "二重予約を生む操作を作品内で試し、拒否条件を直す。Alloyや形式検証の達成には結び付けない。"
+  },
+  "j17.SE.formal-methods.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二重予約を生む操作を作品内で試し、拒否条件を直す。Alloyや形式検証の達成には結び付けない。"
+  },
+  "j17.SE.formal-methods.outcome4": {
+    "category": "B",
+    "activity": "work-formal-methods",
+    "reason": "二重予約を生む操作を作品内で試し、拒否条件を直す。Alloyや形式検証の達成には結び付けない。"
+  },
+  "j17.SE.formal-methods.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二重予約を生む操作を作品内で試し、拒否条件を直す。Alloyや形式検証の達成には結び付けない。"
+  },
+  "j17.IAS.foundational-concepts-in-security.outcome1": {
+    "category": "B",
+    "activity": "work-foundational-concepts-in-security",
+    "reason": "実際の作品の共有先、含まれる情報、操作権限を分けて確認する。"
+  },
+  "j17.IAS.foundational-concepts-in-security.outcome2": {
+    "category": "B",
+    "activity": "work-foundational-concepts-in-security",
+    "reason": "実際の作品の共有先、含まれる情報、操作権限を分けて確認する。"
+  },
+  "j17.IAS.foundational-concepts-in-security.outcome3": {
+    "category": "A",
+    "activity": "ias-j17.IAS.foundational-concepts-in-security.outcome3",
+    "reason": "実際の作品の共有先、含まれる情報、操作権限を分けて確認する。"
+  },
+  "j17.IAS.foundational-concepts-in-security.outcome4": {
+    "category": "B",
+    "activity": "work-foundational-concepts-in-security",
+    "reason": "実際の作品の共有先、含まれる情報、操作権限を分けて確認する。"
+  },
+  "j17.IAS.foundational-concepts-in-security.outcome5": {
+    "category": "B",
+    "activity": "work-foundational-concepts-in-security",
+    "reason": "実際の作品の共有先、含まれる情報、操作権限を分けて確認する。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome1": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome2": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome6": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome8": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome11": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome12": {
+    "category": "B",
+    "activity": "work-principles-of-secure-design",
+    "reason": "拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.principles-of-secure-design.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。拡張機能の利用場面や許可を断ったときの代替操作に置き換える。システム監査は外す。"
+  },
+  "j17.IAS.defensive-programming.outcome1": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome3": {
+    "category": "A",
+    "activity": "ias-j17.IAS.defensive-programming.outcome3",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome4": {
+    "category": "A",
+    "activity": "ias-j17.IAS.defensive-programming.outcome4",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome5": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome6": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome7": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome8": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome10": {
+    "category": "B",
+    "activity": "work-defensive-programming",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome11": {
+    "category": "A",
+    "activity": "ias-j17.IAS.defensive-programming.outcome11",
+    "reason": "待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome12": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.defensive-programming.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。待機後の条件再確認や入力範囲を作品上で試す。言語・OSの保護機構は対象外。"
+  },
+  "j17.IAS.threats-and-attacks.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.threats-and-attacks.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.threats-and-attacks.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.threats-and-attacks.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.threats-and-attacks.outcome5": {
+    "category": "A",
+    "activity": "ias-j17.IAS.threats-and-attacks.outcome5",
+    "reason": "画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.threats-and-attacks.outcome6": {
+    "category": "B",
+    "activity": "work-threats-and-attacks",
+    "reason": "画面・ファイル・履歴に残る情報を比較する。脅威分析を独立実習にしない。"
+  },
+  "j17.IAS.network-security.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome7": {
+    "category": "B",
+    "activity": "work-network-security",
+    "reason": "宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome8": {
+    "category": "B",
+    "activity": "work-network-security",
+    "reason": "宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.network-security.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。宛先を選ぶ場面とオフライン配布を比べる。ネットワークの設計・暗号方式は扱わない。"
+  },
+  "j17.IAS.cryptography.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome11": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome12": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.cryptography.outcome14": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品の公開可否の判断に専門的な暗号の授業や外部ツールは不要。"
+  },
+  "j17.IAS.web-security.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。カメラなしの操作や共有後の終了手順を作品で確認する。ブラウザの保護モデルは別領域。"
+  },
+  "j17.IAS.web-security.outcome2": {
+    "category": "B",
+    "activity": "work-web-security",
+    "reason": "カメラなしの操作や共有後の終了手順を作品で確認する。ブラウザの保護モデルは別領域。"
+  },
+  "j17.IAS.web-security.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。カメラなしの操作や共有後の終了手順を作品で確認する。ブラウザの保護モデルは別領域。"
+  },
+  "j17.IAS.web-security.outcome4": {
+    "category": "B",
+    "activity": "work-web-security",
+    "reason": "カメラなしの操作や共有後の終了手順を作品で確認する。ブラウザの保護モデルは別領域。"
+  },
+  "j17.IAS.platform-security.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.platform-security.outcome8": {
+    "category": "B",
+    "activity": "work-platform-security",
+    "reason": "作品内の案内と端末側の許可を区別する。ハードウェアや起動時の保証は別領域。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome1": {
+    "category": "A",
+    "activity": "ias-j17.IAS.security-policy-and-governance.outcome1",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome2": {
+    "category": "B",
+    "activity": "work-security-policy-and-governance",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome3": {
+    "category": "B",
+    "activity": "work-security-policy-and-governance",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome4": {
+    "category": "B",
+    "activity": "work-security-policy-and-governance",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome5": {
+    "category": "A",
+    "activity": "ias-j17.IAS.security-policy-and-governance.outcome5",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.security-policy-and-governance.outcome7": {
+    "category": "B",
+    "activity": "work-security-policy-and-governance",
+    "reason": "同意・公開範囲・配布後に残る版を確認する。組織的な運用規程の策定は外す。"
+  },
+  "j17.IAS.digital-forensics.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome11": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome12": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome14": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.digital-forensics.outcome15": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。証拠保全・調査ツールの操作は対象外。作品の誤動作を追うなら既存の履歴とデバッガーで足りる。"
+  },
+  "j17.IAS.secure-software-engineering.outcome1": {
+    "category": "B",
+    "activity": "work-secure-software-engineering",
+    "reason": "公開前の点検と失敗時の振る舞いを試す。専門監査と同等には扱わない。"
+  },
+  "j17.IAS.secure-software-engineering.outcome2": {
+    "category": "B",
+    "activity": "work-secure-software-engineering",
+    "reason": "公開前の点検と失敗時の振る舞いを試す。専門監査と同等には扱わない。"
+  },
+  "j17.IAS.secure-software-engineering.outcome3": {
+    "category": "B",
+    "activity": "work-secure-software-engineering",
+    "reason": "公開前の点検と失敗時の振る舞いを試す。専門監査と同等には扱わない。"
+  },
+  "j17.IAS.secure-software-engineering.outcome4": {
+    "category": "B",
+    "activity": "work-secure-software-engineering",
+    "reason": "公開前の点検と失敗時の振る舞いを試す。専門監査と同等には扱わない。"
+  },
+  "j17.IAS.secure-software-engineering.outcome5": {
+    "category": "B",
+    "activity": "work-secure-software-engineering",
+    "reason": "公開前の点検と失敗時の振る舞いを試す。専門監査と同等には扱わない。"
+  },
+  "j17.IS.fundamental-issues.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。目的の異なる二つの動きとして実演する。知能をめぐる哲学的議論は背景資料に置く。"
+  },
+  "j17.IS.fundamental-issues.outcome2": {
+    "category": "B",
+    "activity": "work-fundamental-issues",
+    "reason": "目的の異なる二つの動きとして実演する。知能をめぐる哲学的議論は背景資料に置く。"
+  },
+  "j17.IS.fundamental-issues.outcome3": {
+    "category": "B",
+    "activity": "work-fundamental-issues",
+    "reason": "目的の異なる二つの動きとして実演する。知能をめぐる哲学的議論は背景資料に置く。"
+  },
+  "j17.IS.basic-search-strategies.outcome1": {
+    "category": "A",
+    "activity": "is-j17.IS.basic-search-strategies.outcome1",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome2": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome3": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome4": {
+    "category": "A",
+    "activity": "is-j17.IS.basic-search-strategies.outcome4",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome5": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome6": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome7": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-search-strategies.outcome8": {
+    "category": "B",
+    "activity": "work-basic-search-strategies",
+    "reason": "地図と観察パネルで候補や訪問順を比べる。理論上の保証は別にする。"
+  },
+  "j17.IS.basic-knowledge-representation-and-reasoning.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ポーズの判定表で分母を確かめる。述語論理の変形は対象外。"
+  },
+  "j17.IS.basic-knowledge-representation-and-reasoning.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。ポーズの判定表で分母を確かめる。述語論理の変形は対象外。"
+  },
+  "j17.IS.basic-knowledge-representation-and-reasoning.outcome3": {
+    "category": "B",
+    "activity": "work-basic-knowledge-representation-and-reasoning",
+    "reason": "ポーズの判定表で分母を確かめる。述語論理の変形は対象外。"
+  },
+  "j17.IS.basic-machine-learning.outcome1": {
+    "category": "B",
+    "activity": "work-basic-machine-learning",
+    "reason": "入力・正解・予測を分け、背景だけを変えて比べる。実際の認識と架空例を区別する。"
+  },
+  "j17.IS.basic-machine-learning.outcome2": {
+    "category": "A",
+    "activity": "is-j17.IS.basic-machine-learning.outcome2",
+    "reason": "入力・正解・予測を分け、背景だけを変えて比べる。実際の認識と架空例を区別する。"
+  },
+  "j17.IS.basic-machine-learning.outcome3": {
+    "category": "B",
+    "activity": "work-basic-machine-learning",
+    "reason": "入力・正解・予測を分け、背景だけを変えて比べる。実際の認識と架空例を区別する。"
+  },
+  "j17.IS.basic-machine-learning.outcome4": {
+    "category": "A",
+    "activity": "is-j17.IS.basic-machine-learning.outcome4",
+    "reason": "入力・正解・予測を分け、背景だけを変えて比べる。実際の認識と架空例を区別する。"
+  },
+  "j17.IS.basic-machine-learning.outcome5": {
+    "category": "A",
+    "activity": "is-j17.IS.basic-machine-learning.outcome5",
+    "reason": "入力・正解・予測を分け、背景だけを変えて比べる。実際の認識と架空例を区別する。"
+  },
+  "j17.IS.advanced-search.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-search.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-search.outcome3": {
+    "category": "B",
+    "activity": "work-advanced-search",
+    "reason": "小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-search.outcome4": {
+    "category": "B",
+    "activity": "work-advanced-search",
+    "reason": "小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-search.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-search.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。小さな地図や対戦作品で候補を減らす操作だけを観察する。専門技法の網羅は求めない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.advanced-representation-and-reasoning.outcome11": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。論理体系や専門的な計画法の比較が中心。条件分岐の体験で代替しない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome1": {
+    "category": "B",
+    "activity": "work-reasoning-under-uncertainty",
+    "reason": "同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.reasoning-under-uncertainty.outcome9": {
+    "category": "B",
+    "activity": "work-reasoning-under-uncertainty",
+    "reason": "同一の判定表やゲーム内の試行結果を比べる。推論体系の実装は求めない。"
+  },
+  "j17.IS.agents.outcome1": {
+    "category": "B",
+    "activity": "work-agents",
+    "reason": "複数のスプライトが状態を持ち、合図で協調する場面を作る。"
+  },
+  "j17.IS.agents.outcome2": {
+    "category": "B",
+    "activity": "work-agents",
+    "reason": "複数のスプライトが状態を持ち、合図で協調する場面を作る。"
+  },
+  "j17.IS.agents.outcome3": {
+    "category": "B",
+    "activity": "work-agents",
+    "reason": "複数のスプライトが状態を持ち、合図で協調する場面を作る。"
+  },
+  "j17.IS.agents.outcome4": {
+    "category": "B",
+    "activity": "work-agents",
+    "reason": "複数のスプライトが状態を持ち、合図で協調する場面を作る。"
+  },
+  "j17.IS.agents.outcome5": {
+    "category": "A",
+    "activity": "is-j17.IS.agents.outcome5",
+    "reason": "複数のスプライトが状態を持ち、合図で協調する場面を作る。"
+  },
+  "j17.IS.natural-language-processing.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語の選び方で結果が変わる例に限定。解析器やコーパスの専門演習は外す。"
+  },
+  "j17.IS.natural-language-processing.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語の選び方で結果が変わる例に限定。解析器やコーパスの専門演習は外す。"
+  },
+  "j17.IS.natural-language-processing.outcome3": {
+    "category": "B",
+    "activity": "work-natural-language-processing",
+    "reason": "検索語の選び方で結果が変わる例に限定。解析器やコーパスの専門演習は外す。"
+  },
+  "j17.IS.natural-language-processing.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語の選び方で結果が変わる例に限定。解析器やコーパスの専門演習は外す。"
+  },
+  "j17.IS.natural-language-processing.outcome5": {
+    "category": "B",
+    "activity": "work-natural-language-processing",
+    "reason": "検索語の選び方で結果が変わる例に限定。解析器やコーパスの専門演習は外す。"
+  },
+  "j17.IS.advanced-machine-learning.outcome1": {
+    "category": "B",
+    "activity": "work-advanced-machine-learning",
+    "reason": "学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome3": {
+    "category": "B",
+    "activity": "work-advanced-machine-learning",
+    "reason": "学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome5": {
+    "category": "B",
+    "activity": "work-advanced-machine-learning",
+    "reason": "学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.advanced-machine-learning.outcome7": {
+    "category": "A",
+    "activity": "is-j17.IS.advanced-machine-learning.outcome7",
+    "reason": "学習・比較・最終確認を分けて誤判定を説明する。別の学習基盤を用意しない。"
+  },
+  "j17.IS.robotics.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome3": {
+    "category": "B",
+    "activity": "work-robotics",
+    "reason": "スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome4": {
+    "category": "B",
+    "activity": "work-robotics",
+    "reason": "スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome6": {
+    "category": "B",
+    "activity": "work-robotics",
+    "reason": "スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.robotics.outcome8": {
+    "category": "B",
+    "activity": "work-robotics",
+    "reason": "スプライトと障害物で試す。実機の操作、配線、センサー精度の評価とは区別する。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome1": {
+    "category": "A",
+    "activity": "is-j17.IS.perception-and-computer-vision.outcome1",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome2": {
+    "category": "B",
+    "activity": "work-perception-and-computer-vision",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome3": {
+    "category": "B",
+    "activity": "work-perception-and-computer-vision",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome5": {
+    "category": "B",
+    "activity": "work-perception-and-computer-vision",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome8": {
+    "category": "B",
+    "activity": "work-perception-and-computer-vision",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome9": {
+    "category": "B",
+    "activity": "work-perception-and-computer-vision",
+    "reason": "姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IS.perception-and-computer-vision.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。姿勢による場面切替と手動操作を比較する。画像処理系や認識器の実装は要求しない。"
+  },
+  "j17.IM.information-management-concepts.outcome1": {
+    "category": "A",
+    "activity": "im-j17.IM.information-management-concepts.outcome1",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome2": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome4": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome5": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome6": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome7": {
+    "category": "A",
+    "activity": "im-j17.IM.information-management-concepts.outcome7",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome10": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome11": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome12": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.information-management-concepts.outcome13": {
+    "category": "B",
+    "activity": "work-information-management-concepts",
+    "reason": "検索語・識別子・公開する列を選び、一覧と原票を照合する。専用DBの運用や問い合わせ言語は扱わない。"
+  },
+  "j17.IM.database-systems.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.database-systems.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。DBMSの構成や言語・ストレージは独立の学習対象。リスト操作の達成とは分ける。"
+  },
+  "j17.IM.data-modeling.outcome1": {
+    "category": "B",
+    "activity": "work-data-modeling",
+    "reason": "同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome2": {
+    "category": "B",
+    "activity": "work-data-modeling",
+    "reason": "同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome3": {
+    "category": "B",
+    "activity": "work-data-modeling",
+    "reason": "同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome4": {
+    "category": "B",
+    "activity": "work-data-modeling",
+    "reason": "同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome5": {
+    "category": "B",
+    "activity": "work-data-modeling",
+    "reason": "同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.data-modeling.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。同名の本を蔵書IDで区別し、列の意味と対応を紙とリストで示す。スキーマ記法の習得は求めない。"
+  },
+  "j17.IM.indexing.outcome1": {
+    "category": "B",
+    "activity": "work-indexing",
+    "reason": "検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.indexing.outcome2": {
+    "category": "B",
+    "activity": "work-indexing",
+    "reason": "検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.indexing.outcome3": {
+    "category": "B",
+    "activity": "work-indexing",
+    "reason": "検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.indexing.outcome4": {
+    "category": "B",
+    "activity": "work-indexing",
+    "reason": "検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.indexing.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.indexing.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。検索用リストを作り、元の一覧を順に探す場合と比べる。DBの実行計画やウェブ収集は外す。"
+  },
+  "j17.IM.relational-databases.outcome1": {
+    "category": "B",
+    "activity": "work-relational-databases",
+    "reason": "二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome2": {
+    "category": "B",
+    "activity": "work-relational-databases",
+    "reason": "二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome6": {
+    "category": "B",
+    "activity": "work-relational-databases",
+    "reason": "二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome7": {
+    "category": "B",
+    "activity": "work-relational-databases",
+    "reason": "二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome10": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome11": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome12": {
+    "category": "B",
+    "activity": "work-relational-databases",
+    "reason": "二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.relational-databases.outcome13": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。二つのリストのIDを突き合わせ、重複や参照先のない行に気づく。DB制約の実証には数えない。"
+  },
+  "j17.IM.query-languages.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.query-languages.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.query-languages.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.query-languages.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.query-languages.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.query-languages.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。SQL、QBE、ストアドプロシージャ等が学習対象。ブロックでの抽出と別に扱う。"
+  },
+  "j17.IM.transaction-processing.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.transaction-processing.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。確定・取消・分離レベルはDBの責務。保存や「元に戻す」と混同させない。"
+  },
+  "j17.IM.distributed-databases.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。分散格納・複製・同時更新は作品の共同編集とは異なる。"
+  },
+  "j17.IM.distributed-databases.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。分散格納・複製・同時更新は作品の共同編集とは異なる。"
+  },
+  "j17.IM.distributed-databases.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。分散格納・複製・同時更新は作品の共同編集とは異なる。"
+  },
+  "j17.IM.distributed-databases.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。分散格納・複製・同時更新は作品の共同編集とは異なる。"
+  },
+  "j17.IM.distributed-databases.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。分散格納・複製・同時更新は作品の共同編集とは異なる。"
+  },
+  "j17.IM.physical-database-design.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome2": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome3": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome5": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome6": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome7": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome8": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.physical-database-design.outcome9": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。記憶装置や索引の内部実装は対象外。木の観察だけで履修済みにしない。"
+  },
+  "j17.IM.data-mining.outcome1": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome2": {
+    "category": "B",
+    "activity": "work-data-mining",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome3": {
+    "category": "B",
+    "activity": "work-data-mining",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome4": {
+    "category": "C",
+    "activity": "",
+    "reason": "この目標の独立課題は下げ、原典と対応状況だけを記録。未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome5": {
+    "category": "B",
+    "activity": "work-data-mining",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome6": {
+    "category": "A",
+    "activity": "im-j17.IM.data-mining.outcome6",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome7": {
+    "category": "B",
+    "activity": "work-data-mining",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.data-mining.outcome8": {
+    "category": "A",
+    "activity": "im-j17.IM.data-mining.outcome8",
+    "reason": "未記録をゼロにせず、30日の行を含む場合と除いた場合の結果を比べる。"
+  },
+  "j17.IM.information-storage-and-retrieval.outcome1": {
+    "category": "B",
+    "activity": "work-information-storage-and-retrieval",
+    "reason": "検索結果を空に戻し複数の入力で再試験する。長期保存は再読込みまでに限定。"
+  },
+  "j17.IM.information-storage-and-retrieval.outcome2": {
+    "category": "B",
+    "activity": "work-information-storage-and-retrieval",
+    "reason": "検索結果を空に戻し複数の入力で再試験する。長期保存は再読込みまでに限定。"
+  },
+  "j17.IM.information-storage-and-retrieval.outcome3": {
+    "category": "A",
+    "activity": "im-j17.IM.information-storage-and-retrieval.outcome3",
+    "reason": "検索結果を空に戻し複数の入力で再試験する。長期保存は再読込みまでに限定。"
+  },
+  "j17.IM.information-storage-and-retrieval.outcome4": {
+    "category": "A",
+    "activity": "im-j17.IM.information-storage-and-retrieval.outcome4",
+    "reason": "検索結果を空に戻し複数の入力で再試験する。長期保存は再読込みまでに限定。"
+  },
+  "j17.IM.information-storage-and-retrieval.outcome5": {
+    "category": "B",
+    "activity": "work-information-storage-and-retrieval",
+    "reason": "検索結果を空に戻し複数の入力で再試験する。長期保存は再読込みまでに限定。"
+  },
+  "j17.IM.multimedia-systems.outcome1": {
+    "category": "B",
+    "activity": "work-multimedia-systems",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  },
+  "j17.IM.multimedia-systems.outcome2": {
+    "category": "B",
+    "activity": "work-multimedia-systems",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  },
+  "j17.IM.multimedia-systems.outcome3": {
+    "category": "A",
+    "activity": "im-j17.IM.multimedia-systems.outcome3",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  },
+  "j17.IM.multimedia-systems.outcome4": {
+    "category": "A",
+    "activity": "im-j17.IM.multimedia-systems.outcome4",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  },
+  "j17.IM.multimedia-systems.outcome5": {
+    "category": "B",
+    "activity": "work-multimedia-systems",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  },
+  "j17.IM.multimedia-systems.outcome6": {
+    "category": "B",
+    "activity": "work-multimedia-systems",
+    "reason": "音・画像・字幕の同期と読みやすさを確かめる。検索とは別に紙芝居講座へ置く。"
+  }
+}

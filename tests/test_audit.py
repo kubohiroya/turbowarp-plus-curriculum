@@ -36,8 +36,8 @@ class Coverage(TestCase):
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
         self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),98)
-        self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),100)
-        self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),93)
+        self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),98)
+        self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),92)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome7']['state'],'部分対応')
         self.assertEqual(self.rows['j17.PD.parallel-performance.outcome2']['extra'],[])
@@ -59,105 +59,31 @@ class Coverage(TestCase):
                 if row['単元']:
                     self.assertTrue(row['固定根拠'] and row['評価課題'])
 
-    def test_school(self):
-        tasks=json.loads((self.target/'school.json').read_text())
-        self.assertEqual(set(tasks),{k for k in self.rows if k.startswith('mext-')})
-        self.assertEqual(len({r['id'] for r in tasks.values()}),57)
-        self.assertEqual(Counter(r['standard'] for r in tasks.values() if r['decision']=='部分対応'),
-                         {'mext-jhs-d':4,'mext-i':12,'mext-ii':11})
-        self.assertEqual(sum(r['previous']=='部分対応' for r in tasks.values()),8)
-        for uid,r in tasks.items():
-            self.assertEqual(r['decision'].removeprefix('直接根拠は'),self.rows[uid]['state'])
-            self.assertEqual(len(set(r['criteria'])),2)
-            self.assertIn('/blob/',r['pin'])
-            self.assertTrue(r['artifact'] and r['condition'])
-            self.assertTrue(r['kind']=='code' or len(r['sources'])==2)
-        with (self.target/'school.csv').open(encoding='utf-8-sig',newline='') as f:
-            rows=list(csv.DictReader(f))
-        self.assertEqual([r['項目ID'] for r in rows],list(tasks))
-        self.assertTrue(all(None not in r for r in rows))
-
-    def test_development(self):
-        rows=json.loads((self.target/'development.json').read_text())
-        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area'] in ('SDF','SE')})
-        self.assertEqual(len(set(r['task'] for r in rows.values())),166)
-        self.assertEqual(Counter(r['standard'] for r in rows.values() if r['decision']=='部分対応'),{'SDF':14,'SE':16})
-        self.assertEqual(sum(r['previous']=='部分対応' for r in rows.values()),3)
-        for k,r in rows.items():
-            self.assertEqual(r['decision'],self.rows[k]['state'])
-            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
-            self.assertEqual(len(set(r['criteria'])),2)
-            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
-            self.assertIn('#page=',r['source'])
-
-    def test_security(self):
-        rows=json.loads((self.target/'security.json').read_text())
-        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area']=='IAS'})
-        self.assertEqual(len({r['task'] for r in rows.values()}),99)
-        self.assertEqual(Counter(r['decision'] for r in rows.values()),{'部分対応':13,'未確認':86})
-        self.assertEqual(sum(r['external'] for r in rows.values()),19)
-        for key,r in rows.items():
-            self.assertEqual(r['decision'],self.rows[key]['state'])
-            self.assertEqual(r['previous'],'未確認')
-            self.assertEqual(len(set(r['criteria'])),2)
-            self.assertEqual(r['external'],'外部補完' in r['condition'])
-            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
-            self.assertIn('#page=',r['source'])
-            self.assertTrue((self.target.parent/r['sources'][1][1]).is_file())
-        with (self.target/'security.csv').open(encoding='utf-8-sig') as stream:
-            self.assertEqual(len(list(csv.reader(stream))),100)
-
-    def test_intelligence(self):
-        rows=json.loads((self.target/'intelligence.json').read_text())
-        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area']=='IS'})
-        self.assertEqual(len({r['task'] for r in rows.values()}),80)
-        self.assertEqual(Counter(r['decision'] for r in rows.values()),{'部分対応':4,'未確認':76})
-        self.assertEqual(sum(r['external'] for r in rows.values()),43)
-        for key,r in rows.items():
-            self.assertEqual(r['decision'],self.rows[key]['state'])
-            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
-            self.assertEqual(len(set(r['criteria'])),2)
-            self.assertEqual(r['external'],'外部補完' in r['condition'])
-            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
-            self.assertIn('#page=',r['source'])
-        self.assertFalse(rows['j17.IS.basic-machine-learning.outcome5']['evidence'])
-        with (self.target/'intelligence.csv').open(encoding='utf-8-sig') as stream:
-            self.assertEqual(len(list(csv.reader(stream))),81)
-
-    def test_management(self):
-        rows=json.loads((self.target/'management.json').read_text())
-        self.assertEqual(set(rows),{k for k,r in self.rows.items() if r['area']=='IM'})
-        self.assertEqual(len({r['task'] for r in rows.values()}),95)
-        self.assertEqual(Counter(r['decision'] for r in rows.values()),{'部分対応':10,'未確認':85})
-        self.assertEqual(sum(r['external'] for r in rows.values()),17)
-        for key,r in rows.items():
-            self.assertEqual(r['decision'],self.rows[key]['state'])
-            self.assertEqual(bool(r['evidence']),r['decision']=='部分対応')
-            self.assertEqual(len(set(r['criteria'])),2)
-            self.assertEqual(r['external'],'外部補完' in r['condition'])
-            self.assertRegex(r['pin'],r'/blob/[0-9a-f]{40}/.+#L[0-9]+$')
-            self.assertIn('#page=',r['source'])
-        self.assertFalse(rows['j17.IM.query-languages.outcome2']['evidence'])
-        with (self.target/'management.csv').open(encoding='utf-8-sig') as stream:
-            self.assertEqual(len(list(csv.reader(stream))),96)
-
-    def test_library_lab(self):
-        import runpy
-        import sqlite3
-        from contextlib import closing
-        lab=runpy.run_path(str(self.target/'library_lab.py'))
-        data=json.loads((self.target/'library-data.json').read_text())
-        self.assertEqual(len(data['loans']),10)
-        self.assertEqual(data['loans'][1]['book'],' b2 ')
-        with closing(sqlite3.connect(':memory:',isolation_level=None)) as db:
-            lab['load'](db)
-            self.assertEqual(lab['counts'](db),(3,2,7))
-            for a,b,err in [('L02','B2','PRIMARYKEY'),('L11','B9','FOREIGNKEY')]:
-                self.assertEqual(lab['trial'](db,a,b),'ROLLBACK SQLITE_CONSTRAINT_'+err)
-                self.assertEqual(lab['counts'](db),(3,2,7))
-            self.assertEqual(lab['trial'](db,'L11','B2'),'COMMIT')
-            self.assertEqual(lab['counts'](db),(4,4,14))
-            query="SELECT loan FROM loans WHERE book='B2' ORDER BY loan"
-            before=db.execute(query).fetchall()
-            db.execute('CREATE INDEX by_book ON loans(book,loan)')
-            self.assertEqual(before,db.execute(query).fetchall())
+    def test_review(self):
+        self.assertEqual(Counter(r['category'] for r in self.rows.values()),
+                         {'A':139,'B':165,'C':193,'未精査':703})
+        sheets={}
+        for name,count in [('school',54),('development',95),('security',16),('intelligence',19),('management',15)]:
+            text=(self.target/(name+'.json')).read_text()
+            self.assertNotRegex(text.lower(),r'sql|python|alloy|booking\.als|festival-v1')
+            batch=json.loads(text)
+            self.assertEqual(len({x['id'] for x in batch.values()}),count)
+            with (self.target/(name+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+                self.assertEqual({r['項目ID']:r['課題ID'] for r in csv.DictReader(f)},
+                                 {k:v['id'] for k,v in batch.items()})
+            sheets.update(batch)
+        self.assertEqual(len(sheets),304)
+        for k,r in self.rows.items():
+            self.assertEqual(k in sheets,r['category'] in ('A','B'))
+            if r['category']!='未精査':
+                self.assertTrue(r['reason'])
+            if r['category']=='C':
+                self.assertFalse(r['extra'] or r['activity'])
+            if k in sheets:
+                s=sheets[k]
+                self.assertEqual(s['id'],r['activity'])
+                self.assertEqual(len(set(s['criteria'])),2)
+                self.assertEqual(set(s['related']),{j for j,y in sheets.items() if y['id']==s['id']})
+                self.assertTrue(s['guide'] and s['editor'] and s['pin'])
+        for name in ['../booking.als','../festival-v1.csv','library_lab.py','library-data.json']:
+            self.assertFalse((self.target/name).exists())

@@ -56,7 +56,8 @@ async function start(){
     const i=r.item;
     return '<article><small>'+esc(r.id)+' ／ '+esc(r.tier)+'</small><h2>'+esc(r.focus||i.title)+'</h2>'+
       '<p>'+esc(i.summary||i.locator)+'</p><p>要求　'+esc(a.levels[i.expected]||'告示の項目文で照合')+'<br>初回 '+r.previous+' → <b>'+r.state+'</b>　'+a.levels[r.level]+'</p><p>'+esc(r.gap)+'</p>'+
-      ((i.standard.startsWith('mext-')||(/^j17\.(SDF|SE|IAS|IS|IM)\./.test(i.id)&&i.kind==='outcome'))?'<p>'+link('school.html#'+r.id,'横断課題と評価シート')+'</p>':'')+
+      '<p>教材の扱い　'+esc(r.category)+'　'+esc(r.reason)+'</p>'+
+      (r.activity?'<p>'+link('school.html#'+r.id,'作品の課題と評価シート')+'</p>':'')+
       r.ms.map(evidence).join('')+r.extra.map(t=>'<p>'+link(t.url,'補足実習')+'　'+esc(t.task)+'</p>').join('')+
       '<p>'+link(i.url,'原典 '+i.version)+'　担当 '+issue(r.issue)+'</p></article>';
   }
@@ -71,7 +72,8 @@ async function start(){
     const o=a.owners.find(o=>String(o.issue)===area.value||o.areas.includes(area.value));
     $('#owner').innerHTML=o?'<b>'+esc(o.team)+'</b>　'+link('#'+o.issue,'担当全体を表示')+'　'+issue(o.issue)+'<p>'+esc(o.scope)+'</p>':'';
     matches=rows.filter(r=>(!area.value||area.value===r.area||area.value===String(r.issue))&&
-      (!tier.value||r.tier===tier.value)&&(!q||r.text.includes(q))&&
+      (!$('#category').value||r.category===$('#category').value)&&
+      (!tier.value||r.tier===tier.value)&&(!q||(exact?q===normalize(r.id):r.text.includes(q)))&&
       (!state.value||state.value===r.state||state.value==='補足あり'&&r.extra.length||
        state.value==='初回から変化'&&(r.previous!==r.state||r.level!==r.base)||
        state.value==='課題IDあり'&&r.ms.some(m=>m.assessments?.length)));
@@ -80,14 +82,27 @@ async function start(){
     shown=0;
     more();
   }
+  let exact=false;
   function route(){
+    if(exact)search.value='';
+    exact=false;
+    const target=rows.find(r=>r.id===location.hash.slice(1));
+    if(target){
+      exact=true;
+      search.value=target.id;
+      area.value=target.area;
+      state.value=tier.value=$('#category').value='';
+      render();
+      return;
+    }
     area.value=location.hash.slice(1);
     if(area.selectedIndex<0) area.value='';
     render();
   }
   $('#more').onclick=more;
   area.onchange=()=>{location.hash=area.value;render()};
-  search.oninput=state.onchange=tier.onchange=render;
+  search.oninput=()=>{exact=false;render()};
+  $('#category').onchange=state.onchange=tier.onchange=render;
   window.onhashchange=route;
   route();
 }
