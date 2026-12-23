@@ -15,3 +15,4 @@ small,footer,#status{color:#425d70}summary,b{color:#096157}details{border-top:1p
 a{color:#115b98;text-underline-offset:.2em}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9300;outline-offset:3px}
 footer{border-top:1px solid #cad7df}.actions{margin:.7rem 0}details details{margin-left:.7rem}li{margin-bottom:.6rem}
 @media(max-width:550px){#tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#tabs a{font-size:.89rem;padding:.55rem .35rem;text-align:center}article{padding:.9rem}}
+main nav a{color:#115b98;font-weight:650}main nav{margin-bottom:1rem}

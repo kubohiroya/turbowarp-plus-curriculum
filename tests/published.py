@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     page.locator('a[href="#items"]').click()
     page.locator('select').select_option('mext-i')
     page.locator('input').fill('mext-i-3-i-2')
-    page.locator('summary').first.press('Enter')
+    page.locator('#results summary').first.press('Enter')
     with page.expect_popup() as opened:
         page.locator('details[open] .actions a').nth(1).click()
     guide = opened.value
@@ -76,16 +76,16 @@ with sync_playwright() as pw:
     page.locator('#end').click()
     expect(page.locator('#step')).to_contain_text('書込0')
     page.goto(BASE+'guides-events/bridge/')
-    expect(page.locator('fieldset')).to_be_disabled()
+    expect(page.locator('fieldset input').first).to_be_disabled()
     page.locator('[name=device]').fill('測定表の動作確認用')
     for s in page.locator('select').all():
         s.select_option(label='一致')
-    expect(page.locator('fieldset')).to_be_enabled()
+    expect(page.locator('fieldset input').first).to_be_enabled()
     for field, value in zip(page.locator('fieldset input').all(),[12,10,7,5],strict=True):
         field.fill(f'1 {value} 30')
     page.locator('fieldset button').click()
     expect(page.locator('output')).to_contain_text('2.00倍')
     page.locator('select').first.select_option(label='不一致')
-    expect(page.locator('fieldset')).to_be_disabled()
+    expect(page.locator('fieldset input').first).to_be_disabled()
     expect(page.locator('output')).to_be_empty()
     browser.close()
