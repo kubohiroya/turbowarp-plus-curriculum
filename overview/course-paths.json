@@ -679,6 +679,44 @@
               "en": "Credits"
             }
           ]
+        },
+        {
+          "id": "tekona-workshop",
+          "kind": "activity",
+          "sourceRepo": "turbowarp-kamishibai-samples-tekona",
+          "path": "ws40/",
+          "titleEn": "Tekona: 40-minute AI and Kamishibai workshop",
+          "titleJa": "真間の手児奈：40分ワークショップ",
+          "description": {
+            "ja": "求婚者のポーズを描きかえ、AI画像とポーズ認識モデルを作品に組み込み、試演・保存します。",
+            "en": "Redraw a suitor’s pose, integrate AI art and a pose-recognition model into a Kamishibai, then try and save it."
+          },
+          "level": "beginner",
+          "minutes": 40,
+          "activities": 8,
+          "after": [],
+          "tags": [
+            {
+              "ja": "紙芝居",
+              "en": "Kamishibai"
+            },
+            {
+              "ja": "AI",
+              "en": "AI"
+            },
+            {
+              "ja": "作品制作",
+              "en": "Creation"
+            },
+            {
+              "ja": "ポーズ認識",
+              "en": "Pose recognition"
+            }
+          ],
+          "note": {
+            "ja": "独立したワークショップ教材。AI利用には年齢条件・利用許可に応じた準備が必要です。",
+            "en": "Standalone workshop. Prepare AI access according to age and authorization requirements."
+          }
         }
       ],
       "note": {
