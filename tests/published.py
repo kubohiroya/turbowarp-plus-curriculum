@@ -9,7 +9,11 @@ with sync_playwright() as pw:
     page.set_default_timeout(60000)
     page.goto(BASE+'packages/courses.html', wait_until='domcontentloaded')
     page.locator('a[href="curriculum/index.html"]').click()
-    expect(page.locator('#results article')).to_have_count(8, timeout=30000)
+    # This smoke test targets the deployed release, including during a staged rollout.
+    published = page.request.get(BASE+'packages/curriculum/v1/curriculum.json').json()
+    git_count = sum(l['course']=='git' for l in published['lessons'])
+    assert (git_count, len(published['lessons']), len(published['paths'])) in ((15,186,8),(25,196,9))
+    expect(page.locator('#results article')).to_have_count(len(published['paths']), timeout=30000)
     page.locator('a[href="#items"]').click()
     page.locator('select').select_option('mext-i')
     page.locator('input').fill('mext-i-3-i-2')
@@ -23,7 +27,7 @@ with sync_playwright() as pw:
     expect(page.locator('details[open]')).to_have_count(1)
     page.goto(BASE+'guides-git/learning-path.html', wait_until='domcontentloaded')
     page.locator('a[href$="curriculum/#lessons/git"]').click()
-    expect(page.locator('#results article')).to_have_count(15, timeout=30000)
+    expect(page.locator('#results article')).to_have_count(git_count, timeout=30000)
     page.locator('input').fill('git-repository')
     with page.expect_popup() as opened:
         page.locator('article .actions a').first.click()

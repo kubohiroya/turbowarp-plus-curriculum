@@ -47,8 +47,8 @@
       "version": "2017",
       "status": "partial",
       "level": 2,
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/b437142349057321563998f6050c02cb76baaca6/story/lessons/git-pr-review.k4.yml#L191",
-      "sha": "b437142349057321563998f6050c02cb76baaca6",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-pr-review.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
       "reason": "共同作業でレビューと再確認を記録する。GitHubの利用権限と相手が必要。構成管理対象の選定は別途確認する。"
     }
   ],

@@ -13,6 +13,7 @@ const plans = {
  teams:['分岐・反復を使える','運転役と観察役を交代し、原因と修正をそれぞれ説明する。','遠隔共有の代わりに1台を交代で使う。'],
  parallel:['緑の旗、反復、メッセージ','同じ結果を確認してから所要時間と応答性を比べ、端末差を述べる。','Worker・Wasm・WebGPUの非対応時は対応端末の班が記録した実験結果を読み、実測と区別する。'],
  'git-local':['SB3の保存と読み込み','変更を一つずつ記録し、過去の版と比較する。GitHub不要。','練習フォルダを使い、自分の作品を保護する。'],
+ 'git-applied':['Git後編、練習先の権限','紙芝居の結末を変え、別のコピーで再現し、レビューと検査を踏まえて公開の可否を判断する。','認証できないときは見本を比較し、共有・公開の実施とは区別する。'],
  'git-remote':['Git前編、GitHubアカウント、練習先の権限','変更を共有し、レビューを経て取り込んだ版を2人で照合する。','認証できない時は図解で手順を追い、実操作は未実施と記録する。']
 };
 const key = l=>l.course+'/'+l.id;
@@ -35,7 +36,7 @@ async function start(){
  const related=i=>(byItem.get(i.id)||[]).some(m=>m.level>0);
  const state=i=>met(i)?'確認済み':related(i)?'部分対応':'対応根拠なし';
  const label=i=>standards.get(i.standard).title+' · '+i.locator;
- const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+'</div>';
+ const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+'</div>';
  const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l);
  const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
  const standardLinks=l=>(byLesson.get(key(l))||[]).map(m=>{
@@ -49,7 +50,7 @@ async function start(){
  (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
  const path=p=>{
    const [pre,task,alt]=plans[p.id];
-   return '<article><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p><p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
+   return '<article id="path-'+esc(p.id)+'"><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p><p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
    p.lessons.map((k,n)=>{const l=lessons.get(k);return '<details><summary>'+(n+1)+'　'+esc(l.title)+'</summary>'+info(l)+standardLinks(l)+'</details>';}).join('')+'</details></article>';
  };
  let mode,limit;
@@ -82,6 +83,7 @@ async function start(){
    filter.replaceChildren(new Option('すべて',''),...[...(mode==='lessons'?courses:standards).values()].map(x=>new Option(x.title,x.id)));
    if(id&&Array.from(filter.options).some(x=>x.value===id))filter.value=id;
    limit=40;search.value='';refresh();
+   if(mode==='paths' && tab.startsWith('path-'))document.getElementById(tab)?.scrollIntoView();
  }
  search.oninput=filter.onchange=()=>{limit=40;refresh()};
  window.onhashchange=reset;reset();

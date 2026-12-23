@@ -10,9 +10,9 @@ class Inventory(unittest.TestCase):
         self.assertEqual({c['id']: c['sha'] for c in DATA['courses']}, REVISIONS)
         counts = Counter(x['course'] for x in DATA['lessons'])
         self.assertEqual(counts.pop('parallel'), 15)
-        self.assertEqual((len(counts), sum(counts.values())), (14, 171))
+        self.assertEqual((len(counts), sum(counts.values())), (14, 181))
         self.assertEqual(counts['intro'], 56)
-        self.assertEqual(counts['git'], 15)
+        self.assertEqual(counts['git'], 25)
         for unit in DATA['lessons']:
             self.assertIn('/blob/' + REVISIONS[unit['course']] + '/story/', unit['url'])
             self.assertIn('#L', unit['url'])
@@ -24,7 +24,7 @@ class Inventory(unittest.TestCase):
     def test_review_boundaries(self):
         units = DATA['lessons']
         git = [u['environment'] for u in units if u['course']=='git']
-        self.assertEqual([x[:2] for x in git], ['前編']*10 + ['後編']*5)
+        self.assertEqual([x[:2] for x in git], ['前編']*10 + ['後編']*5 + ['応用']*10)
         self.assertEqual(sum(any(a.startswith('操作待ち') for a in u['activities']) for u in units), 13)
         planned = {x['id'] for x in units if x['notes']=='計画のみ'}
         self.assertEqual(len(planned), 0)
