@@ -3,6 +3,7 @@ const get=id=>document.getElementById(id);
 const records=new Map();
 const fields=['mode','memo','mark1','mark2'];
 const prompts={
+  IS:'入力と出力を書こう。条件を一つ変えたとき、同じ考え方がどこまで通用するかな？',
   IAS:'誰の、何を守るのかな？　対策後にも残る心配と、その確認方法を一つずつ書こう。',
   SDF:'同じ人が続けて申し込んだら？　実行する前に予想と理由を書こう。',
   SE:'この判断をあとで確かめる人には、どの版のどの記録を渡すとよいかな？',
@@ -56,13 +57,14 @@ function checkBookings(checkGuest){
 async function start(){
   get('bad').onclick=()=>checkBookings(false);
   get('good').onclick=()=>checkBookings(true);
-  const tables=await Promise.all(['school','development','security'].map(async name=>{
+  const tables=await Promise.all(['school','development','security','intelligence'].map(async name=>{
     const res=await fetch('v1/'+name+'.json');
     if(!res.ok)throw Error(res.status);
     return Object.values(await res.json());
   }));
   const rows=tables.flat();
   setupFestival();
+  setupBayes();
   for(const id of ['mark1','mark2']){
     for(const [v,label] of [['','未観察'],['0','0　根拠なし'],['1','1　一部'],['2','2　全体']])
       get(id).add(new Option(label,v));
@@ -73,7 +75,10 @@ async function start(){
     const r=rows.find(x=>x.item===hash)||rows.find(x=>x.standard===hash)||rows[0];
     const isDev=r.item.startsWith('j17.');
     const ias=r.standard==='IAS';
-    get('case').hidden=!isDev||ias;
+    const isAI=r.standard==='IS';
+    get('case').hidden=!isDev||ias||isAI;
+    get('guideAI').hidden=!isAI;
+    get('bayes').open=isAI&&(/reasoning-under-uncertainty|basic-knowledge-representation-and-reasoning.outcome3/.test(r.item));
     get('festival').hidden=!ias;
     get('permissions').open=ias&&/foundational|principles-of|secure-software/.test(r.item);
     get('log').open=ias&&r.item.includes('digital-forensics');
@@ -83,7 +88,7 @@ async function start(){
     const options=rows.filter(x=>x.standard===r.standard);
     get('item').replaceChildren(...options.map((x,i)=>new Option((i+1)+'　'+x.title,x.item)));
     get('item').value=r.item;
-    get('status').textContent=ias?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
+    get('status').textContent=(ias||isAI)?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
     for(const [id,value] of Object.entries({
       id:r.id+'　v'+r.version+' ／ '+r.edition+(isDev?' J17-CS　':'年告示　')+r.locator,
       name:r.title,goal:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
@@ -94,7 +99,7 @@ async function start(){
     for(const [label,url] of r.sources)link(label==='実習の固定版'?'sources':'links',url,label);
     link('links',r.guide,'先に学ぶ　'+r.titleLesson);
     link('links',r.editor,'練習作品を開く');
-    if(ias)link('links','audit.html#IAS','IASの監査結果');
+    if(ias||isAI)link('links','audit.html#'+r.standard,r.standard+'の監査結果');
     if(r.kind==='code'||r.kind==='SDF')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
     link('sources',r.source,isDev?'J17-CS 原典':'学習指導要領');
     link('sources',r.pin,'前提単元の固定版');
@@ -186,4 +191,25 @@ function setupFestival(){
       get('events').textContent='読み込めませんでした。下のCSVで確認してください。';
     }
   };
+}
+
+function setupBayes(){
+  const prior=get('prior');
+  for(let n=0;n<=100;n+=10)prior.add(new Option(n+' 回',n));
+  prior.value='10';
+  function show(reveal){
+    const n=Number(prior.value);
+    const tp=n*8/10,fp=(100-n)/10;
+    get('tp').textContent=tp;
+    get('fn').textContent=n-tp;
+    get('fp').textContent=fp;
+    get('tn').textContent=100-n-fp;
+    get('posterior').textContent=reveal?
+      '判定ありの '+(tp+fp)+' 回中、実際に合図があったのは '+tp+' 回。'+
+      tp+' ÷ ('+tp+' + '+fp+') ≈ '+(100*tp/(tp+fp)).toFixed(1)+'%。':
+      '黄色の列の合計を分母にしてみよう。';
+  }
+  prior.onchange=()=>show(false);
+  get('reveal').onclick=()=>show(true);
+  show(false);
 }

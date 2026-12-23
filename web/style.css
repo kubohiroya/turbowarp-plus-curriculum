@@ -1,6 +1,6 @@
 /* The colours, type and page tabs are those of the course list and the entry page. */
 :root{color-scheme:light;--bg:#f6f7fb;--panel:#fff;--border:#dfe3ec;--field:#8a93ab;--text:#1a1d26;--muted:#5b6480;--accent:#3b55e0;--on-accent:#fff;--idle:#eceff6;--tint:#edf1ff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1016;--panel:#171a22;--border:#2c3240;--field:#6d7690;--text:#e7eaf2;--muted:#a3acc5;--accent:#9dacff;--on-accent:#10131c;--idle:#20242e;--tint:#1c2338}}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1016;--panel:#171a22;--border:#2c3240;--field:#6d7690;--text:#e7eaf2;--muted:#a3acc5;--accent:#9dacff;--on-accent:#10131c;--idle:#20242e;--tint:#1c2338}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
 turbowarp-plus-header{display:block}

@@ -62,6 +62,7 @@ def publish(data, dest):
     audit = export(data, target)
     write_rows(development(data, audit), target, "development")
     write_rows(development(data, audit, "security"), target, "security")
+    write_rows(development(data, audit, "intelligence"), target, "intelligence")
     export_school(data, target)
     # The family header, tabs and footer are the same on every page, so they are kept once.
     parts = {name: (ROOT/'web'/(name+'.html')).read_text(encoding='utf-8') for name in ('family', 'footer')}

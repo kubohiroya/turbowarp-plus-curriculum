@@ -25,13 +25,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #matrix input{display:inline;width:auto}
 #matrix legend{font-weight:700}
 #festival details{margin:.6rem 0}
+#bayes table{width:100%;border-collapse:collapse;margin:.8rem 0}
+#bayes td,#bayes th{border:1px solid var(--border);text-align:center;padding:.35rem}
+#bayes thead{background:var(--tint)}
+#bayes td:first-of-type{background:#fff1c9;color:#1a1d26}
 </style>
 <!--family-->
 <header><nav class="crumbs" aria-label="現在地"><a href="index.html">学習経路・教育課程</a><span>課題と評価シート</span></nav>
 <h1>課題と評価シート</h1><p>中高情報とJ17-CSの項目を選び、課題と評価の観点を確かめて印刷できます。</p>
 </header><main>
 <section id="filters" hidden>
-<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option><option value="IAS">IAS 情報セキュリティ（99）</option></select></label>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option><option value="IAS">IAS 情報セキュリティ（99）</option><option value="IS">IS 人工知能・機械学習（80）</option></select></label>
 <label id="choice">評価する項目<select id="item"></select></label>
 </section>
 <p id="status" role="status">読み込み中…</p>
@@ -57,6 +61,18 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <p>時刻は同日・日本時間。検索例は K2、拒否、閲覧。原本は下のCSVから確認できます。</p>
 <label>行を絞り込む<input type="search" id="query" autocomplete="off"></label>
 <ol id="events"></ol></details></section>
+<section id="guideAI" hidden>
+<p><b>文化祭の案内係</b>　プラとモコが展示室を案内します。経路を探す、合図を見分ける、観測から推論する。それぞれ何を入力し、どんな結果が必要でしょうか。</p>
+<details id="bayes"><summary>合図の判定をどこまで信じる？</summary>
+<p>架空の100回の観測で、合図があるときの80%、ないときの10%で「あり」と判定します。実際の合図の頻度だけを変え、判定が「あり」の中で正しい割合を予想しましょう。</p>
+<label>実際に合図があった回数<select id="prior"></select></label>
+<table><caption>観測100回の内訳（回）</caption><thead><tr><th>実際</th><th>判定あり</th><th>判定なし</th></tr></thead>
+<tbody><tr><th>合図あり</th><td id="tp"></td><td id="fn"></td></tr>
+<tr><th>合図なし</th><td id="fp"></td><td id="tn"></td></tr></tbody></table>
+<button id="reveal">計算を確かめる</button>
+<p role="status" id="posterior"></p>
+<p>この表は確率の教材用に設定した例です。ポーズ実習の実測結果とは別に扱います。</p>
+</details></section>
 <p><b>モコ</b>　<span id="task"></span></p>
 <p><b>プラ</b>　<span id="prompt"></span></p>
 <p id="condition"></p>
@@ -83,7 +99,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <p class="screen">授業用の評価例です。個人の成績や教材の充足判定には自動反映されません。</p>
 <div class="actions"><button id="print">この項目を印刷・PDF保存</button><button id="clear">この項目の記録を消す</button></div>
 </article></div>
-<section class="screen"><h2>全項目のデータ</h2><p class="actions"><a href="v1/school.csv" download>中高 57項目 CSV</a><a href="v1/development.csv" download>開発 166項目 CSV</a><a href="v1/security.csv" download>情報セキュリティ 99項目 CSV</a><a href="audit.html">全件監査と差分を見る</a></p></section>
+<section class="screen"><h2>全項目のデータ</h2><p class="actions"><a href="v1/school.csv" download>中高 57項目 CSV</a><a href="v1/development.csv" download>開発 166項目 CSV</a><a href="v1/security.csv" download>情報セキュリティ 99項目 CSV</a><a href="v1/intelligence.csv" download>人工知能 80項目 CSV</a><a href="audit.html">全件監査と差分を見る</a></p></section>
 </main>
 <!--footer-->
 <script src="school.js" defer></script></html>
