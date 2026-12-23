@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "paths": [
+    {
+      "stage": "L0",
+      "id": "story",
+      "title": "二つの場面で物語を伝える",
+      "lessons": [
+        "intro/chapter_01",
+        "intro/chapter_02",
+        "intro/chapter_03",
+        "kamishibai-authoring/kamishibai-authoring-plan",
+        "kamishibai-authoring/kamishibai-authoring-scene",
+        "kamishibai-authoring/kamishibai-authoring-assets",
+        "kamishibai-authoring/kamishibai-authoring-navigate"
+      ]
+    },
+    {
+      "stage": "L1",
+      "id": "remix",
+      "title": "作品を借りるときの約束を考える",
+      "lessons": [
+        "remix/remix-source",
+        "remix/remix-permission",
+        "remix/remix-dependencies",
+        "remix/remix-transfer",
+        "remix/remix-adapt",
+        "remix/remix-credit"
+      ]
+    },
+    {
+      "stage": "L2",
+      "id": "design",
+      "title": "初めて遊ぶ人に伝わる案内に直す",
+      "lessons": [
+        "playtesting/playtesting-question",
+        "playtesting/playtesting-observe",
+        "playtesting/playtesting-ask",
+        "playtesting/playtesting-change",
+        "playtesting/playtesting-again",
+        "playtesting/playtesting-iterate"
+      ]
+    },
+    {
+      "stage": "L3",
+      "id": "teams",
+      "title": "二人で修正し、根拠を残す",
+      "lessons": [
+        "pair-programming/pair-programming-roles",
+        "pair-programming/pair-programming-goal",
+        "pair-programming/pair-programming-talk-edit",
+        "pair-programming/pair-programming-switch",
+        "pair-programming/pair-programming-disagree",
+        "pair-programming/pair-programming-handoff",
+        "debugging/debugging-reproduce",
+        "debugging/debugging-find",
+        "debugging/debugging-pause",
+        "debugging/debugging-repair",
+        "debugging/debugging-regression",
+        "debugging/debugging-handoff"
+      ]
+    },
+    {
+      "stage": "L4",
+      "id": "parallel",
+      "title": "並行処理から並列実験へ進む",
+      "lessons": [
+        "events/events-entry",
+        "events/events-message",
+        "events/events-parallel",
+        "parallel/parallel-01",
+        "parallel/parallel-02",
+        "parallel/parallel-03",
+        "parallel/parallel-04",
+        "parallel/parallel-05",
+        "parallel/parallel-06",
+        "parallel/parallel-07",
+        "parallel/parallel-08",
+        "parallel/parallel-09",
+        "parallel/parallel-10",
+        "parallel/parallel-11",
+        "parallel/parallel-12",
+        "parallel/parallel-13",
+        "parallel/parallel-14",
+        "parallel/parallel-15"
+      ]
+    },
+    {
+      "stage": "L2",
+      "id": "git-local",
+      "title": "Git 前編｜自分の作品の変更を追う",
+      "lessons": [
+        "git/git-repository",
+        "git/git-snapshot",
+        "git/git-diff",
+        "git/git-stage",
+        "git/git-history",
+        "git/git-history-intro",
+        "git/git-recovery",
+        "git/git-branch",
+        "git/git-merge",
+        "git/git-conflict"
+      ]
+    },
+    {
+      "stage": "L3",
+      "id": "git-remote",
+      "title": "Git 後編｜チームで変更を確認する",
+      "lessons": [
+        "git/git-clone",
+        "git/git-remote",
+        "git/git-pr-review",
+        "git/git-pr-merge",
+        "git/git-publish-safely"
+      ]
+    }
+  ]
+}
