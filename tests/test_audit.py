@@ -35,7 +35,7 @@ class Coverage(TestCase):
         b = self.audit['initial']
         self.assertEqual((len(b['courses']),len(b['lessons'])),(14,152))
         self.assertEqual(sum(r['previous']=='部分対応' for r in self.rows.values()),12)
-        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),98)
+        self.assertEqual(sum(r['state']=='部分対応' for r in self.rows.values()),99)
         self.assertEqual(sum(len(r['extra']) for r in self.rows.values()),98)
         self.assertEqual(sum(bool(r['extra']) for r in self.rows.values()),92)
         self.assertEqual(self.rows['j17.SDF.development-methods.outcome5']['state'],'未確認')

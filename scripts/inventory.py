@@ -10,6 +10,7 @@ PREFIX = 'turbowarp-plus-guides-'
 # Review applies only to these revisions. A changed course must be reviewed again.
 REVISIONS = {
     'algorithms': 'ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81',
+    'component-design': '65298055021b38c88456df9983f7f84edc18d539',
     'debugging': '72fa85ce6f92ddba52f0910a1c555cf7d8c1c602',
     'distribution': '6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e',
     'events': 'a5aebf24d1829498bf6ffb523d3bad776f45dadf',
@@ -30,7 +31,7 @@ REVISIONS = {
 # Area-level relevance only. Levels describe the assessed activity, not completion
 # of a J17 unit or proof of a student's mastery. Keys are stable lesson IDs.
 AREAS = {
-    'algorithms': 'AL',
+    'algorithms': 'AL', 'component-design': 'SE',
     'debugging': 'SDF', 'distribution': 'SE', 'events': 'SDF',
     'extension-authoring': 'PBD', 'functions': 'SDF', 'git': 'SE',
     'kamishibai-authoring': 'MR', 'pair-programming': 'SE', 'parallel': 'PD',
@@ -106,6 +107,16 @@ def links(course, lesson, url, reviewed):
             lesson['notes'] += '／基準未調査'
         return
     items = ['j17.' + area] + [k for k, ids in SECONDARY.items() if uid in ids.split()]
+    if course['id']=='component-design':
+        # Explicitly limited to the evaluated component task, not attainment
+        # of all software engineering outcomes or an Information II system.
+        items += ['j17.SDF'] if uid in {'responsibility','contract','local-state','small-test','parameter','invalid-input'} else []
+        if uid in {'responsibility','parameter','dependency','replaceable','transfer','capstone'}:
+            items.append('mext-ii-4-i-2')
+        if uid in {'transfer','capstone'}:
+            items.append('mext-ii-4-a-3')
+        if uid in {'two-clients','capstone'}:
+            items.append('mext-ii-4-i-3')
     if course['id']=='algorithms':
         group = 'basic-analysis' if uid=='complexity' else ('algorithmic-strategies' if uid in ('recursion','merge-sort') else 'fundamental-data-structures-and-algorithms')
         items += ['j17.AL.'+group, 'j17.SDF.algorithms-and-design']
@@ -119,6 +130,13 @@ def links(course, lesson, url, reviewed):
                    evidence=url, sha=course['sha'])
         if not reviewed:
             yield dict(row, status='unknown', level=0, reason='版変更または計画段階。台本と評価課題の再確認が必要。')
+        elif course['id']=='component-design':
+            gap='部品単位の試作・説明と評価。業務システム全体、独力実装の達成、全到達目標の認定は別の確認を要する。'
+            yield dict(row,status='partial',level=2,
+                       reason='部品の契約・複数の利用側での実習：'+lesson['assessment']+' '+gap,
+                       assessments=[dict(id=uid+'-practice', version=1, anchor=lesson['notes'], type='task',
+                                         condition='標準Scratchブロック。完成例の条件変更と独力制作を区別する。',
+                                         artifact=lesson['assessment'], gap=gap)])
         elif course['id']=='algorithms':
             yield dict(row,status='partial',level=1,
                        reason='完成例の予想・変更・説明：'+lesson['assessment']+' 独力実装・一般的な証明・達成水準の評価は別課題。')
@@ -157,7 +175,7 @@ def units(folder, course):
     base = f"{course['repo']}/blob/{course['sha']}/story/"
     story = folder / 'story'
     manifest = read(story/'course.json')
-    checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel','algorithms') else {}
+    checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel','algorithms','component-design') else {}
     tasks = {}
     task_file = story/'transfer-checks.json'
     if course['id']=='intro' and task_file.exists():
@@ -178,7 +196,7 @@ def units(folder, course):
         presentation = read(story/spec['presentation'])
         if presentation['id'] != uid:
             raise ValueError(f'{uid}: presentation mismatch')
-        if course['id'] == 'algorithms':
+        if course['id'] in ('algorithms','component-design'):
             import yaml
             source = (story/spec['source']).read_text()
             doc = yaml.safe_load(source)
@@ -188,12 +206,12 @@ def units(folder, course):
             tasks = [a for a in read(story/'activities.json')['items']
                      if a['lesson']==uid and a['type']=='task']
             if source.count(marker)!=1 or len(tasks)!=1 or tasks[0]['rubric']!=presentation['rubric']:
-                raise ValueError('algorithms source/evaluation mismatch: '+uid)
+                raise ValueError(course['id']+' source/evaluation mismatch: '+uid)
             line = source[:source.index(marker)].count('\n')+1
             yield dict(id=uid,title=doc['variables']['title'],goals=[presentation['goal']],
                        activities=[presentation['practice']],assessment=tasks[0]['rubric'],
-                       url=base+spec['source']+f'#L{line}',notes=anchor,minutes=25,
-                       environment=('構造化データ・観察パネル（手動または紙で代替）' if presentation.get('inspection')
+                       url=base+spec['source']+f'#L{line}',notes=anchor,minutes=(50 if uid=='capstone' and course['id']=='component-design' else 25),
+                       environment=('標準Scratch・同じスプライトのマイブロックとローカル変数。' if course['id']=='component-design' else '構造化データ・観察パネル（手動または紙で代替）' if presentation.get('inspection')
                                     else '標準Scratchブロック・リスト。'))
             continue
         if course['id'] == 'parallel':

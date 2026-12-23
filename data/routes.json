@@ -130,6 +130,31 @@
         "git/git-story-checks",
         "git/git-story-publish"
       ]
+    },
+    {
+      "stage": "L3",
+      "id": "reusable-components",
+      "title": "二つの作品で使える部品を設計し、渡す",
+      "lessons": [
+        "functions/functions-inputs",
+        "state-design/state-design-scope",
+        "debugging/debugging-regression",
+        "component-design/simplicity",
+        "component-design/responsibility",
+        "component-design/contract",
+        "component-design/local-state",
+        "component-design/small-test",
+        "component-design/parameter",
+        "component-design/different-jobs",
+        "component-design/needed-only",
+        "component-design/dependency",
+        "component-design/replaceable",
+        "component-design/invalid-input",
+        "component-design/two-clients",
+        "component-design/instructions",
+        "component-design/transfer",
+        "component-design/capstone"
+      ]
     }
   ]
 }
