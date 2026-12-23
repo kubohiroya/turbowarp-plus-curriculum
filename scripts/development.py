@@ -1,9 +1,9 @@
 """Keep supplemental assignments separate from audited course evidence."""
 from pathlib import Path
 if __package__:
-    from . import security
+    from . import security, intelligence
 else:
-    import security
+    import security, intelligence
 
 BASELINE = '99f03966e29f5af9f638baabbde3515a72548119'
 PRIOR = {'j17.SDF.development-methods.outcome7','j17.SDF.development-methods.outcome8',
@@ -21,9 +21,11 @@ FORMAL = [
 
 
 def development(data,audit,collection='development'):
-    ias = collection=='security'
-    areas = ('IAS',) if ias else ('SDF','SE')
-    prefix = 'ias-' if ias else 'dev-'
+    areas,prefix,baseline,case = {
+        'development': (('SDF','SE'),'dev-',BASELINE,None),
+        'security': (('IAS',),'ias-',security.BASELINE,security.security_case),
+        'intelligence': (('IS',),'is-',intelligence.BASELINE,intelligence.case),
+    }[collection]
     items = {i['id']:i for i in data['items']}
     targets = {r['id']:r for r in audit['rows'] if r['counted'] and r['area'] in areas}
     lessons = {l['id']:l for l in data['lessons']}
@@ -49,8 +51,8 @@ def development(data,audit,collection='development'):
             sources = [['Git講座の固定版',l['url'].split('/blob/')[0]+'/tree/'+l['url'].split('/blob/')[1].split('/')[0]]]
             condition += ' 許可された既存システムの固定版を使用。小規模な講座内の変更追跡で代替した場合、大規模な変更分析は保留。'
         external = False
-        if ias:
-            condition,sources,external = security.security_case(i)
+        if case:
+            condition,sources,external = case(i)
         evidence = [dict(lesson=m['lesson'],url=m['evidence'],reason=m['reason'])
                     for m in data['mappings'] if m['item']==key]
         rows[key] = dict(item=key,id=prefix+key,version=1,standard=area,edition=i['version'],
@@ -58,8 +60,8 @@ def development(data,audit,collection='development'):
             source=i['url'],lesson=l['course']+'/'+uid,pin=l['url'],guide=l['guide'],editor=l['editor'],
             titleLesson=l['title'],practice=l['assessment'],kind=area,condition=condition,
             sources=sources,task=task,artifact=artifact,criteria=[first,RUBRIC[level]],
-            baseline=security.BASELINE if ias else BASELINE,previous='部分対応' if key in PRIOR else '未確認',decision=r['state'],evidence=evidence)
-        if ias:
+            baseline=baseline,previous='部分対応' if key in PRIOR else '未確認',decision=r['state'],evidence=evidence)
+        if case:
             rows[key]['external'] = external
             rows[key]['goal'] += ' ／ '+r['focus']
     if rows.keys()!=targets.keys():
