@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学校D・情報Ⅰ・情報Ⅱの課題と評価｜プラとモコ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#sheet{display:grid;gap:1rem}
+#task{font-size:1.14rem;font-weight:600}
+#choice{flex-basis:60%}
+#goal{padding:.7rem 1rem;background:#edf7f4;border-left:4px solid #168675}
+textarea{box-sizing:border-box;width:100%;font:inherit;border:1px solid #789;border-radius:.4rem;padding:.5rem;min-height:5rem;resize:vertical}
+#sheet label{display:block;margin:.7rem 0;font-weight:600}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+#feedback{display:block;background:#e9f4fa;padding:.7rem}
+#note{white-space:pre-wrap;display:none}
+@media print{
+ nav,#filters,button,footer,#status,textarea,#sourceInfo,.screen,.actions{display:none!important}
+ header,body{background:white;color:black}header,main,article{padding:0;border:0}
+ h1,h2{font-size:14pt;margin:.2rem 0}#sheet{display:block}body,#task{font-size:10pt}
+ #note{display:block;min-height:5rem;border-bottom:1px solid #777}select{font-size:10pt;padding:0}
+ label,fieldset{break-inside:avoid}
+}
+</style>
+<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>57項目の評価表 CSV</a></nav>
+<h1>中学校D・情報Ⅰ・情報Ⅱの課題と評価</h1>
+</header><main>
+<section id="filters" hidden>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option></select></label>
+<label id="choice">学習指導要領の項目<select id="item"></select></label>
+</section>
+<p id="status" role="status">読み込み中…</p>
+<div id="sheet" hidden style="display:none">
+<article>
+<small id="id"></small><h2 id="name"></h2>
+<p id="goal"></p>
+<p><b>モコ</b>　<span id="task"></span></p>
+<p><b>プラ</b>　<span id="prompt"></span></p>
+<p id="condition"></p>
+<div id="links" class="actions"></div>
+<p><strong>提出物</strong>　<span id="artifact"></span></p>
+<details id="sourceInfo"><summary>先生へ　原典・既存課題と追加する範囲</summary>
+<div id="sources"></div>
+</details>
+</article>
+<article>
+<h2>結果と根拠を記録しよう</h2>
+<p class="screen">入力はこのページの中だけで保持します。名前や接続情報は書かず、残す場合は再読み込みや終了の前に印刷してください。</p>
+<label>実施した範囲<select id="mode">
+<option value="">未記録</option><option value="full">課題に指定された条件で実施</option>
+<option value="alternative">代替・模擬のみ</option><option value="plan">予想・計画まで</option></select></label>
+<label>予想、操作、結果、理由、次に確かめること<textarea id="memo" rows="5" placeholder="例　変更前後で条件をそろえたか。どの版のどこを見れば結果を確かめられるか。"></textarea></label>
+<div id="note"></div>
+<fieldset><legend><b>二つの観点で確認する</b></legend>
+<p>0点は根拠がない場合、1点は一部を示せた場合、2点は提出物から観点全体を確かめられる場合。未観察は採点を保留します。</p>
+<label><span id="first"></span><select id="mark1"></select></label>
+<label><span id="second"></span><select id="mark2"></select></label>
+</fieldset>
+<output id="feedback"></output>
+<p class="screen">授業用の評価例です。個人の成績や教材の充足判定には自動反映されません。</p>
+<div class="actions"><button id="print">この項目を印刷・PDF保存</button><button id="clear">この項目の記録を消す</button></div>
+</article></div>
+</main><script src="school.js" defer></script></html>

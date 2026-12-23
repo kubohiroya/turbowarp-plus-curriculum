@@ -1,5 +1,7 @@
 # turbowarp-plus-curriculum
 
+[中学校D・情報Ⅰ・Ⅱの横断課題と採点例](docs/school.md)
+
 [全件監査と初回との差分](https://kubohiroya.github.io/turbowarp-plus-packages/curriculum/audit.html) ・ [再現方法と判定の限界](docs/audit.md)
 
 [プラとモコの情報教育計画 #271](https://github.com/kubohiroya/turbowarp-plus-packages/issues/271) の基準と教材を照合する。各講座が教材・評価課題・単元順を管理し、このリポジトリが基準、横断対応と履修経路を管理する。教材の再配布やランタイムの更新は行わない。

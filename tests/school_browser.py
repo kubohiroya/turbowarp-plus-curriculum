@@ -1,0 +1,67 @@
+"""Test the built site with python tests/school_browser.py after running scripts/site.py."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import expect, sync_playwright
+
+
+def verify(browser,base):
+    page=browser.new_page(locale='ja-JP')
+    page.set_default_navigation_timeout(90000)
+    expect.set_options(timeout=30000)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    for width in (360,1366):
+        page.set_viewport_size({'width':width,'height':820})
+        page.goto(base+'index.html')
+        page.locator('a[href="school.html"]').click()
+        expect(page.locator('#item option')).to_have_count(8)
+        page.select_option('#mode','alternative')
+        page.select_option('#mark1','2')
+        page.select_option('#mark2','2')
+        page.fill('#memo','測定表')
+        expect(page.locator('#feedback')).to_contain_text('保留')
+        page.select_option('#mode','full')
+        expect(page.locator('#feedback')).to_contain_text('4 / 4')
+        for subject,n in [('mext-i',24),('mext-ii',25),('mext-jhs-d',8)]:
+            page.select_option('#subject',subject)
+            expect(page.locator('#item option')).to_have_count(n)
+            for i in range(n):
+                key=page.select_option('#item',index=i)[0]
+                expect(page.locator('#id')).to_contain_text('school-'+key+'　')
+                assert page.locator('#task').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth')<=width
+                if key=='mext-jhs-d-1-a':
+                    expect(page.locator('#memo')).to_have_value('測定表')
+                else:
+                    expect(page.locator('#memo')).to_have_value('')
+        page.emulate_media(media='print')
+        expect(page.locator('#note')).to_be_visible()
+        page.emulate_media(media='screen')
+        page.goto(base+'audit.html#mext-i')
+        expect(page.locator('#status')).to_contain_text('部分対応 12')
+        page.locator('a[href="school.html#mext-i-3-a-2"]').click()
+        expect(page.locator('#task')).to_contain_text('空の作品')
+        page.locator('#sourceInfo summary').click()
+        expect(page.locator('#sources')).to_contain_text('固定版')
+        page.goto(base+'index.html#items')
+        page.select_option('select','mext-ii')
+        page.fill('input','mext-ii-5')
+        with page.expect_popup() as opened:
+            page.locator('a[href="school.html#mext-ii-5"]').click()
+        expect(opened.value.locator('#task')).to_contain_text('自分で発見')
+        opened.value.close()
+        print(width,'57 items OK',flush=True)
+    assert not errors,errors
+    page.close()
+
+
+if __name__=='__main__':
+    folder=Path(__file__).resolve().parents[1]/'build/site'
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(folder)))
+    Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch()
+        verify(browser,'http://127.0.0.1:%d/'%server.server_port)
+        browser.close()

@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "distribution/distribution-audience",
+      "item": "mext-jhs-d-1-i",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "受け手と端末の制約を調べて入口を決める。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+          "gap": "安全、費用、環境負荷を含めて設計を評価する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-showcase",
+      "item": "mext-jhs-d-4-i",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "配布した作品への質問と観察を区別して改良を提案する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+          "gap": "社会での採用条件と他用途への転用を検討する。"
+        }
+      ]
+    },
+    {
+      "lesson": "playtesting/playtesting-question",
+      "item": "mext-i-1-a-1",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-question.k4.yml#L108",
+      "sha": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
+      "reason": "操作上の困り事を観察で答えられる問いに変える。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "初めての遊び手の観察で答えられる問いを一つ決め、自己操作確認との違いを説明する。",
+          "gap": "媒体の特徴を使った解決と再確認まで行う。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-audience",
+      "item": "mext-i-1-i-1",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "端末と入力方法を把握して、目的に応じた配布方法を検討する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+          "gap": "調査手段そのものを制約に照らして比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "remix/remix-credit",
+      "item": "mext-i-1-i-2",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-remix/blob/cc67b50997aa23c2b8dd9ea919f6c58f65f7677e/story/lessons/remix-credit.k4.yml#L105",
+      "sha": "cc67b50997aa23c2b8dd9ea919f6c58f65f7677e",
+      "reason": "再配布時に出典、条件、変更点を受け手へ伝える。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "受け手が再現できる形で出典・条件・変更・環境・最初の操作をまとめる。",
+          "gap": "情報の流通とルールの必要性の因果関係を論じる。"
+        }
+      ]
+    },
+    {
+      "lesson": "playtesting/playtesting-observe",
+      "item": "mext-i-2-a-2",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-observe.k4.yml#L111",
+      "sha": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
+      "reason": "画面上の操作が止まる場面を観察し推測と区別する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "観察した事実と推測した理由を別欄に記録する。",
+          "gap": "表示の変更と行動の関係を試し、公共の場での意義を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+      "item": "mext-i-2-a-3",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "読む時間を考慮してセリフの表示を調整する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+          "gap": "レイアウトや強調を含め複数の表現技法を適用する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-format",
+      "item": "mext-i-2-i-1",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "再編集と再生の用途に応じて配布形式を選び出力を試す。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+          "gap": "通信容量や音の制約も含めて媒体を比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-instructions",
+      "item": "mext-i-2-i-2",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-instructions.k4.yml#L111",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "初めて使う相手のために初回の成功までの案内を設計する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "初めて使う人が最初の成功まで進める手順と終了方法を短く書く。",
+          "gap": "測定可能な成功条件と設計の効果を結ぶ。"
+        }
+      ]
+    },
+    {
+      "lesson": "algorithms/complexity",
+      "item": "mext-i-3-i-1",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-algorithms/blob/ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81/story/lessons/complexity.k4.yml#L254",
+      "sha": "ddf7c09f7c5551dcd06b4ee3173cb1a267d1da81",
+      "reason": "入力規模と処理回数の関係を調べ時間との違いを説明する。",
+      "assessments": [
+        {
+          "id": "complexity-practice-2",
+          "anchor": "complexity-practice-2",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。標準Scratchブロック・リスト。",
+          "artifact": "入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。",
+          "gap": "内部表現と機器の性能も含めて論じる。"
+        }
+      ]
+    },
+    {
+      "lesson": "pair-programming/pair-programming-switch",
+      "item": "mext-ii-1-a-2",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-pair-programming/blob/e216b7e64e299777eed02d6601e278e73dda3003/story/lessons/pair-programming-switch.k4.yml#L139",
+      "sha": "e216b7e64e299777eed02d6601e278e73dda3003",
+      "reason": "履歴と作業の引継ぎを用いて遠隔での交代を考える。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "交代前の未記録変更と交代後の担当・ブランチ・再開する作業を確認する。模擬と実接続を区別する。",
+          "gap": "技術の変化と参加方法の広がりを歴史的に説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-intro",
+      "item": "mext-ii-1-a-3",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-intro.k4.yml#L101",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "手作業とAI案を比較し、作者が結果を確認する意義を述べる。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "anchor": "practice-01",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "AI案と手作業の違い、採用の前に動作を確かめる理由を説明する。",
+          "gap": "設計や創作の過程全体がどう変わるか分析する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-audience",
+      "item": "mext-ii-2-a-1",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "受け手の機器と操作に合わせて入口を選ぶ。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+          "gap": "一斉上映と対話の場合でなぜ媒体を替えるのか説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/kamishibai-authoring-scene",
+      "item": "mext-ii-2-a-2",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/lessons/kamishibai-authoring-scene.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "文字と絵の時間的な組合せを作品上で変更する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "場面の待ち時間を変更し、昼のセリフが読み切れる時間か再生して比べる。",
+          "gap": "音と映像を含む素材の選択と同期を自分で設計する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-format",
+      "item": "mext-ii-2-a-3",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-format.k4.yml#L107",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "編集版と実行用の違いを確かめる。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "編集用SB3と実行用の形式を使い分け、出力物を開いて星5個の表示を確認する。",
+          "gap": "配信経路と公開対象の組合せを説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-audience",
+      "item": "mext-ii-2-i-1",
+      "version": "2018",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-audience.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "対象と利用条件によって提供形式を選ぶ。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "想定する受け手の機器・入力方法・利用環境を明記して、最初の入口を一つ選ぶ。",
+          "gap": "伝達場面ごとに必要な素材を取捨選択する。"
+        }
+      ]
+    },
+    {
+      "lesson": "playtesting/playtesting-change",
+      "item": "mext-ii-2-i-2",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-playtesting/blob/9252df65b4750f72ef45bc8f9fd115868d83eea9/story/lessons/playtesting-change.k4.yml#L108",
+      "sha": "9252df65b4750f72ef45bc8f9fd115868d83eea9",
+      "reason": "観察した困り事を一つ選び、操作説明を改訂する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "案内文だけを変え、星の数・間隔・時間が変わらないことを確認する。",
+          "gap": "設計意図と改善後の観察結果を同じ尺度で比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "distribution/distribution-showcase",
+      "item": "mext-ii-2-i-3",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-distribution/blob/6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e/story/lessons/distribution-showcase.k4.yml#L108",
+      "sha": "6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e",
+      "reason": "発表時の反応を受けて配布版と説明の変更を決める。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "anchor": "practice-0",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "発表時の質問・観察・次の改善案を分け、次に変える一つを選ぶ。",
+          "gap": "広く発信した場合の影響と公開方法の変更まで示す。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-decompose",
+      "item": "mext-ii-4-i-2",
+      "version": "2018",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-decompose.k4.yml#L100",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "開発要求を小さな変更へ分け依存と合格条件を設定する。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "anchor": "practice-01",
+          "version": 1,
+          "type": "task",
+          "condition": "固定版の練習作品で実施。",
+          "artifact": "大きな要求を小さなIssueへ分け、依存と一つずつの合格条件を書く。",
+          "gap": "部品間の受渡しと運用時の結合条件を設計する。"
+        }
+      ]
+    }
+  ]
+}

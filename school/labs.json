@@ -1,0 +1,37 @@
+{
+  "media": {
+    "repo": "distribution",
+    "sha": "b681919165144b5420c14e3808da2683e8bb2b8e",
+    "title": "上映会の案内"
+  },
+  "pose": {
+    "repo": "playtesting",
+    "sha": "17d9c6540b7e00849a6ba534331b52a076b057d4",
+    "title": "ポーズの判定"
+  },
+  "network": {
+    "repo": "events",
+    "sha": "ffdbfb67a807892f9cbd003fced6f65c99e3dc33",
+    "title": "上映会の案内所"
+  },
+  "control": {
+    "repo": "state-design",
+    "sha": "8c8630d9524cd7a02ee02f64333ce8dc25ca4851",
+    "title": "上映会の照明と受付"
+  },
+  "library": {
+    "repo": "state-design",
+    "sha": "8c8630d9524cd7a02ee02f64333ce8dc25ca4851",
+    "title": "図書室の記録"
+  },
+  "digital": {
+    "repo": "state-design",
+    "sha": "8c8630d9524cd7a02ee02f64333ce8dc25ca4851",
+    "title": "デジタル表現"
+  },
+  "inquiry": {
+    "repo": "pair-programming",
+    "sha": "7b34080c855e7cc451cdcb5947cdd3f03cf5a0b1",
+    "title": "蔵書検索の改善"
+  }
+}
