@@ -146,7 +146,21 @@ async function start(){
    ['j17.PD.distributed-systems.outcome1','要求・応答の消失と受信側停止を比較し、期限切れだけでは原因が分からない理由を述べる。'],
    ['j17.NC.reliable-data-delivery.outcome2','片道遅延と再送期限を比べ、要求数、確認時刻、重複排除の必要性を説明する。']
  ]);
+ const theory=link('https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/theory.html','発展実習　計算と式の実験室');
+ const theoryTasks=new Map([
+   ['j17.AL.algorithmic-strategies.outcome3','行列の指数を半減し、一度求めた積を再利用する理由を述べる。'],
+   ['j17.AL.algorithmic-strategies.outcome5','階段の各段への訪問数から重複を見つけ、動的計画法の表を作る。'],
+   ['j17.AL.algorithmic-strategies.outcome6','全段と最終段だけの場合で、計算時間と記憶量を基に解法を選ぶ。'],
+   ['j17.AL.basic-automata-computability-and-complexity.outcome2','1の個数の偶奇を覚える有限オートマトンの遷移と受理を説明する。'],
+   ['j17.AL.basic-automata-computability-and-complexity.outcome4','状態数の制約と停止問題を区別し、万能な判定器の仮定から矛盾を導く。'],
+   ['j17.DS.proof-techniques.outcome3','階段の初期値を確認し、より小さい段での正しさから次の段の正しさを示す。'],
+   ['j17.DS.basics-of-counting.outcome7','最後の一歩を場合分けして漸化式を立てる。'],
+   ['j17.PL.program-representation.outcome2','構文木とブロックの入れ子を対応させ、内外の変数の参照を追う。'],
+   ['j17.PL.syntax-analysis.outcome3','括弧の有無で演算の優先順位と木がどう変わるかを示す。'],
+   ['j17.PL.basic-type-systems.outcome3','真偽値と数の加算に対する型エラーと実行時のゼロ除算を区別する。']
+ ]);
  const practice=new Map([
+   ...['algorithms/recursion','algorithms/merge-sort','algorithms/complexity','functions/functions-role'].map(k=>[k,theory]),
    ...['parallel/parallel-04','parallel/parallel-05','parallel/parallel-08','parallel/parallel-09','parallel/parallel-10','parallel/parallel-12'].map(k=>[k,systems]),
    ...['functions/functions-inputs','functions/functions-refactor','template/binary-search'].map(k=>[k,mapLab]),
    ...['pair-programming/pair-programming-goal','pair-programming/pair-programming-switch','git/git-diff',
@@ -178,6 +192,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (theoryTasks.has(i.id)?'<p>'+theory+'　'+esc(theoryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (systemsTasks.has(i.id)?'<p>'+systems+'　'+esc(systemsTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (mapTasks.has(i.id)?'<p>'+mapLab+'　'+esc(mapTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (inquiryTasks.has(i.id)?'<p>'+inquiry+'　'+esc(inquiryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -205,7 +220,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,systemsTasks.get(i.id),mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,theoryTasks.get(i.id),systemsTasks.get(i.id),mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
