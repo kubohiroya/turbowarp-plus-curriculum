@@ -36,7 +36,16 @@ async function start(){
  const related=i=>(byItem.get(i.id)||[]).some(m=>m.level>0);
  const state=i=>met(i)?'確認済み':related(i)?'部分対応':'対応根拠なし';
  const label=i=>standards.get(i.standard).title+' · '+i.locator;
- const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+'</div>';
+ // Keep supplementary exercises distinct from the evidence for a lesson.
+ const media=link('https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/','追加実習　紙芝居の案内を改善する');
+ const observe=link('https://kubohiroya.github.io/turbowarp-plus-guides-state-design/algorithms/','追加実習　配列 A を観察する');
+ const practice=new Map([
+   ...['state-design/state-design-lists','functions/functions-testing','functions/functions-effects'].map(k=>[k,observe]),
+   ...['remix/remix-permission','kamishibai-authoring/kamishibai-authoring-navigate',
+       'playtesting/playtesting-observe','vibe-coding/vibe-testing','distribution/distribution-instructions',
+       'distribution/distribution-showcase'].map(k=>[k,media])
+ ]);
+ const actions=l=>'<div class="actions">'+link(l.editor,'作品を開く')+link(l.guide,'解説')+link(l.url,'固定版の台本')+link('../glossary-lessons.html#lesson-'+l.course+'--'+l.id,'この単元の用語')+(practice.get(key(l))||'')+'</div>';
  const transfer=l=>l.transfer?'<p><b>応用課題（練習用コピー）</b>　'+esc(l.transfer.task)+'</p><p><b>記録すること</b>　'+esc(l.transfer.record)+'</p>'+link(l.transfer.evidence,'応用課題の出典'):'';
  const info=l=>'<small>'+esc(key(l))+'</small><p>'+esc(l.activities?.join(' '))+'</p><p>'+esc(l.goals?.join(' '))+'</p><small>'+esc(l.environment||'ブラウザで実習。外部サービスの要否は講座解説を確認。')+'</small><p><b>確認課題</b>　'+esc(l.assessment)+'</p>'+actions(l)+transfer(l);
  const evidence=m=>'<p>'+esc(level[m.level])+' · '+esc(m.reason)+'</p>';
@@ -51,7 +60,7 @@ async function start(){
  (byItem.get(i.id)||[]).map(m=>{const l=lessons.get(m.lesson);return '<details><summary>'+esc(l.title)+'</summary>'+evidence(m)+info(l)+'</details>';}).join('')+link(i.url,'原典')+'</article>';
  const path=p=>{
    const [pre,task,alt]=plans[p.id];
-   return '<article id="path-'+esc(p.id)+'"><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p><p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
+   return '<article id="path-'+esc(p.id)+'"><small>'+esc(stages[p.stage])+'　'+p.lessons.length+'単元 · '+(p.estimated?'約':'')+p.minutes+'分</small><h2>'+esc(p.title)+'</h2><p>'+esc(task)+'</p>'+(['remix','design'].includes(p.id)?'<p>'+media+'（別枠で50分×2）</p>':'')+'<p><b>前提</b>　'+esc(pre)+'</p><p><b>代替・準備</b>　'+esc(alt)+'</p><details><summary>実習と評価課題を見る</summary><p>予想を記録し、順に試して結果を説明します。記録には変更箇所、観察した事実、次の改善を残します。</p>'+
    p.lessons.map((k,n)=>{const l=lessons.get(k);return '<details><summary>'+(n+1)+'　'+esc(l.title)+'</summary>'+info(l)+standardLinks(l)+'</details>';}).join('')+'</details></article>';
  };
  let mode,limit;
