@@ -58,6 +58,7 @@ def publish(data, dest):
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
     audit = export(data, target)
     write_rows(development(data, audit), target, "development")
+    write_rows(development(data, audit, "security"), target, "security")
     export_school(data, target)
     for src in (ROOT/'web').iterdir():
         shutil.copyfile(src, dest/src.name)

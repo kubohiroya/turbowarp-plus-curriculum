@@ -3,6 +3,7 @@ const get=id=>document.getElementById(id);
 const records=new Map();
 const fields=['mode','memo','mark1','mark2'];
 const prompts={
+  IAS:'誰の、何を守るのかな？　対策後にも残る心配と、その確認方法を一つずつ書こう。',
   SDF:'同じ人が続けて申し込んだら？　実行する前に予想と理由を書こう。',
   SE:'この判断をあとで確かめる人には、どの版のどの記録を渡すとよいかな？',
   network:'質問と返事を一往復させよう。届かなかったら、どの地点まで確認できた？',
@@ -55,11 +56,13 @@ function checkBookings(checkGuest){
 async function start(){
   get('bad').onclick=()=>checkBookings(false);
   get('good').onclick=()=>checkBookings(true);
-  const res=await fetch('v1/school.json');
-  if(!res.ok)throw Error(res.status);
-  const dev=await fetch('v1/development.json');
-  if(!dev.ok)throw Error(dev.status);
-  const rows=[...Object.values(await res.json()),...Object.values(await dev.json())];
+  const tables=await Promise.all(['school','development','security'].map(async name=>{
+    const res=await fetch('v1/'+name+'.json');
+    if(!res.ok)throw Error(res.status);
+    return Object.values(await res.json());
+  }));
+  const rows=tables.flat();
+  setupFestival();
   for(const id of ['mark1','mark2']){
     for(const [v,label] of [['','未観察'],['0','0　根拠なし'],['1','1　一部'],['2','2　全体']])
       get(id).add(new Option(label,v));
@@ -69,14 +72,18 @@ async function start(){
     const hash=location.hash.slice(1);
     const r=rows.find(x=>x.item===hash)||rows.find(x=>x.standard===hash)||rows[0];
     const isDev=r.item.startsWith('j17.');
-    get('case').hidden=!isDev;
+    const ias=r.standard==='IAS';
+    get('case').hidden=!isDev||ias;
+    get('festival').hidden=!ias;
+    get('permissions').open=ias&&/foundational|principles-of|secure-software/.test(r.item);
+    get('log').open=ias&&r.item.includes('digital-forensics');
     get('lab').open=r.item.includes('.formal-methods.');
     get('result').textContent='';
     get('subject').value=r.standard;
     const options=rows.filter(x=>x.standard===r.standard);
     get('item').replaceChildren(...options.map((x,i)=>new Option((i+1)+'　'+x.title,x.item)));
     get('item').value=r.item;
-    get('status').textContent='既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
+    get('status').textContent=ias?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
     for(const [id,value] of Object.entries({
       id:r.id+'　v'+r.version+' ／ '+r.edition+(isDev?' J17-CS　':'年告示　')+r.locator,
       name:r.title,goal:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
@@ -87,6 +94,7 @@ async function start(){
     for(const [label,url] of r.sources)link(label==='実習の固定版'?'sources':'links',url,label);
     link('links',r.guide,'先に学ぶ　'+r.titleLesson);
     link('links',r.editor,'練習作品を開く');
+    if(ias)link('links','audit.html#IAS','IASの監査結果');
     if(r.kind==='code'||r.kind==='SDF')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
     link('sources',r.source,isDev?'J17-CS 原典':'学習指導要領');
     link('sources',r.pin,'前提単元の固定版');
@@ -121,3 +129,61 @@ async function start(){
   render();
 }
 start().catch(e=>{get('status').textContent='課題を読み込めませんでした。再読み込みしてください。';console.error(e)});
+
+function setupFestival(){
+  const roles=['来場者','制作係','公開係','不明'];
+  const actions=['閲覧','編集','公開'];
+  const allowed=[[1,0,0],[1,1,0],[1,0,1],[0,0,0]];
+  const initial=[[1,1,0],[1,0,1],[1,0,1],[1,0,0]];
+  const checks=[];
+  for(const [i,role] of roles.entries()){
+    const group=document.createElement('fieldset');
+    const legend=document.createElement('legend');
+    legend.textContent=role;
+    group.append(legend);
+    for(const [j,action] of actions.entries()){
+      const label=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';
+      box.setAttribute('aria-label',role+'の'+action);
+      label.append(box,' '+action);
+      group.append(label);
+      checks.push({box,role,action,i,j});
+      box.onchange=()=>{get('findings').textContent='設定を変更しました。もう一度点検してください。'};
+    }
+    get('matrix').append(group);
+  }
+  get('restore').onclick=()=>{
+    for(const {box,i,j} of checks)box.checked=!!initial[i][j];
+    get('findings').textContent='';
+  };
+  get('restore').onclick();
+  get('inspect').onclick=()=>{
+    const errors=checks.filter(({box,i,j})=>box.checked!==!!allowed[i][j]);
+    get('findings').textContent=errors.length?'不一致 '+errors.length+' 件。'+
+      errors.map(({role,action,box})=>role+'の'+action+(box.checked?'は許可しすぎ':'は許可が必要')).join(' ／ '):
+      '12通りが一致しました。公開係でも未承認の版は公開できないことをログで確かめよう。';
+  };
+  get('log').ontoggle=async()=>{
+    if(!get('log').open||get('query').oninput)return;
+    try{
+      const res=await fetch('festival-v1.csv');
+      if(!res.ok)throw Error(res.status);
+      // The fixture uses one event per line with no quoted fields.
+      const lines=(await res.text()).trim().split(/\r?\n/);
+      get('query').oninput=()=>{
+        const events=[];
+        for(const [n,line] of lines.entries()){
+          if(!n||!line.includes(get('query').value.trim()))continue;
+          const item=document.createElement('li');
+          item.value=n+1;
+          item.textContent=line.replaceAll(',',' ／ ');
+          events.push(item);
+        }
+        get('events').replaceChildren(...(events.length?events:['該当する記録はありません。']));
+      };
+      get('query').oninput();
+    }catch{
+      get('events').textContent='読み込めませんでした。下のCSVで確認してください。';
+    }
+  };
+}

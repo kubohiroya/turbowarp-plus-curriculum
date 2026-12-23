@@ -19,12 +19,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
  #note{display:block;min-height:5rem;border-bottom:1px solid #777}select{font-size:10pt;padding:0}
  label,fieldset{break-inside:avoid}
 }
+#matrix fieldset{display:flex;flex-wrap:wrap;gap:.7rem}
+#matrix label{flex:0 1 auto;font-weight:400;margin:.35rem 0}
+#matrix input{display:inline;width:auto}
+#matrix legend{font-weight:700}
+#festival details{margin:.6rem 0}
 </style>
-<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>中高57項目 CSV</a><a href="v1/development.csv" download>開発166項目 CSV</a></nav>
+<header><nav><a href="index.html">授業と教材</a><a href="audit.html">全件監査</a><a href="v1/school.csv" download>中高57項目 CSV</a><a href="v1/development.csv" download>開発166項目 CSV</a><a href="v1/security.csv" download>情報セキュリティ99項目 CSV</a></nav>
 <h1>中高情報・J17-CSの課題と評価</h1>
 </header><main>
 <section id="filters" hidden>
-<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option></select></label>
+<label>科目<select id="subject"><option value="mext-jhs-d">中学校 技術D（8）</option><option value="mext-i">情報Ⅰ（24）</option><option value="mext-ii">情報Ⅱ（25）</option><option value="SDF">SDF 開発基礎（39）</option><option value="SE">SE ソフトウェア工学（127）</option><option value="IAS">IAS 情報セキュリティ（99）</option></select></label>
 <label id="choice">評価する項目<select id="item"></select></label>
 </section>
 <p id="status" role="status">読み込み中…</p>
@@ -39,6 +44,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <button type="button" id="bad">空席だけ確認</button>
 <button type="button" id="good">申込者も確認</button>
 <p role="status" id="result"></p></details></div>
+<section id="festival" hidden>
+<p><b>文化祭の作品 K2</b>　来場者は公開版を閲覧できます。制作係は閲覧と下書きの編集、公開係は閲覧と承認済みの版の公開ができます。役割が不明ならすべて拒否します。</p>
+<details id="permissions"><summary>権限表の誤りを直そう</summary>
+<p>許可する操作にチェックを入れます。初期設定には、余分な許可と必要な許可の抜けがあります。</p>
+<div id="matrix"></div>
+<button id="inspect">12通りを点検</button> <button id="restore">初期設定に戻す</button>
+<p id="findings" role="status"></p></details>
+<details id="log"><summary>模擬ログを調べる</summary>
+<p>時刻は同日・日本時間。検索例は K2、拒否、閲覧。原本は下のCSVから確認できます。</p>
+<label>行を絞り込む<input type="search" id="query" autocomplete="off"></label>
+<ol id="events"></ol></details></section>
 <p><b>モコ</b>　<span id="task"></span></p>
 <p><b>プラ</b>　<span id="prompt"></span></p>
 <p id="condition"></p>

@@ -65,6 +65,35 @@ def verify(browser,base):
             page.click('#'+button)
             expect(page.locator('#result')).to_contain_text(f'28通り中、違反 {count} 件')
         print(width,'166 items OK',flush=True)
+        page.goto(base+'index.html')
+        page.locator('a[href="school.html#IAS"]').click()
+        expect(page.locator('#item option')).to_have_count(99)
+        expect(page.locator('#case')).to_be_hidden()
+        page.click('#inspect')
+        expect(page.locator('#findings')).to_contain_text('不一致 4 件')
+        for i in [1,4,5,9]:
+            page.locator('#matrix input').nth(i).click()
+        page.click('#inspect')
+        expect(page.locator('#findings')).to_contain_text('12通りが一致')
+        page.click('#restore')
+        for i in range(99):
+            key=page.select_option('#item',index=i)[0]
+            expect(page.locator('#id')).to_contain_text('ias-'+key+'　')
+            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
+            if key=='j17.IAS.digital-forensics.outcome9':
+                expect(page.locator('#events li')).to_have_count(12)
+                page.fill('#query','拒否')
+                expect(page.locator('#events li')).to_have_count(2)
+                expect(page.locator('#events li').first).to_have_attribute('value','6')
+                page.fill('#query','')
+        page.goto(base+'audit.html#IAS')
+        key='j17.IAS.foundational-concepts-in-security.outcome3'
+        page.fill('input',key)
+        with page.expect_popup() as opened:
+            page.locator('a[href="school.html#'+key+'"]').click()
+        expect(opened.value.locator('#name')).to_have_text('本人確認と権限')
+        opened.value.close()
+        print(width,'99 IAS items OK',flush=True)
     assert not errors,errors
     page.close()
 

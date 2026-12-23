@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "mappings": [
+    {
+      "lesson": "intro/chapter_48",
+      "item": "j17.IAS.foundational-concepts-in-security.outcome3",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102",
+      "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
+      "reason": "接続の認証と書込み・公開権限を区別する。操作ごとのアクセス制御を説明する。",
+      "assessments": [
+        {
+          "id": "try",
+          "version": 1,
+          "anchor": "try",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "接続方法と権限を区別する。認証できない場合は図解のみと記録する。",
+          "gap": "操作ごとのアクセス制御を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-rules",
+      "item": "j17.IAS.principles-of-secure-design.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "変更範囲を限定し外部送信と公開を制限する。権限を分離し領域の隔離を設計する。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "version": 1,
+          "anchor": "practice-01",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。",
+          "gap": "権限を分離し領域の隔離を設計する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-rules",
+      "item": "j17.IAS.principles-of-secure-design.outcome2",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "未承認の操作を行わないルールを定める。設定を読めないときの既定拒否を設計する。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "version": 1,
+          "anchor": "practice-01",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。",
+          "gap": "設定を読めないときの既定拒否を設計する。"
+        }
+      ]
+    },
+    {
+      "lesson": "extension-authoring/extension-authoring-share",
+      "item": "j17.IAS.principles-of-secure-design.outcome6",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-share.k4.yml#L142",
+      "sha": "4aee184420c412403380e64e420e3e6e1d8811c2",
+      "reason": "配布に必要な権限と更新時の互換性を点検する。企画から終了までの保護を説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "配布する版、必要権限、動作確認条件、利用条件、未確認項目を受け手向けにまとめる。",
+          "gap": "企画から終了までの保護を説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "extension-authoring/extension-authoring-async",
+      "item": "j17.IAS.defensive-programming.outcome3",
+      "version": "2017",
+      "level": 1,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143",
+      "sha": "4aee184420c412403380e64e420e3e6e1d8811c2",
+      "reason": "秒数を数値化し範囲内に収めるコードを読む。形式と範囲の誤りを分類し自分で検査を書く。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "待って結果を読む場合と停止する場合を比較し、この例には取消処理がないことを説明する。",
+          "gap": "形式と範囲の誤りを分類し自分で検査を書く。"
+        }
+      ]
+    },
+    {
+      "lesson": "events/events-guard",
+      "item": "j17.IAS.defensive-programming.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-events/blob/a5aebf24d1829498bf6ffb523d3bad776f45dadf/story/lessons/events-guard.k4.yml#L113",
+      "sha": "a5aebf24d1829498bf6ffb523d3bad776f45dadf",
+      "reason": "待機後の条件を修正し終了後の加算を防ぐ。別の入力順で競合を防ぐ処理を実装する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "終了あり・なしの二条件で星の数を比較し、必要な処理は残ったか示す。",
+          "gap": "別の入力順で競合を防ぐ処理を実装する。"
+        }
+      ]
+    },
+    {
+      "lesson": "extension-authoring/extension-authoring-async",
+      "item": "j17.IAS.defensive-programming.outcome11",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-extension-authoring/blob/4aee184420c412403380e64e420e3e6e1d8811c2/story/lessons/extension-authoring-async.k4.yml#L143",
+      "sha": "4aee184420c412403380e64e420e3e6e1d8811c2",
+      "reason": "負値・ゼロ・上限超過で待ち時間の補正を確認する。型違いを含む検査を設計する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "待って結果を読む場合と停止する場合を比較し、この例には取消処理がないことを説明する。",
+          "gap": "型違いを含む検査を設計する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-publish-safely",
+      "item": "j17.IAS.threats-and-attacks.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "作者名とメールを確認し記録済みの情報が残ることを確かめる。他の情報との照合で匿名性が失われる場合も説明する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "公開可否を理由付きで判断。実公開は任意。",
+          "gap": "他の情報との照合で匿名性が失われる場合も説明する。"
+        }
+      ]
+    },
+    {
+      "lesson": "kamishibai-authoring/block-pose",
+      "item": "j17.IAS.web-security.outcome4",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-kamishibai-authoring/blob/011cd2d5fbd697ec80c3ef13521adfe871352f7c/story/blocks/pose.k4.yml#L110",
+      "sha": "011cd2d5fbd697ec80c3ef13521adfe871352f7c",
+      "reason": "許可を得てカメラ版を試し未実施と区別する。許可の拒否と停止を含む処理を自作する。",
+      "assessments": [
+        {
+          "id": "practice-1",
+          "version": 1,
+          "anchor": "practice-1",
+          "type": "task",
+          "condition": "固定版の教材を使用。カメラ利用を許可された環境で周囲の人を映さない。手動版だけの場合は保留。",
+          "artifact": "手動練習で進行順を確認する。カメラを使う場合は許可を得てカメラ版を試し、未実施なら区別する。",
+          "gap": "許可の拒否と停止を含む処理を自作する。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-publish-safely",
+      "item": "j17.IAS.security-policy-and-governance.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "公開範囲と作者情報を確認し公開の可否を判断する。本人の意向と利用目的を突き合わせる。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "公開可否を理由付きで判断。実公開は任意。",
+          "gap": "本人の意向と利用目的を突き合わせる。"
+        }
+      ]
+    },
+    {
+      "lesson": "git/git-publish-safely",
+      "item": "j17.IAS.security-policy-and-governance.outcome5",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/4b75f1a154459a9725d5e3723dcb54f9b8bb9e44/story/lessons/git-publish-safely.k4.yml#L191",
+      "sha": "4b75f1a154459a9725d5e3723dcb54f9b8bb9e44",
+      "reason": "除外設定後も追跡済みの内容が履歴に残ることを確認する。保存期限による利益と影響を比較する。",
+      "assessments": [
+        {
+          "id": "practice-0",
+          "version": 1,
+          "anchor": "practice-0",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "公開可否を理由付きで判断。実公開は任意。",
+          "gap": "保存期限による利益と影響を比較する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-rules",
+      "item": "j17.IAS.secure-software-engineering.outcome1",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-rules.k4.yml#L93",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "作業範囲と秘密の扱い・人の承認を開発ルールに組み込む。配布後の工程にも保護要件を設定する。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "version": 1,
+          "anchor": "practice-01",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。",
+          "gap": "配布後の工程にも保護要件を設定する。"
+        }
+      ]
+    },
+    {
+      "lesson": "vibe-coding/vibe-spec",
+      "item": "j17.IAS.secure-software-engineering.outcome3",
+      "version": "2017",
+      "level": 2,
+      "status": "partial",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/855bf0560c8a50f177473dd1b12d31506c7df4e6/story/lessons/vibe-spec.k4.yml#L99",
+      "sha": "855bf0560c8a50f177473dd1b12d31506c7df4e6",
+      "reason": "仕様を時間と状態ごとの実行経路と検査に分ける。権限のない場合も含め機能仕様を自分で記述する。",
+      "assessments": [
+        {
+          "id": "practice-01",
+          "version": 1,
+          "anchor": "practice-01",
+          "type": "task",
+          "condition": "固定版の教材を使用。架空データを使用し、外部送信・実公開はしない。",
+          "artifact": "状態と境界条件を表にして、仕様に対応する検査を定義する。",
+          "gap": "権限のない場合も含め機能仕様を自分で記述する。"
+        }
+      ]
+    }
+  ]
+}
