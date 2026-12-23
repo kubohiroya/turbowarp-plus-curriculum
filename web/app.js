@@ -118,7 +118,21 @@ async function start(){
    ['j17.IM.information-management-concepts.outcome7','書名の一部を覚えている利用者と表紙だけを覚えている利用者に対する検索の限界を比べる。'],
    ['j17.SP.professional-communication.outcome3','3分の実演で課題、差分、試験、利用者の反応を根拠に改善を説明する。']
  ]);
+ const mapLab=link('https://kubohiroya.github.io/turbowarp-plus-guides-functions/map/','発展実習　地図と幅優先探索・座標変換');
+ const mapTasks=new Map([
+   ['j17.DS.sets-relations-and-functions.outcome2','道を両方向の順序対で表し、隣接する地点の和集合と共通部分を求める。'],
+   ['j17.DS.basic-logic.outcome2','道CDを外し、P⇒Qの真理値表から反例を指摘する。'],
+   ['j17.DS.proof-techniques.outcome3','幅優先探索の最短距離を基底と帰納段階に分けて説明する。帰納法部分の練習。'],
+   ['j17.DS.basics-of-counting.outcome3','5地点から異なる2地点を選び、順列20通りと組合せ10通りを区別する。'],
+   ['j17.DS.discrete-probability.outcome1','直接結ぶ道の存在確率と100回の当たり回数の期待値を求める。'],
+   ['j17.DS.graphs-and-trees.outcome1','道を切り替えて閉路、木、非連結の例を作る。'],
+   ['j17.DS.graphs-and-trees.outcome5','最初の発見に使った道から連結グラフの全域木を構成する。'],
+   ['j17.AL.fundamental-data-structures-and-algorithms.outcome8','幅優先探索の待ち行列と距離を追跡し、最短経路と停止性を説明する。深さ優先探索は別課題。'],
+   ['j17.IS.basic-search-strategies.outcome1','地図の経路問題を初期状態A、目標E、隣接地点への移動で定式化する。'],
+   ['j17.GV.basic-rendering.outcome5','2次元の回転と拡大で変換順序を比較する。行列の計算は補助内容。3次元は別課題。']
+ ]);
  const practice=new Map([
+   ...['functions/functions-inputs','functions/functions-refactor','template/binary-search'].map(k=>[k,mapLab]),
    ...['pair-programming/pair-programming-goal','pair-programming/pair-programming-switch','git/git-diff',
        'functions/functions-cohesion','debugging/debugging-repair','refactoring/refactoring-baseline',
        'vibe-coding/vibe-project-folder','distribution/distribution-fresh-open'].map(k=>[k,inquiry]),
@@ -148,6 +162,7 @@ async function start(){
  const item=i=>'<article><small>'+esc(label(i))+'</small><h2>'+esc(i.title)+'</h2><b>'+state(i)+'</b> '+esc(i.details?.tier||'')+' '+esc(level[i.expected]||'')+
  '<p>'+esc(i.summary||(i.kind==='outcome'?'目標の内容は原典の該当番号で確認してください。':''))+'</p>'+
  (i.details?.activity||items.get(i.parent)?.details?.activity?'<p>活動例　'+esc(i.details?.activity||items.get(i.parent).details.activity)+'</p>':'')+
+ (mapTasks.has(i.id)?'<p>'+mapLab+'　'+esc(mapTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (inquiryTasks.has(i.id)?'<p>'+inquiry+'　'+esc(inquiryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (poseTasks.has(i.id)?'<p>'+pose+'　'+esc(poseTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
  (libraryTasks.has(i.id)?'<p>'+library+'　'+esc(libraryTasks.get(i.id))+'（補足課題。達成集計の対象外）</p>':'')+
@@ -173,7 +188,7 @@ async function start(){
      const scoped=i=>!group||i.standard===group;
      const pool=targets.filter(scoped), done=pool.filter(met).length, partial=pool.filter(i=>!met(i)&&related(i)).length;
      note='対象全体で確認済み '+done+' / '+pool.length+'、部分対応 '+partial+'、対応根拠なし '+(pool.length-done-partial)+'。下位目標を各1回集計し、未調査も含みます。エリアの関連付けは達成に含めません。';
-     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
+     rows=(mode==='gaps'?targets.filter(i=>!met(i)):d.items.filter(i=>i.kind!=='topic'&&i.kind!=='unit'&&i.kind!=='section')).filter(i=>scoped(i)&&matches([i.id,i.title,i.summary,mapTasks.get(i.id),inquiryTasks.get(i.id),poseTasks.get(i.id),libraryTasks.get(i.id),controlTasks.get(i.id),networkTasks.get(i.id),digitalTasks.get(i.id),label(i),i.details?.tier,items.get(i.parent)?.title,...(byItem.get(i.id)||[]).map(m=>lessons.get(m.lesson).title)])); render=item;
    }
    statusLine.textContent=rows.length+'件　'+note;
    results.innerHTML=rows.slice(0,limit).map(render).join('')+(rows.length>limit?'<button class="wide">さらに表示</button>':'');
