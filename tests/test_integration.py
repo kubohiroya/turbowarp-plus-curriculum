@@ -16,7 +16,7 @@ class Curriculum(TestCase):
             self.assertIn('#L', m['evidence'])
             goals.add(items[m['item']]['kind'])
         self.assertIn('outcome', goals)
-        self.assertTrue(goals & {'knowledge-skills', 'thinking-judgment-expression'})
+        self.assertTrue({'knowledge-skills', 'thinking-judgement-expression'} <= goals)
         self.assertTrue(data['paths'])
 
     def test_report_counts(self):
