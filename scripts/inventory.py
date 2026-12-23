@@ -1,0 +1,198 @@
+"""Extract pinned evidence from local, unmodified course checkouts (#275)."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = 'turbowarp-plus-guides-'
+# Review applies only to these revisions. A changed course must be reviewed again.
+REVISIONS = {
+    'debugging': '72fa85ce6f92ddba52f0910a1c555cf7d8c1c602',
+    'distribution': '6ca81ba6f3b2d39e3a1cb7f9e5c6816532fadb7e',
+    'events': 'a5aebf24d1829498bf6ffb523d3bad776f45dadf',
+    'extension-authoring': '4aee184420c412403380e64e420e3e6e1d8811c2',
+    'functions': '99fee08873bee7aa422ac2aa4d0064fe9126e4a1',
+    'git': 'b437142349057321563998f6050c02cb76baaca6',
+    'intro': '00e60dc799082d216ba3c91c9ed1c8e66bdfbe15',
+    'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
+    'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
+    'parallel': '2e6fcac49a49f55fa9b5a6b010d544264701f6f0',
+    'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
+    'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
+    'remix': 'cc67b50997aa23c2b8dd9ea919f6c58f65f7677e',
+    'state-design': '64d0e5a0b4e7516ab991c317c288700f23ac49b9',
+    'vibe-coding': '855bf0560c8a50f177473dd1b12d31506c7df4e6',
+}
+
+# Area-level relevance only. Levels describe the assessed activity, not completion
+# of a J17 unit or proof of a student's mastery. Keys are stable lesson IDs.
+AREAS = {
+    'debugging': 'SDF', 'distribution': 'SE', 'events': 'SDF',
+    'extension-authoring': 'PBD', 'functions': 'SDF', 'git': 'SE',
+    'kamishibai-authoring': 'MR', 'pair-programming': 'SE', 'parallel': 'PD',
+    'playtesting': 'HCI', 'refactoring': 'SE', 'remix': 'SE',
+    'state-design': 'SDF', 'vibe-coding': 'SE'
+}
+OVERRIDES = {
+    'SP': 'remix-credit remix-permission git-publish-safely vibe-rules',
+    'HCI': 'chapter_08 chapter_27 distribution-audience distribution-instructions kamishibai-authoring-scene',
+    'PD': 'events-parallel events-race events-guard',
+    'SDF': 'chapter_06 chapter_12 chapter_22 chapter_31 chapter_54 chapter_19 chapter_20 chapter_21 chapter_23 chapter_34 chapter_35 chapter_36',
+    'SE': 'chapter_13 chapter_25 chapter_38 chapter_40 chapter_41 chapter_44 chapter_45 chapter_46 chapter_47 chapter_49 chapter_50 chapter_51 chapter_52 chapter_55',
+    'IAS': 'chapter_30 chapter_48'
+}
+# Secondary links only where the check actually asks for the corresponding work.
+SECONDARY = {
+    'mext-jhs-d-1-a': 'chapter_48 extension-authoring-share',
+    'mext-jhs-d-2-a': 'debugging-repair',
+    'mext-i-3-i-2': 'debugging-pause debugging-repair refactoring-extract',
+    'mext-i-3-a-2': 'refactoring-baseline',
+    'mext-i-1-a-2': 'remix-permission remix-credit',
+    'mext-i-2-i-3': 'playtesting-again playtesting-change kamishibai-authoring-scene',
+    'mext-ii-4-a-2': 'vibe-spec vibe-testing git-pr-review',
+    'mext-ii-4-i-3': 'debugging-regression refactoring-baseline'
+}
+APPLY = set("""
+debugging-reproduce debugging-repair debugging-pause debugging-regression
+functions-inputs functions-testing refactoring-extract refactoring-rename refactoring-move
+refactoring-baseline refactoring-steps playtesting-change playtesting-observe
+kamishibai-authoring-assets git-snapshot git-stage git-branch git-recovery git-merge
+vibe-spec vibe-prompt remix-adapt remix-credit
+""".split())
+
+
+def links(course, lesson, url, reviewed):
+    uid = lesson['id']
+    key = f"{course['id']}/{uid}"
+    area = next((a for a, ids in OVERRIDES.items() if uid in ids.split()), AREAS.get(course['id']))
+    if not area:
+        if reviewed and course['id'] == 'intro':
+            lesson['notes'] += '／対応なし（単独の画面操作・保存先等の確認。別の作品に適用する課題を要する）'
+        else:
+            lesson['notes'] += '／基準未調査'
+        return
+    items = ['j17.' + area] + [k for k, ids in SECONDARY.items() if uid in ids.split()]
+    for item in items:
+        row = dict(lesson=key, item=item, version='2017' if item.startswith(('j17.', 'mext-jhs-')) else '2018',
+                   evidence=url, sha=course['sha'])
+        if not reviewed:
+            yield dict(row, status='unknown', level=0, reason='版変更または計画段階。台本と評価課題の再確認が必要。')
+        else:
+            yield dict(row, status='partial', level=2 if uid in APPLY else 1,
+                       reason='評価対象：' + lesson['assessment'] +
+                       ('通信を使う作品への適用は未確認。' if item == 'mext-jhs-d-2-a' else ''))
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def script_evidence(path, presentation):
+    import yaml
+    source = path.read_text(encoding='utf-8')
+    story = yaml.safe_load(source)
+    steps = story['scenes']['practice']
+    actions = [v['anchor'] for step in steps for k, v in step.items() if k.endswith('.say')]
+    anchor = next((a for a in actions if a in ('try', 'practice-0')), actions[0])
+    lines = [i for i, text in enumerate(source.splitlines(), 1)
+             if re.fullmatch(r'\s*anchor:\s*' + re.escape(anchor) + r'\s*', text)]
+    if len(lines) != 1:
+        raise ValueError(f'{path}: ambiguous anchor {anchor}')
+    waits = presentation.get('operationWaits', {})
+    messages = [s['broadcastMessageAndWait'] for s in steps if 'broadcastMessageAndWait' in s]
+    if set(messages) != set(waits):
+        raise ValueError(f'{path}: wait mismatch')
+    activities = [f"操作待ち {waits[m]['target']} {waits[m]['action']}" for m in messages]
+    return story['variables'], anchor, lines[0], activities
+
+
+def units(folder, course):
+    base = f"{course['repo']}/blob/{course['sha']}/story/"
+    story = folder / 'story'
+    if course['id'] == 'parallel' and not (story/'course.json').exists():
+        rows = csv.DictReader((story/'course.tsv').read_text().splitlines(), delimiter='\t')
+        for i, row in enumerate(rows, 1):
+            # The TSV has no IDs. Preserve the provisional keys until an explicit migration.
+            unit = dict(id=f'parallel-{i:02d}', title=row['題名'], goals=[row['目標']],
+                        url=base + f'course.tsv#L{i+1}', activities=[row['操作とブロック']],
+                        assessment=row['評価の観点'], environment=row['端末'], notes='計画のみ')
+            if i == 1:
+                src = 'lessons/parallel-start.k4.yml'
+                var, anchor, line, _ = script_evidence(story/src, {})
+                if row['題名'] != var['title']:
+                    raise ValueError('parallel pilot mismatch')
+                unit.update(url=base + src + f'#L{line}', notes=f'{anchor}／体験版')
+            yield unit
+        return
+    manifest = read(story/'course.json')
+    checks = read(story/'assessment-checks.json') if course['id'] != 'git' else {}
+    for spec in manifest['lessons']:
+        uid = spec['id']
+        presentation = read(story/spec['presentation'])
+        if presentation['id'] != uid:
+            raise ValueError(f'{uid}: presentation mismatch')
+        var, anchor, line, waits = script_evidence(story/spec['source'], presentation)
+        unit = dict(id=uid, title=var['title'], goals=[var['summary']], url=base + spec['source'] + f'#L{line}',
+                    notes=anchor, activities=waits)
+        if course['id'] == 'git':
+            unit.update(assessment=spec['end'], minutes=spec['minutes'],
+                        environment={1:'前編・GitHub不要', 2:'前編・GitHub不要', 3:'後編・実操作はGitHub認証・権限・許可済み練習先が必要'}[spec['part']])
+        else:
+            unit['assessment'] = checks[uid]
+        yield unit
+
+
+def generate(root):
+    courses, lessons, mappings = [], [], []
+    folders = {}
+    for folder in root.iterdir():
+        if not any((folder/'story'/name).is_file() for name in ('course.json', 'course.tsv')):
+            continue
+        cid = folder.name.removeprefix(PREFIX)
+        if cid in folders:
+            raise ValueError(f'duplicate checkout: {cid}')
+        folders[cid] = folder
+    if set(REVISIONS) - folders.keys():
+        raise ValueError(f'missing checkouts: {sorted(set(REVISIONS) - folders.keys())}')
+    for cid, folder in sorted(folders.items()):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', folder, *args], text=True).strip()
+        if git('status', '--porcelain', '--', 'story'):
+            raise ValueError(f'{cid}: modified source')
+        sha = git('rev-parse', 'HEAD')
+        manifest = folder/'story/course.json'
+        title = read(manifest)['title'] if manifest.exists() else 'プラとモコの並列プログラミング講座'
+        course = dict(id=cid, title=title, repo='https://github.com/kubohiroya/'+PREFIX+cid, sha=sha)
+        courses.append(course)
+        for lesson in units(folder, course):
+            lesson['course'] = cid
+            lessons.append(lesson)
+            checked = REVISIONS.get(cid) == sha and lesson['notes'] != '計画のみ'
+            mappings.extend(links(course, lesson, lesson['url'], checked))
+    return dict(courses=courses, lessons=lessons, mappings=mappings)
+
+
+def render(data):
+    def lines(rows):
+        return ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in rows)
+    return '{"schema":1,\n' + ',\n'.join(f'"{k}":[\n{lines(rows)}\n]' for k, rows in data.items()) + '}\n'
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('sources', type=Path)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    data = generate(args.sources)
+    target = ROOT/'data/inventory.json'
+    changed = render(data)
+    if args.check:
+        if target.read_text() != changed:
+            raise SystemExit('inventory drift: review added, changed or missing courses and lessons')
+    else:
+        target.write_text(changed)
+    for key, rows in data.items():
+        print(key, len(rows))

@@ -1,1 +1,39 @@
 # turbowarp-plus-curriculum
+
+[プラとモコの情報教育計画 #271](https://github.com/kubohiroya/turbowarp-plus-packages/issues/271) の基準と教材を照合する。各講座が教材・評価課題・単元順を管理し、このリポジトリが基準、横断対応と履修経路を管理する。教材の再配布やランタイムの更新は行わない。
+
+|調べたい内容|資料|
+|---|---|
+|中学校技術分野D・高校情報Ⅰ・Ⅱの下位項目と活動例|[学習指導要領](docs/mext.md)|
+|J17-CSの19エリア、ユニット、トピック、到達目標と要求水準|[J17-CS索引](docs/j17.md)|
+|各講座の単元数・評価の根拠・未対応箇所・更新方法|[初回棚卸し](docs/inventory.md)|
+|授業での使い方と対応理由の例|[デバッグとリファクタリング](data/practice.json)|
+
+## ローカルで検証する
+
+Python 3.12で次を実行する。依存導入後はオフラインで再生成できる。
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python scripts/build.py
+```
+
+入力は `data/*.json` をファイル名順に読み、配列内の順序を保持する。出力は `build/schema.json`（入力のJSON Schema）と `build/curriculum.json`（展開・照合済みの一覧）。外部の講座を更新しても自動で参照版は動かない。固定版の再取得と確認は各資料を参照。
+
+## 追加・移行の手順
+
+1. 入力の `schema` は整数の1。下表の配列から必要なものを追加する。最小の動作例は [契約テスト](tests/test_contract.py) の example 関数を参照。
+2. 旧IDを `aliases` に残す。廃止のみの場合は `retired` を true とし、現行の参照を移行する。基準改訂時は旧版を保持し、新しい基準ID・項目IDと版を発行する。
+3. 基準と単元を結ぶ際は根拠の版を固定し、課題と判定理由をレビューする。再生成後にテストとビルドを実行する。
+
+|配列|主な規約|
+|---|---|
+|standards / items|基準ID、版、出典、項目の種別・親・参照位置。expected は要求水準。|
+|courses / lessons|リポジトリとコミットSHA、講座IDと単元IDの組。goals、activities、assessment、minutes、environment は教材から取得できるものを記録。requires は必須前提の講座ID/単元ID。|
+|mappings|lesson と item の組で一意。version は基準の版。部分対応以上では evidence、sha、reason を必須とする。|
+|paths|L0創作・L1中学・L2情報Ⅰ・L3情報Ⅱ・L4大学を目安にし、単元参照を順に並べる。|
+
+教材の水準は0（根拠未確定）、1（説明）、2（利用・実装）、3（比較・評価）。レビュー状態は unknown（未調査）、gap（不足）、na（対象外）、partial（部分対応）、reviewed（確認済み）。単元の対応候補、要求水準、個々の学習者の成績は区別する。上位区分との関連から下位目標の達成を推定しない。対応レコードのない項目も一覧に残す。

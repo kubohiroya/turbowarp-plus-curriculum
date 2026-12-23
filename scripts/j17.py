@@ -7,6 +7,7 @@ TIERS = ("Core-Tier1", "Core-Tier2", "Elective")
 # Short editorial paraphrases for the initial teaching paths. No assessment
 # evidence is implied by a Japanese summary or by reaching an area-level link.
 SUMMARIES = {
+    "j17.SE.tools-and-environments.outcome3": "小規模なチームで管理対象を特定し、ソースの版管理ツールを使う。",
     "j17.AL.basic-analysis.outcome6": "入力規模を変えて実測し、理論から予測した所要時間の傾向を検討する。",
     "j17.AL.fundamental-data-structures-and-algorithms.outcome2": "複数の探索法を実装し、計算時間の増え方が異なる理由を示す。",
     "j17.HCI.foundations.outcome5": "既存のアプリケーションで簡単なユーザビリティテストを計画し実施する。",
