@@ -1,28 +1,43 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>プラとモコの情報科学｜授業と教材</title>
+<title>学習経路・教育課程｜プラとモコの情報科学</title>
+<meta name="description" content="授業で扱いたい問いから、プラとモコの講座の実習と評価の手がかりを探せます。">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<header><nav><a href="../courses.html">← 全講座一覧</a><a href="../courses.html#recommended-learning-paths">講座単位の推奨学習経路</a><a href="../glossary.html">統合用語索引</a><a href="../glossary-lessons.html">単元別の用語</a><a href="v1/curriculum.json">JSON v1</a></nav>
-<h1>プラとモコの情報科学</h1><p>授業で扱いたい問いから、実習と評価の手がかりを探せます。</p>
-<nav id="tabs"><a href="school.html">中高の課題と評価</a><a href="school.html#SDF">開発基礎</a><a href="school.html#SE">ソフトウェア工学</a><a href="school.html#IAS">情報セキュリティ</a><a href="school.html#IS">人工知能</a><a href="school.html#IM">データ管理</a><a href="audit.html">全件監査と差分</a><a href="#paths">単元別の学習経路</a><a href="#items">教育課程から探す</a><a href="#lessons">単元から探す</a><a href="#gaps">未整備の項目</a></nav></header>
-<main><nav aria-label="接続実習">
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/media/">いちばん高い塔はどれ？　投影と利用者評価</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/theory.html">計算と式の実験室　階段・合図・式</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/systems.html">上映会の受付　命令・OS・並列と分散</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-functions/map/">地図で学ぶ離散構造・探索・座標変換</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/">総合演習　「星」だけで本を探せる？</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/">紙芝居　ポーズ判定の評価</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/">図書室　貸出記録で学ぶ統計とデータベース</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/">上映会の照明と入場列　計測・制御とモデル化</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/network/">上映会の案内所　質問と返信</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/">0と1で何ができる？</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/">星集めとテスト</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/algorithms/">探索・整列とデータ構造の観察</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/">紙芝居の「次へ」は伝わる？</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/bridge/">イベントから並列計算へ</a>
-<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/sheet.html">並列15単元の実験記録</a>
-</nav>
-<details><summary>接続実習の評価基準と到達範囲</summary>
+<!--family-->
+<header><p class="series">プラとモコの情報科学</p>
+<h1>学習経路・教育課程</h1><p>授業で扱いたい問いから、実習と評価の手がかりを探せます。</p>
+<nav class="jump" aria-label="このページの内容">
+<a href="#finder"><b>教材を探す</b><span>学習経路・教育課程・単元から</span></a>
+<a href="#labs"><b>実習を選ぶ</b><span>単元とは別の15の課題</span></a>
+<a href="#sheets"><b>評価する</b><span>評価シートと全件監査</span></a>
+</nav></header>
+<main>
+<section id="finder"><h2>教材を探す</h2>
+<nav id="tabs" aria-label="探し方"><a href="#paths">単元別の学習経路</a><a href="#items">教育課程から</a><a href="#lessons">単元から</a><a href="#gaps">未整備の項目</a></nav>
+<div id="filters" hidden><label>キーワード<input type="search" placeholder="例　テスト、二分探索、Git"></label><label>絞り込み<select></select></label></div>
+<p id="status" role="status">教材データを読み込んでいます…</p><div id="results"></div>
+<p class="related">講座ごとの順番は<a href="../courses.html#recommended-learning-paths">講座単位の推奨学習経路</a>、ことばの意味は<a href="../glossary-lessons.html">単元別の用語</a>で調べられます。</p></section>
+<section id="labs"><h2>実習を選ぶ</h2>
+<p>講座の単元とは別に取り組める課題です。対象の学習基準を添えています。</p>
+<ul class="labs">
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/media/"><b>いちばん高い塔はどれ？</b><span>投影と利用者評価</span><small>J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/theory.html"><b>計算と式の実験室</b><span>階段・合図・式</span><small>J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/systems.html"><b>上映会の受付</b><span>命令・OS・並列と分散</span><small>J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-functions/map/"><b>地図で学ぶ離散構造</b><span>探索と座標変換</span><small>J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-pair-programming/inquiry/"><b>「星」だけで本を探せる？</b><span>総合演習　蔵書検索の開発</span><small>情報Ⅱ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-playtesting/pose/"><b>ポーズ判定の評価</b><span>紙芝居を例にした機械学習</span><small>情報Ⅱ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/library/"><b>図書室の貸出記録</b><span>統計とデータベース</span><small>情報Ⅰ・Ⅱ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/control/"><b>上映会の照明と入場列</b><span>計測・制御とモデル化</span><small>技術D・情報Ⅰ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/network/"><b>上映会の案内所</b><span>質問と返信</span><small>技術D・情報Ⅰ・Ⅱ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/digital/"><b>0と1で何ができる？</b><span>デジタル表現と計算機</span><small>技術D・情報Ⅰ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/programming/"><b>星集めとテスト</b><span>プログラムの検査と停止条件</span><small>情報Ⅰ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-state-design/algorithms/"><b>探索・整列の観察</b><span>データ構造の動きを追う</span><small>情報Ⅰ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-distribution/media/"><b>紙芝居の「次へ」は伝わる？</b><span>案内の改善と公開の判断</span><small>技術D・情報Ⅰ・Ⅱ・J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-events/bridge/"><b>イベントから並列計算へ</b><span>測定して速さを比べる</span><small>J17-CS</small></a></li>
+<li><a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/sheet.html"><b>並列15単元の実験記録</b><span>記録用のシート</span><small>J17-CS</small></a></li>
+</ul>
+<details><summary>実習の評価基準と到達範囲</summary>
 <p>以下は追加の実習課題です。完成例を見た段階と、自分で実装して根拠を示した段階を分けて記録します。</p>
 <ul><li>星集め（情報Ⅰ mext-i-3-i-2、J17-CS SDF/Fundamental Programming Concepts 4）　加点が二重になる理由を説明し、定義を直して目標0・3・5で停止条件を確認する。反復回数も変えて動きを説明する。</li>
 <li>いちばん高い塔はどれ？　コア（GV・MR）は画素表現と容量の検算、専門選択（GV・HCI・PBD）は座標変換、投影、端末の制約と変更前後の比較を別々に記録する。AR機器は不要。</li>
@@ -38,8 +53,18 @@
 <li>探索（情報Ⅰ mext-i-3-a-2、AL/Fundamental Data Structures and Algorithms 2）　同じ入力で線形・二分を自作し、昇順という前提と探索範囲を示す。比較回数の増え方と実測時間の差を別々に説明する。</li>
 <li>整列（同 3 の一部）　重複を含む値で交換と書込の数を答え、各周で確定する位置を図示する。O(n log n) の整列は本課題の範囲外。</li>
 <li>紙芝居の案内と公開判断（技術D(1)(4)、情報Ⅰ・Ⅱ(1)(2)、SP・HCI・MR）　媒体の選択、出典・AI提案の確認、観察前後の違い、公開範囲の理由を記録する。協力者がいない場合は観察計画と実測を区別する。</li>
-<li>並列（PD/Parallel Performance 1・2、SF/Evaluation 3）　画素の一致を確認し、担当の偏り、更新間隔、時間の中央値に基づいて方式を選ぶ。実測ができない端末では分割案と未測定の理由を残す。</li></ul></details>
-<section id="filters" hidden><label>キーワード<input type="search" placeholder="例　テスト、二分探索、Git"></label><label>絞り込み<select></select></label></section>
-<p id="status" role="status">教材データを読み込んでいます…</p><div id="results"></div></main>
-<footer>掲載内容は教材の固定版に基づきます。作品と解説は各講座の公開版を開きます。<a href="https://github.com/kubohiroya/turbowarp-plus-curriculum">出典・調査方法</a></footer>
+<li>並列（PD/Parallel Performance 1・2、SF/Evaluation 3）　画素の一致を確認し、担当の偏り、更新間隔、時間の中央値に基づいて方式を選ぶ。実測ができない端末では分割案と未測定の理由を残す。</li></ul></details></section>
+<section id="sheets"><h2>評価する</h2>
+<p>項目ごとの課題、提出物、二つの観点を1枚の評価シートにまとめ、印刷できます。</p>
+<ul class="labs">
+<li><a href="school.html"><b>中高の課題と評価</b><span>技術D・情報Ⅰ・情報Ⅱ</span><small>57項目</small></a></li>
+<li><a href="school.html#SDF"><b>開発基礎</b><span>J17-CS SDF</span><small>39項目</small></a></li>
+<li><a href="school.html#SE"><b>ソフトウェア工学</b><span>J17-CS SE</span><small>127項目</small></a></li>
+<li><a href="school.html#IAS"><b>情報セキュリティ</b><span>J17-CS IAS</span><small>99項目</small></a></li>
+<li><a href="school.html#IS"><b>人工知能</b><span>J17-CS IS</span><small>80項目</small></a></li>
+<li><a href="school.html#IM"><b>データ管理</b><span>J17-CS IM</span><small>95項目</small></a></li>
+<li><a href="audit.html"><b>全件監査と差分</b><span>どの目標に、どんな根拠があるか</span><small>全項目</small></a></li>
+</ul></section>
+</main>
+<!--footer-->
 <script src="app.js" defer></script></html>

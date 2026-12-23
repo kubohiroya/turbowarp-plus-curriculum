@@ -32,6 +32,22 @@ class Site(TestCase):
                 self.assertIn(p['id'], (dest/'app.js').read_text())
                 self.assertGreater(p['minutes'],0)
 
+    def test_family_header(self):
+        with TemporaryDirectory() as folder:
+            dest = Path(folder)
+            publish(compile_data(read_parts(ROOT/'data')), dest)
+            pages = sorted(p.name for p in dest.glob('*.html'))
+            self.assertEqual(pages, ['audit.html', 'index.html', 'school.html'])
+            for name in pages:
+                page = (dest/name).read_text()
+                self.assertEqual(page.count('<turbowarp-plus-header '), 1, name)
+                self.assertIn('section="learn"', page)
+                self.assertIn('href="index.html" aria-current=', page)
+                for tab in ('dashboard', 'kamishibai-works', 'courses', 'glossary'):
+                    self.assertIn('href="../'+tab+'.html"', page)
+                self.assertEqual(page.count('<footer>'), 1, name)
+                self.assertNotIn('<!--f', page)
+
     def test_practice_entries(self):
         import re
         data = compile_data(read_parts(ROOT/'data'))
