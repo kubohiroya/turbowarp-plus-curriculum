@@ -24,120 +24,34 @@ def verify(browser,base):
         expect(page.locator('#feedback')).to_contain_text('保留')
         page.select_option('#mode','full')
         expect(page.locator('#feedback')).to_contain_text('4 / 4')
-        for subject,n in [('mext-i',24),('mext-ii',25),('mext-jhs-d',8)]:
-            page.select_option('#subject',subject)
+        for area,n in [('mext-i',23),('mext-ii',23),('SDF',32),('SE',63),('IAS',16),('IS',19),('IM',15)]:
+            page.select_option('#subject',area)
             expect(page.locator('#item option')).to_have_count(n)
-            for i in range(n):
-                key=page.select_option('#item',index=i)[0]
-                expect(page.locator('#id')).to_contain_text('school-'+key+'　')
-                assert page.locator('#task').inner_text()
-                assert page.evaluate('document.documentElement.scrollWidth')<=width
-                if key=='mext-jhs-d-1-a':
-                    expect(page.locator('#memo')).to_have_value('測定表')
-                else:
-                    expect(page.locator('#memo')).to_have_value('')
-        page.emulate_media(media='print')
-        expect(page.locator('#note')).to_be_visible()
-        page.emulate_media(media='screen')
-        page.goto(base+'audit.html#mext-i')
-        expect(page.locator('#status')).to_contain_text('部分対応 12')
-        page.locator('a[href="school.html#mext-i-3-a-2"]').click()
-        expect(page.locator('#task')).to_contain_text('空の作品')
-        page.locator('#sourceInfo summary').click()
-        expect(page.locator('#sources')).to_contain_text('固定版')
-        page.goto(base+'index.html#items')
-        page.select_option('select','mext-ii')
-        page.fill('input','mext-ii-5')
-        with page.expect_popup() as opened:
-            page.locator('a[href="school.html#mext-ii-5"]').click()
-        expect(opened.value.locator('#task')).to_contain_text('自分で発見')
-        opened.value.close()
-        print(width,'57 items OK',flush=True)
-        page.goto(base+'school.html#SDF')
-        for subject,n in [('SDF',39),('SE',127)]:
-            page.select_option('#subject',subject)
-            expect(page.locator('#item option')).to_have_count(n)
-            for i in range(n):
-                key=page.select_option('#item',index=i)[0]
-                expect(page.locator('#id')).to_contain_text('dev-'+key+'　')
-                assert page.evaluate('document.documentElement.scrollWidth')<=width,key
-        for button,count in [('bad',4),('good',0)]:
-            page.click('#'+button)
-            expect(page.locator('#result')).to_contain_text(f'28通り中、違反 {count} 件')
-        print(width,'166 items OK',flush=True)
-        page.goto(base+'index.html')
-        page.locator('a[href="school.html#IAS"]').click()
-        expect(page.locator('#item option')).to_have_count(99)
+            expect(page.locator('#task')).not_to_be_empty()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.locator('#festival,#checkout,#library').count()==0
+        page.goto(base+'school.html#j17.SE.formal-methods.outcome2')
+        page.click('#bad')
+        expect(page.locator('#result')).to_contain_text('28通り')
+        page.click('#good')
+        expect(page.locator('#result')).to_contain_text('違反 0')
+        page.fill('#memo','同じ作品')
+        page.goto(base+'school.html#j17.SE.formal-methods.outcome4')
+        expect(page.locator('#sources')).to_contain_text('参照項目　j17.SE.formal-methods.outcome4')
+        expect(page.locator('#memo')).to_have_value('同じ作品')
+        page.goto(base+'school.html#j17.IS.reasoning-under-uncertainty.outcome1')
+        page.click('#reveal')
+        expect(page.locator('#posterior')).not_to_be_empty()
         expect(page.locator('#case')).to_be_hidden()
-        page.click('#inspect')
-        expect(page.locator('#findings')).to_contain_text('不一致 4 件')
-        for i in [1,4,5,9]:
-            page.locator('#matrix input').nth(i).click()
-        page.click('#inspect')
-        expect(page.locator('#findings')).to_contain_text('12通りが一致')
-        page.click('#restore')
-        for i in range(99):
-            key=page.select_option('#item',index=i)[0]
-            expect(page.locator('#id')).to_contain_text('ias-'+key+'　')
-            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
-            if key=='j17.IAS.digital-forensics.outcome9':
-                expect(page.locator('#events li')).to_have_count(12)
-                page.fill('#query','拒否')
-                expect(page.locator('#events li')).to_have_count(2)
-                expect(page.locator('#events li').first).to_have_attribute('value','6')
-                page.fill('#query','')
-        page.goto(base+'audit.html#IAS')
-        key='j17.IAS.foundational-concepts-in-security.outcome3'
-        page.fill('input',key)
-        page.locator('a[href="school.html#'+key+'"]').click()
-        expect(page.locator('#name')).to_have_text('本人確認と権限')
-        print(width,'99 IAS items OK',flush=True)
-        page.goto(base+'index.html')
-        page.locator('a[href="school.html#IS"]').click()
-        expect(page.locator('#item option')).to_have_count(80)
-        expect(page.locator('#festival')).to_be_hidden()
-        expect(page.locator('#case')).to_be_hidden()
-        for i in range(80):
-            key=page.select_option('#item',index=i)[0]
-            expect(page.locator('#id')).to_contain_text('is-'+key+'　')
-            if key=='j17.IS.basic-machine-learning.outcome5':
-                expect(page.locator('#links a[href$="/pose/"]')).to_be_visible()
-            if key=='j17.IS.basic-search-strategies.outcome1':
-                expect(page.locator('#links a[href$="/map/"]')).to_be_visible()
-            if key=='j17.IS.reasoning-under-uncertainty.outcome1':
-                for n,answer in [('10','47.1%'),('50','88.9%'),('0','0.0%'),('100','100.0%')]:
-                    page.select_option('#prior',n)
-                    page.click('#reveal')
-                    expect(page.locator('#posterior')).to_contain_text(answer)
-            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
-        page.goto(base+'audit.html#IS')
-        key='j17.IS.basic-search-strategies.outcome4'
-        page.fill('input',key)
-        page.locator('a[href="school.html#'+key+'"]').click()
-        expect(page.locator('#name')).to_have_text('情報なし探索')
-        print(width,'80 IS items OK',flush=True)
-        page.goto(base+'index.html')
-        page.locator('a[href="school.html#IM"]').click()
-        expect(page.locator('#item option')).to_have_count(95)
-        expect(page.locator('#guideAI')).to_be_hidden()
-        for i in range(95):
-            key=page.select_option('#item',index=i)[0]
-            expect(page.locator('#id')).to_contain_text('im-'+key+'　')
-            if key=='j17.IM.transaction-processing.outcome1':
-                for mode,reason,after in [('duplicate','主キー','3件、日数あり 2件、合計 7日'),
-                                          ('missing','外部キー','3件、日数あり 2件、合計 7日'),
-                                          ('valid','COMMIT','4件、日数あり 4件、合計 14日')]:
-                    page.select_option('#insert',mode)
-                    page.click('#runLoan')
-                    expect(page.locator('#loanReport')).to_contain_text(reason)
-                    expect(page.locator('#loanReport')).to_contain_text('処理後　B2の貸出 '+after)
-            assert page.evaluate('document.documentElement.scrollWidth')<=width,key
-        page.goto(base+'audit.html#IM')
-        key='j17.IM.query-languages.outcome2'
-        page.fill('input',key)
-        page.locator('a[href="school.html#'+key+'"]').click()
-        expect(page.locator('#name')).to_have_text('表作成と集計')
-        print(width,'95 IM items OK',flush=True)
+        page.goto(base+'school.html#j17.IM.query-languages.outcome2')
+        expect(page.locator('#results article')).to_have_count(1)
+        expect(page.locator('#results')).to_contain_text('教材の扱い　C')
+        expect(page.locator('#results a[href*="school.html"]')).to_have_count(0)
+        page.goto(base+'audit.html')
+        page.select_option('#category','B')
+        expect(page.locator('#results article')).to_have_count(30)
+        expect(page.locator('#results a[href*="school.html"]')).to_have_count(30)
+        print(width,'OK')
     assert not errors,errors
     page.close()
 

@@ -3,10 +3,10 @@ const get=id=>document.getElementById(id);
 const records=new Map();
 const fields=['mode','memo','mark1','mark2'];
 const prompts={
-  IM:'一行は何を表すのかな？　空欄と0を区別して、元の記録から結果を確かめよう。',
+  IM:'入力の違いが結果にどう現れたかな？　元の記録から結果を確かめよう。',
   IS:'入力と出力を書こう。条件を一つ変えたとき、同じ考え方がどこまで通用するかな？',
   IAS:'誰の、何を守るのかな？　対策後にも残る心配と、その確認方法を一つずつ書こう。',
-  SDF:'同じ人が続けて申し込んだら？　実行する前に予想と理由を書こう。',
+  SDF:'入力を一つ変えるとどうなるかな？　実行する前に予想と理由を書こう。',
   SE:'この判断をあとで確かめる人には、どの版のどの記録を渡すとよいかな？',
   network:'質問と返事を一往復させよう。届かなかったら、どの地点まで確認できた？',
   control:'最初の二つの入力で出力を予想しよう。境界の値を変えても同じ動きかな？',
@@ -15,7 +15,7 @@ const prompts={
   library:'元の表を残そう。条件を一つだけ変えたら、同じ結論になるかな？',
   pose:'結果を見る前に、困る誤りを一つ決めよう。その例だけを集めて確かめられる？',
   inquiry:'成功と判断する条件を先に書こう。別の人が同じ結果を出せる記録になった？',
-  history:'資料から分かることと自分の推測を違う色で書こう。反例はあるかな？',
+  history:'どの版を見れば変更理由が伝わるかな？',
   code:'入力を先に決めて答えを手で求めよう。完成例は閉じて、新しい作品で試そう。'
 };
 function link(parent,url,text){
@@ -64,8 +64,6 @@ async function start(){
     return Object.values(await res.json());
   }));
   const rows=tables.flat();
-  setupFestival();
-  setupLoans();
   setupBayes();
   for(const id of ['mark1','mark2']){
     for(const [v,label] of [['','未観察'],['0','0　根拠なし'],['1','1　一部'],['2','2　全体']])
@@ -74,29 +72,26 @@ async function start(){
   for(const id of fields)get(id).oninput=update;
   function render(){
     const hash=location.hash.slice(1);
+    if(/^(j17[.]|mext-)/.test(hash)&&!rows.some(x=>x.item===hash||x.standard===hash)){
+      location.replace('audit.html#'+hash);
+      return;
+    }
     const r=rows.find(x=>x.item===hash)||rows.find(x=>x.standard===hash)||rows[0];
     const isDev=r.item.startsWith('j17.');
-    const ias=r.standard==='IAS';
-    const isAI=r.standard==='IS';
-    const im=r.standard==='IM';
-    get('case').hidden=!isDev||ias||isAI||im;
-    get('library').hidden=!im;
-    get('checkout').open=im&&/transaction-processing|relational-databases\.outcome2$|query-languages\.outcome1$/.test(r.item);
-    get('guideAI').hidden=!isAI;
-    get('bayes').open=isAI&&(/reasoning-under-uncertainty|basic-knowledge-representation-and-reasoning.outcome3/.test(r.item));
-    get('festival').hidden=!ias;
-    get('permissions').open=ias&&/foundational|principles-of|secure-software/.test(r.item);
-    get('log').open=ias&&r.item.includes('digital-forensics');
-    get('lab').open=r.item.includes('.formal-methods.');
+    get('case').hidden=!(r.id==='work-formal-methods'||(r.category==='A'&&['SDF','SE'].includes(r.standard)&&/予約|受付|空席|取消/.test(r.task)));
+    get('lab').hidden=r.id!=='work-formal-methods';
+    get('lab').open=!get('lab').hidden;
+    get('guideAI').hidden=r.id!=='work-reasoning-under-uncertainty';
+    get('bayes').open=!get('guideAI').hidden;
     get('result').textContent='';
     get('subject').value=r.standard;
-    const options=rows.filter(x=>x.standard===r.standard);
+    const options=rows.filter(x=>x.standard===r.standard).filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
     get('item').replaceChildren(...options.map((x,i)=>new Option((i+1)+'　'+x.title,x.item)));
-    get('item').value=r.item;
-    get('status').textContent=(ias||isAI||im)?'単元の個別根拠　'+r.decision+' ／ '+(r.external?'外部補完あり':'教室課題'):'既存の教材を使い、項目ごとに提出物を確認する横断課題です。';
+    get('item').value=options.find(x=>x.id===r.id).item;
+    get('status').textContent=r.category==='B'?'作品で試せる範囲の課題です。関連する目標全体の達成は判定しません。':'既存の作品と提出物を使って確認します。';
     for(const [id,value] of Object.entries({
       id:r.id+'　v'+r.version+' ／ '+r.edition+(isDev?' J17-CS　':'年告示　')+r.locator,
-      name:r.title,goal:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
+      name:r.title,goal:isDev?r.titleLesson:r.goal,task:r.task,prompt:prompts[r.kind],condition:r.condition,
       artifact:r.artifact,first:'① '+r.criteria[0],second:'② '+r.criteria[1]
     }))get(id).textContent=value;
     get('links').replaceChildren();
@@ -104,13 +99,12 @@ async function start(){
     for(const [label,url] of r.sources)link(label==='実習の固定版'?'sources':'links',url,label);
     link('links',r.guide,'先に学ぶ　'+r.titleLesson);
     link('links',r.editor,'練習作品を開く');
-    if(ias||isAI||im)link('links','audit.html#'+r.standard,r.standard+'の監査結果');
+    for(const key of r.related)link('sources','audit.html#'+key,key);
     if(r.kind==='code'||r.kind==='SDF')link('links','https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&screen=editor','新しい作品で実装');
     link('sources',r.source,isDev?'J17-CS 原典':'学習指導要領');
     link('sources',r.pin,'前提単元の固定版');
     link('sources','audit.html#'+r.standard,'科目の監査結果');
-    paragraph('単元の判定　前回 '+r.previous+' → 今回 '+r.decision);
-    link('sources','https://github.com/kubohiroya/turbowarp-plus-curriculum/tree/'+r.baseline+'/data','前回の台帳');
+    paragraph('参照項目　'+r.item+' ／ '+r.goal+' ／ 単元の判定　'+r.decision);
     paragraph('前提単元の確認課題　'+r.practice);
     paragraph(r.evidence.length?'単元の個別根拠あり。詳細は次の記録を参照。':'単元単独の直接根拠は未確認。前提単元と追加課題を分けて採点する。');
     for(const e of r.evidence){
@@ -119,7 +113,7 @@ async function start(){
     }
     paragraph('今回追加するのは上の提出物と二つの観点です。既存実習の記録で確認できる部分は再提出不要です。');
     get('sourceInfo').open=false;
-    const record=records.get(r.item)||{};
+    const record=records.get(get('item').value)||{};
     for(const id of fields)get(id).value=record[id]??'';
     update();
     document.title=r.title+'｜プラとモコの課題と評価';
@@ -140,64 +134,6 @@ async function start(){
 }
 start().catch(e=>{get('status').textContent='課題を読み込めませんでした。再読み込みしてください。';console.error(e)});
 
-function setupFestival(){
-  const roles=['来場者','制作係','公開係','不明'];
-  const actions=['閲覧','編集','公開'];
-  const allowed=[[1,0,0],[1,1,0],[1,0,1],[0,0,0]];
-  const initial=[[1,1,0],[1,0,1],[1,0,1],[1,0,0]];
-  const checks=[];
-  for(const [i,role] of roles.entries()){
-    const group=document.createElement('fieldset');
-    const legend=document.createElement('legend');
-    legend.textContent=role;
-    group.append(legend);
-    for(const [j,action] of actions.entries()){
-      const label=document.createElement('label'),box=document.createElement('input');
-      box.type='checkbox';
-      box.setAttribute('aria-label',role+'の'+action);
-      label.append(box,' '+action);
-      group.append(label);
-      checks.push({box,role,action,i,j});
-      box.onchange=()=>{get('findings').textContent='設定を変更しました。もう一度点検してください。'};
-    }
-    get('matrix').append(group);
-  }
-  get('restore').onclick=()=>{
-    for(const {box,i,j} of checks)box.checked=!!initial[i][j];
-    get('findings').textContent='';
-  };
-  get('restore').onclick();
-  get('inspect').onclick=()=>{
-    const errors=checks.filter(({box,i,j})=>box.checked!==!!allowed[i][j]);
-    get('findings').textContent=errors.length?'不一致 '+errors.length+' 件。'+
-      errors.map(({role,action,box})=>role+'の'+action+(box.checked?'は許可しすぎ':'は許可が必要')).join(' ／ '):
-      '12通りが一致しました。公開係でも未承認の版は公開できないことをログで確かめよう。';
-  };
-  get('log').ontoggle=async()=>{
-    if(!get('log').open||get('query').oninput)return;
-    try{
-      const res=await fetch('festival-v1.csv');
-      if(!res.ok)throw Error(res.status);
-      // The fixture uses one event per line with no quoted fields.
-      const lines=(await res.text()).trim().split(/\r?\n/);
-      get('query').oninput=()=>{
-        const events=[];
-        for(const [n,line] of lines.entries()){
-          if(!n||!line.includes(get('query').value.trim()))continue;
-          const item=document.createElement('li');
-          item.value=n+1;
-          item.textContent=line.replaceAll(',',' ／ ');
-          events.push(item);
-        }
-        get('events').replaceChildren(...(events.length?events:['該当する記録はありません。']));
-      };
-      get('query').oninput();
-    }catch{
-      get('events').textContent='読み込めませんでした。下のCSVで確認してください。';
-    }
-  };
-}
-
 function setupBayes(){
   const prior=get('prior');
   for(let n=0;n<=100;n+=10)prior.add(new Option(n+' 回',n));
@@ -217,42 +153,4 @@ function setupBayes(){
   prior.onchange=()=>show(false);
   get('reveal').onclick=()=>show(true);
   show(false);
-}
-
-function setupLoans(){
-  const report=get('loanReport');
-  const select=get('insert');
-  const run=get('runLoan');
-  let data;
-  select.onchange=()=>{report.textContent=''};
-  run.onclick=async()=>{
-    run.disabled=select.disabled=true;
-    try{
-      if(!data){
-        const response=await fetch('v1/library-data.json');
-        if(!response.ok)throw Error(response.status);
-        data=await response.json();
-      }
-      const rows=data.loans.map(r=>({...r,book:r.book.trim().toUpperCase(),days:r.days===''?null:Number(r.days)}));
-      const summary=list=>{
-        const all=list.filter(r=>r.book==='B2');
-        const known=all.filter(r=>r.days!==null);
-        const sum=known.reduce((v,r)=>v+r.days,0);
-        return 'B2の貸出 '+all.length+'件、日数あり '+known.length+'件、合計 '+sum+'日';
-      };
-      const draft=rows.map(r=>r.loan==='L10'?{...r,days:5}:r);
-      const loan=select.value==='duplicate'?'L02':'L11';
-      const book=select.value==='missing'?'B9':'B2';
-      const error=rows.some(r=>r.loan===loan)?'主キーの重複':
-        !data.books.some(b=>b.book===book)?'外部キーの参照先なし':'';
-      const after=error?rows:[...draft,{loan,book,days:2}];
-      report.textContent=['変更前　'+summary(rows),'訂正中　'+summary(draft),
-        error?error+'。両方を取消（ROLLBACK）':'両方を確定（COMMIT）',
-        '処理後　'+summary(after)+'。L10は'+(error?'不明':'5日')+'。'].join('\n');
-    }catch{
-      report.textContent='貸出記録を読み込めませんでした。もう一度実行してください。';
-    }finally{
-      run.disabled=select.disabled=false;
-    }
-  };
 }
