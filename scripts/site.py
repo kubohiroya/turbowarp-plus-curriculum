@@ -62,7 +62,7 @@ def publish(data, dest):
     for lesson in data['lessons']:
         row = unit_learning.get((lesson['course'], lesson['id']))
         if row:
-            lesson['learning'] = {key: row[key] for key in ('stage', 'priorSkills', 'environments', 'recommendedUnits')}
+            lesson['learning'] = {key: row[key] for key in ('stage', 'priorSkills', 'environments', 'recommendedUnits', 'outcomeSkills', 'learningNote') if key in row}
     data['learningMetadata'] = {key: overview[key] for key in ('skills', 'environments')}
     (target / 'curriculum.json').write_text(encode(data),encoding='utf-8')
     (target / 'course-paths.json').write_text(encode(overview), encoding='utf-8')

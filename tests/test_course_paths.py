@@ -71,6 +71,27 @@ class CoursePaths(TestCase):
                     self.assertEqual(unit['source'],lesson['url'])
             self.assertIn('../courses.html#recommended-learning-paths', (dest/'index.html').read_text())
 
+    def test_programming_basics_prerequisites_and_outcomes(self):
+        by_id = {n['id']: n for g in self.overview['groups'] for n in g['courses']}
+        units = {row['id']: row for row in by_id['programming-basics']['unitLearning']}
+        self.assertEqual(len(units), 16)
+        self.assertEqual(units['first-project']['priorSkills'], [])
+        self.assertIn('event', units['input-events']['outcomeSkills'])
+        self.assertNotIn('event', units['input-events']['priorSkills'])
+        self.assertIn('condition', units['conditions']['outcomeSkills'])
+        self.assertNotIn('condition', units['conditions']['priorSkills'])
+        self.assertIn('boolean-logic', units['logic-stop']['outcomeSkills'])
+        self.assertIn('local-notes', units['plan']['environments'])
+        for uid in ('plan','build'):
+            self.assertNotIn('function', units[uid]['priorSkills'])
+            self.assertIn('learningNote', units[uid])
+        for row in units.values():
+            self.assertTrue(row['outcomeSkills'])
+        broken = deepcopy(self.metadata)
+        broken['courses']['programming-basics']['units']['first-project']['outcomeSkills'] = ['unknown']
+        with self.assertRaises(ValueError):
+            validate_unit_learning(broken, self.courses, self.lessons)
+
     def test_rejects_missing_duplicate_unknown_and_cyclic(self):
         def invalid(d, prior='not-a-course', units=[]):
             d['groups'][0]['courses'][0]['recommendations'].append(

@@ -117,8 +117,8 @@
           "id": "programming-basics",
           "titleEn": "Scratch / TurboWarp Plus programming basics",
           "note": {
-            "ja": "全16単元で自分の作品を作る。40分体験や機能案内の修了は不要。",
-            "en": "Build your own project in 16 units; the short activity and reference guide are optional."
+            "ja": "全16単元。推奨順序で自分の作品を計画・制作・改善。第8単元の発展は任意、40分体験と機能案内の修了は不要。",
+            "en": "16 units from planning to building and improvement. Unit 8 challenge, the short experience and full editor guide are optional."
           },
           "kind": "course",
           "tags": [
@@ -892,8 +892,8 @@
                 "parameter"
               ],
               "reason": {
-                "ja": "定義・引数と確認の経験を部品設計へ。契約・スコープは別講座で補う。",
-                "en": "Extend definitions, inputs and testing to components; learn contracts and scope separately."
+                "ja": "定義・引数・確認の経験から部品設計を始められる。契約・スコープは専門講座で補う。",
+                "en": "Definitions, arguments, and checks support component design; learn contracts and scope separately."
               }
             }
           ]
