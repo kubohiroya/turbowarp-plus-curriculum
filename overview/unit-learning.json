@@ -2954,7 +2954,7 @@
       }
     },
     "programming-basics": {
-      "sourceSha": "446b7147600852ddc09ba87b5449a23f723b32af",
+      "sourceSha": "720298e403aac63d2c1ab6720c12e61db485e377",
       "units": {
         "first-project": {
           "stage": "beginner",
@@ -3205,6 +3205,66 @@
           ],
           "outcomeSkills": [
             "debug",
+            "test"
+          ]
+        },
+        "touching": {
+          "stage": "foundation",
+          "priorSkills": [
+            "flow",
+            "variable-update",
+            "condition",
+            "boolean-logic"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "forever",
+            "variables",
+            "logic-stop"
+          ],
+          "outcomeSkills": [
+            "condition",
+            "flow",
+            "debug"
+          ]
+        },
+        "ask-answer": {
+          "stage": "foundation",
+          "priorSkills": [
+            "event",
+            "condition"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "input-events",
+            "conditions"
+          ],
+          "outcomeSkills": [
+            "condition",
+            "value-block",
+            "test"
+          ]
+        },
+        "random-costume": {
+          "stage": "foundation",
+          "priorSkills": [
+            "condition",
+            "variable-update"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "conditions",
+            "variables"
+          ],
+          "outcomeSkills": [
+            "value-block",
+            "variable",
             "test"
           ]
         },

@@ -26,14 +26,14 @@ class CoursePaths(TestCase):
         self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 2)
         self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
-        self.assertEqual(sum(n.get('units', 0) for n in nodes), 242)
+        self.assertEqual(sum(n.get('units', 0) for n in nodes), 245)
         by_id = {n['id']: n for n in nodes}
         self.assertEqual(by_id['programming']['minutes'], 40)
         self.assertEqual(by_id['programming']['path'], 'programming/')
         self.assertEqual(by_id['tekona-workshop']['sourceRepo'], 'turbowarp-kamishibai-samples-tekona')
         self.assertEqual(by_id['tekona-workshop']['path'], 'ws40/')
         self.assertEqual(by_id['tekona-workshop']['recommendations'], [])
-        self.assertEqual(by_id['programming-basics']['units'], 16)
+        self.assertEqual(by_id['programming-basics']['units'], 19)
         self.assertEqual(by_id['programming-basics']['entryLevel'], 'beginner')
         self.assertEqual(by_id['programming-basics']['exitLevel'], 'intermediate')
         self.assertEqual(by_id['intro']['units'], 56)
@@ -60,7 +60,7 @@ class CoursePaths(TestCase):
             publish(deepcopy(self.data), dest)
             self.assertEqual(json.loads((dest/'v1/course-paths.json').read_text()), self.overview)
             exported=json.loads((dest/'v1/curriculum.json').read_text())
-            self.assertEqual(sum('learning' in l for l in exported['lessons']),242)
+            self.assertEqual(sum('learning' in l for l in exported['lessons']),245)
             lookup={(l['course'],l['id']):l for l in exported['lessons']}
             for node in nodes:
                 for unit in node.get('unitLearning', []):
@@ -74,7 +74,9 @@ class CoursePaths(TestCase):
     def test_programming_basics_prerequisites_and_outcomes(self):
         by_id = {n['id']: n for g in self.overview['groups'] for n in g['courses']}
         units = {row['id']: row for row in by_id['programming-basics']['unitLearning']}
-        self.assertEqual(len(units), 16)
+        self.assertEqual(len(units), 19)
+        self.assertIn('condition', units['touching']['priorSkills'])
+        self.assertEqual(units['random-costume']['recommendedUnits'], ['conditions', 'variables'])
         self.assertEqual(units['first-project']['priorSkills'], [])
         self.assertIn('event', units['input-events']['outcomeSkills'])
         self.assertNotIn('event', units['input-events']['priorSkills'])

@@ -12,7 +12,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual(counts.pop('parallel'), 15)
         self.assertEqual(counts.pop('algorithms'), 15)
         self.assertEqual(counts.pop('component-design'), 15)
-        self.assertEqual(counts.pop('programming-basics'), 16)
+        self.assertEqual(counts.pop('programming-basics'), 19)
         self.assertEqual((len(counts), sum(counts.values())), (14, 181))
         self.assertEqual(counts['intro'], 56)
         self.assertEqual(counts['git'], 25)

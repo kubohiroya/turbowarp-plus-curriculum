@@ -22,7 +22,7 @@ REVISIONS = {
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
     'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
-    'programming-basics': '446b7147600852ddc09ba87b5449a23f723b32af',
+    'programming-basics': '720298e403aac63d2c1ab6720c12e61db485e377',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
     'remix': 'cc67b50997aa23c2b8dd9ea919f6c58f65f7677e',
     'state-design': '64d0e5a0b4e7516ab991c317c288700f23ac49b9',
@@ -114,7 +114,7 @@ def links(course, lesson, url, reviewed):
                    'algorithms-and-design' if uid in ('repeat','conditions','logic-stop','plan') else
                    'fundamental-programming-concepts')
         items = ['j17.SDF', 'j17.SDF.'+concept]
-        if uid in ('first-project','coordinates','input-events','repeat','forever','conditions','variables','logic-stop','messages','lists','custom-blocks','arguments','build'):
+        if uid in ('first-project','coordinates','input-events','repeat','forever','conditions','variables','logic-stop','messages','lists','custom-blocks','arguments','touching','ask-answer','random-costume','build'):
             items.append('mext-i-3-a-2')
         if uid in ('debug-test','plan','build','present'):
             items.append('mext-i-3-i-2')

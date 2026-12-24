@@ -117,8 +117,8 @@
           "id": "programming-basics",
           "titleEn": "Scratch / TurboWarp Plus programming basics",
           "note": {
-            "ja": "全16単元。推奨順序で自分の作品を計画・制作・改善。第8単元の発展は任意、40分体験と機能案内の修了は不要。",
-            "en": "16 units from planning to building and improvement. Unit 8 challenge, the short experience and full editor guide are optional."
+            "ja": "全19単元。推奨順序で自分の作品を計画・制作・改善。第8単元の発展は任意、40分体験と機能案内の修了は不要。",
+            "en": "19 units from planning to building and improvement. Unit 8 challenge, the short experience and full editor guide are optional."
           },
           "kind": "course",
           "tags": [
@@ -142,8 +142,8 @@
           "links": [
             {
               "title": {
-                "ja": "16単元の目次",
-                "en": "16 units"
+                "ja": "19単元の目次",
+                "en": "19 units"
               },
               "path": "talk-lessons/index.html"
             },
@@ -384,8 +384,8 @@
           "id": "debugging",
           "titleEn": "Debugging and testing",
           "note": {
-            "ja": "小さな作品を動かしながら早めに学ぶ。",
-            "en": "Start testing a small working project early."
+            "ja": "第1単元「同じ手順で再現する」は、作品を開ければ早めに始められる。修正・テストの単元は、入門の第13単元のあとが学びやすい。",
+            "en": "Unit 1 can be studied early once you can open a project. Fixing and testing are easier after basics Unit 13."
           },
           "kind": "course",
           "tags": [
@@ -424,13 +424,12 @@
                 "debug-test"
               ],
               "toUnits": [
-                "debugging-reproduce",
                 "debugging-repair",
                 "debugging-regression"
               ],
               "reason": {
-                "ja": "不具合の再現・最小修正・再開始の経験を体系的な診断へ。",
-                "en": "Extend reproducing, repairing and retesting to structured debugging."
+                "ja": "最小修正と再テストの経験を、体系的な診断とテストへ。",
+                "en": "Extend minimal fixes and retesting to structured debugging and tests."
               }
             }
           ]
@@ -439,8 +438,8 @@
           "id": "git",
           "titleEn": "Git",
           "note": {
-            "ja": "前編は早めに。後編・応用編は共同開発や公開の段階で。",
-            "en": "Start with Part 1; return to the later parts for collaboration and publishing."
+            "ja": "前編は、作品の保存と作品フォルダの操作を確認してから早めに。後編・応用編は共同開発や公開の段階で。",
+            "en": "Start Part 1 early, after checking how to save and use project folders; return to the later parts for collaboration and publishing."
           },
           "kind": "course",
           "tags": [
@@ -488,6 +487,22 @@
             }
           ],
           "recommendations": [
+            {
+              "from": "intro",
+              "kind": "optional",
+              "fromUnits": [
+                "chapter_37",
+                "chapter_43"
+              ],
+              "toUnits": [
+                "git-repository",
+                "git-snapshot"
+              ],
+              "reason": {
+                "ja": "保存とコピー、作品フォルダの必要な操作だけ参照。",
+                "en": "Consult only the save/copy and project-folder operations you need."
+              }
+            },
             {
               "from": "kamishibai-authoring",
               "kind": "optional",
