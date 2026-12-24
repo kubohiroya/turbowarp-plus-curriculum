@@ -117,8 +117,8 @@
           "id": "programming-basics",
           "titleEn": "Scratch / TurboWarp Plus programming basics",
           "note": {
-            "ja": "全16単元。推奨順序で自分の作品を計画・制作・改善。第8単元の発展は任意、40分体験と機能案内の修了は不要。",
-            "en": "16 units from planning to building and improvement. Unit 8 challenge, the short experience and full editor guide are optional."
+            "ja": "全19単元。推奨順序で自分の作品を計画・制作・改善。第8単元の発展は任意、40分体験と機能案内の修了は不要。",
+            "en": "19 units from planning to building and improvement. Unit 8 challenge, the short experience and full editor guide are optional."
           },
           "kind": "course",
           "tags": [
@@ -142,8 +142,8 @@
           "links": [
             {
               "title": {
-                "ja": "16単元の目次",
-                "en": "16 units"
+                "ja": "19単元の目次",
+                "en": "19 units"
               },
               "path": "talk-lessons/index.html"
             },
