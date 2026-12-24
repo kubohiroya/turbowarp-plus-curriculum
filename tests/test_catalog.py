@@ -10,6 +10,9 @@ class Catalog(unittest.TestCase):
         self.assertEqual(diff, dict(missing=['new'], unexpected=['old'], now_listed=[], preview=['parallel']))
         self.assertEqual(compare(ids+['parallel'], inv, {'parallel'})['now_listed'], ['parallel'])
 
+    def test_editor_keeps_its_curriculum_id(self):
+        self.assertEqual(courses('categories: [{id: courses, packages: [turbowarp-plus-guides-editor]}]'), ['intro'])
+
     def test_bad_input(self):
         with self.assertRaises(ValueError):
             courses('categories: [{id: courses, packages: [git, git]}]')

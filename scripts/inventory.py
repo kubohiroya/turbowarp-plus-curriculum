@@ -306,6 +306,8 @@ def generate(root):
         if not any((folder/'story'/name).is_file() for name in ('course.json', 'course.tsv')):
             continue
         cid = folder.name.removeprefix(PREFIX)
+        if cid == 'editor':
+            cid = 'intro'
         if cid in folders:
             raise ValueError(f'duplicate checkout: {cid}')
         folders[cid] = folder
@@ -319,7 +321,7 @@ def generate(root):
         sha = git('rev-parse', 'HEAD')
         manifest = folder/'story/course.json'
         title = read(manifest)['title'] if manifest.exists() else 'プラとモコの並列プログラミング講座'
-        course = dict(id=cid, title=title, repo='https://github.com/kubohiroya/'+PREFIX+cid, sha=sha)
+        course = dict(id=cid, title=title, repo='https://github.com/kubohiroya/'+PREFIX+('editor' if cid == 'intro' else cid), sha=sha)
         courses.append(course)
         for lesson in units(folder, course):
             lesson['course'] = cid

@@ -13,7 +13,8 @@ def courses(text):
     groups = [x['packages'] for x in categories if x['id'] == 'courses']
     if len(groups) != 1 or not groups[0]:
         raise ValueError('expected a nonempty courses category')
-    ids = [name.removeprefix(PREFIX) for name in groups[0]]
+    ids = ['intro' if name == PREFIX + 'editor' else name.removeprefix(PREFIX)
+           for name in groups[0]]
     if len(set(ids)) != len(ids):
         raise ValueError('duplicate catalog entry')
     return ids

@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     print('Loaded', editor.evaluate('window.vm.runtime.targets.map(t=>t.getName())'))
     editor.close()
     expect(page.locator('#results article')).to_have_count(1)
-    page.goto(BASE+'guides-intro/programming/')
+    page.goto(BASE+'guides-editor/programming/')
     for variant, expected in [('stars', [2,4]), ('stars-fixed', [1,2,3])]:
         href = page.locator('a[href*="editor.html"][href$="'+variant+'.sb3"]').get_attribute('href')
         editor = context.new_page()

@@ -7,7 +7,7 @@
       "version": "2017",
       "level": 2,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
       "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
       "reason": "キーワードで対象の処理を複数箇所から探す。異なる利用者の情報要求と入口を説明する。",
       "assessments": [
@@ -70,7 +70,7 @@
       "version": "2017",
       "level": 2,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/keyword-search.k4.yml#L87",
       "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
       "reason": "語から該当する処理の位置を確かめる。保存・索引・検索結果の関係を説明する。",
       "assessments": [

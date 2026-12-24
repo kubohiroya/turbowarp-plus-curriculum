@@ -24,7 +24,8 @@ def publish(data, dest):
         course, uid = lesson['course'], lesson['id']
         numbers[course] += 1
         n = f'{numbers[course]:02}'
-        root = BASE + 'turbowarp-plus-guides-' + course + '/'
+        slug = 'editor' if course == 'intro' else course
+        root = BASE + 'turbowarp-plus-guides-' + slug + '/'
         parallel = course == 'parallel'
         lesson['guide'] = root + unit_path(course, uid, numbers[course])
         project = root + ('talk-lessons/'+uid+'.sb3' if parallel else 'work/'+uid+'-4.0.sb3')
