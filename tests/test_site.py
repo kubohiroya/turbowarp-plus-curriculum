@@ -18,7 +18,9 @@ class Site(TestCase):
             for unit in data['lessons']:
                 query = parse_qs(urlsplit(unit['editor']).query)
                 self.assertTrue(query['project_url'][0].endswith('.sb3'))
-                self.assertIn('guides-'+unit['course']+'/', unit['guide'])
+                slug = 'editor' if unit['course'] == 'intro' else unit['course']
+                self.assertIn('guides-'+slug+'/', unit['guide'])
+                self.assertIn('guides-'+slug+'/', query['project_url'][0])
                 if unit['course'] == 'template':
                     sha = next(c['sha'] for c in data['courses'] if c['id'] == 'template')
                     self.assertEqual(query['project_url'], ['https://raw.githubusercontent.com/kubohiroya/turbowarp-plus-guides-template/'+sha+'/story/inspector/'+unit['id']+'-4.0.sb3'])

@@ -7,7 +7,7 @@
       "version": "2017",
       "level": 1,
       "status": "partial",
-      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102",
+      "evidence": "https://github.com/kubohiroya/turbowarp-plus-guides-editor/blob/b47ea9383d3a38fb0d58ff23a0ea274b760b9311/story/lessons/chapter_48.k4.yml#L102",
       "sha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
       "reason": "接続の認証と書込み・公開権限を区別する。操作ごとのアクセス制御を説明する。",
       "assessments": [
