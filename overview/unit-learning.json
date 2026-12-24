@@ -156,6 +156,46 @@
     "partition": {
       "ja": "範囲の分割・集約",
       "en": "Partition and aggregate ranges"
+    },
+    "sequence": {
+      "ja": "一つのスクリプトの順次実行",
+      "en": "Sequential execution within a script"
+    },
+    "coordinates": {
+      "ja": "座標・向き・相対移動",
+      "en": "Coordinates, direction and relative movement"
+    },
+    "fixed-repeat": {
+      "ja": "回数を指定した繰り返し",
+      "en": "Counted loops"
+    },
+    "condition": {
+      "ja": "比較・真偽値・条件分岐",
+      "en": "Comparison, Boolean values and branching"
+    },
+    "value-block": {
+      "ja": "値を返すブロックと命令ブロック",
+      "en": "Value reporters and command blocks"
+    },
+    "variable-update": {
+      "ja": "変数の設定・更新・読み取り",
+      "en": "Set, update and read variables"
+    },
+    "initialization": {
+      "ja": "開始時の初期化",
+      "en": "Initialization on start"
+    },
+    "boolean-logic": {
+      "ja": "論理演算と条件付き終了",
+      "en": "Boolean logic and conditional termination"
+    },
+    "planning": {
+      "ja": "目的・入力・処理・結果とテスト計画",
+      "en": "Purpose, input, process, output and test planning"
+    },
+    "user-test": {
+      "ja": "試用・改善前後の確認",
+      "en": "User trial and before/after verification"
     }
   },
   "environments": {
@@ -210,6 +250,10 @@
     "js": {
       "ja": "JavaScriptを編集・実行できる環境（自作時）",
       "en": "JavaScript editing/runtime (for original implementation)"
+    },
+    "local-notes": {
+      "ja": "端末のメモ・計画記録（エディター不要）",
+      "en": "Local notes or plan record (editor not required)"
     }
   },
   "courses": {
@@ -2910,7 +2954,7 @@
       }
     },
     "programming-basics": {
-      "sourceSha": "b62b47e7ed054f122d1cccd1242a5deac403aff2",
+      "sourceSha": "446b7147600852ddc09ba87b5449a23f723b32af",
       "units": {
         "first-project": {
           "stage": "beginner",
@@ -2918,27 +2962,39 @@
           "environments": [
             "editor"
           ],
-          "recommendedUnits": []
+          "recommendedUnits": [],
+          "outcomeSkills": [
+            "open",
+            "edit",
+            "save",
+            "sprite",
+            "sequence"
+          ]
         },
         "coordinates": {
           "stage": "beginner",
           "priorSkills": [
             "edit",
-            "flow"
+            "sprite",
+            "sequence"
           ],
           "environments": [
             "editor"
           ],
           "recommendedUnits": [
             "first-project"
+          ],
+          "outcomeSkills": [
+            "coordinates",
+            "initialization"
           ]
         },
         "input-events": {
           "stage": "beginner",
           "priorSkills": [
             "sprite",
-            "event",
-            "flow"
+            "coordinates",
+            "sequence"
           ],
           "environments": [
             "editor"
@@ -2946,13 +3002,17 @@
           "recommendedUnits": [
             "first-project",
             "coordinates"
+          ],
+          "outcomeSkills": [
+            "event",
+            "edit"
           ]
         },
         "repeat": {
           "stage": "beginner",
           "priorSkills": [
-            "flow",
-            "arithmetic"
+            "sequence",
+            "coordinates"
           ],
           "environments": [
             "editor"
@@ -2960,13 +3020,20 @@
           "recommendedUnits": [
             "first-project",
             "coordinates"
+          ],
+          "outcomeSkills": [
+            "fixed-repeat",
+            "arithmetic",
+            "value-block",
+            "flow"
           ]
         },
         "forever": {
           "stage": "foundation",
           "priorSkills": [
             "event",
-            "flow"
+            "fixed-repeat",
+            "sequence"
           ],
           "environments": [
             "editor"
@@ -2974,14 +3041,18 @@
           "recommendedUnits": [
             "input-events",
             "repeat"
+          ],
+          "outcomeSkills": [
+            "flow",
+            "test"
           ]
         },
         "conditions": {
           "stage": "foundation",
           "priorSkills": [
-            "sprite",
+            "coordinates",
             "event",
-            "flow"
+            "sequence"
           ],
           "environments": [
             "editor"
@@ -2989,14 +3060,19 @@
           "recommendedUnits": [
             "coordinates",
             "input-events"
+          ],
+          "outcomeSkills": [
+            "condition",
+            "value-block",
+            "flow"
           ]
         },
         "variables": {
           "stage": "foundation",
           "priorSkills": [
             "event",
-            "flow",
-            "arithmetic"
+            "sequence",
+            "edit"
           ],
           "environments": [
             "editor"
@@ -3004,14 +3080,22 @@
           "recommendedUnits": [
             "first-project",
             "input-events"
+          ],
+          "outcomeSkills": [
+            "variable",
+            "variable-update",
+            "initialization",
+            "value-block"
           ]
         },
         "logic-stop": {
           "stage": "foundation",
           "priorSkills": [
-            "flow",
-            "variable",
-            "arithmetic"
+            "fixed-repeat",
+            "condition",
+            "variable-update",
+            "initialization",
+            "event"
           ],
           "environments": [
             "editor"
@@ -3021,27 +3105,40 @@
             "forever",
             "conditions",
             "variables"
-          ]
+          ],
+          "outcomeSkills": [
+            "boolean-logic",
+            "flow",
+            "test"
+          ],
+          "learningNote": {
+            "ja": "基礎は回数で終了。中止条件は応用、独立イベントの更新防止は発展課題。",
+            "en": "Counted termination is essential; abort is an extension and guarding independent events is a challenge."
+          }
         },
         "messages": {
           "stage": "foundation",
           "priorSkills": [
             "event",
-            "flow",
-            "sprite"
+            "sprite",
+            "sequence"
           ],
           "environments": [
             "editor"
           ],
           "recommendedUnits": [
-            "input-events",
-            "conditions"
+            "input-events"
+          ],
+          "outcomeSkills": [
+            "event",
+            "responsibility"
           ]
         },
         "lists": {
           "stage": "foundation",
           "priorSkills": [
-            "variable",
+            "variable-update",
+            "initialization",
             "event"
           ],
           "environments": [
@@ -3049,12 +3146,17 @@
           ],
           "recommendedUnits": [
             "variables"
+          ],
+          "outcomeSkills": [
+            "list",
+            "value-block"
           ]
         },
         "custom-blocks": {
           "stage": "foundation",
           "priorSkills": [
-            "flow"
+            "sequence",
+            "edit"
           ],
           "environments": [
             "editor"
@@ -3062,46 +3164,60 @@
           "recommendedUnits": [
             "first-project",
             "repeat"
+          ],
+          "outcomeSkills": [
+            "function",
+            "responsibility"
           ]
         },
         "arguments": {
           "stage": "foundation",
           "priorSkills": [
-            "function"
+            "function",
+            "coordinates"
           ],
           "environments": [
             "editor"
           ],
           "recommendedUnits": [
-            "custom-blocks"
+            "custom-blocks",
+            "coordinates"
+          ],
+          "outcomeSkills": [
+            "argument",
+            "function",
+            "value-block"
           ]
         },
         "debug-test": {
           "stage": "foundation",
           "priorSkills": [
-            "flow",
-            "variable",
+            "variable-update",
+            "initialization",
             "test"
           ],
           "environments": [
             "editor"
           ],
           "recommendedUnits": [
-            "conditions",
             "variables",
             "logic-stop"
+          ],
+          "outcomeSkills": [
+            "debug",
+            "test"
           ]
         },
         "plan": {
           "stage": "intermediate",
           "priorSkills": [
-            "flow",
-            "variable",
             "event",
-            "function"
+            "variable-update",
+            "condition",
+            "sequence"
           ],
           "environments": [
-            "editor"
+            "local-notes"
           ],
           "recommendedUnits": [
             "input-events",
@@ -3109,15 +3225,24 @@
             "variables",
             "messages",
             "custom-blocks"
-          ]
+          ],
+          "outcomeSkills": [
+            "planning",
+            "spec",
+            "responsibility"
+          ],
+          "learningNote": {
+            "ja": "メッセージまたは定義ブロックによる分担を選ぶ。両者の習得は必須ではない。計画書が成果物。",
+            "en": "Choose messages or custom blocks for decomposition; neither both nor a completed SB3 is required for the plan."
+          }
         },
         "build": {
           "stage": "intermediate",
           "priorSkills": [
-            "flow",
-            "variable",
+            "planning",
             "event",
-            "function",
+            "variable-update",
+            "initialization",
             "test"
           ],
           "environments": [
@@ -3125,21 +3250,41 @@
           ],
           "recommendedUnits": [
             "plan"
-          ]
+          ],
+          "outcomeSkills": [
+            "edit",
+            "flow",
+            "responsibility",
+            "test",
+            "save"
+          ],
+          "learningNote": {
+            "ja": "先行の計画を用い、メッセージまたは定義ブロックを目的に合わせて選ぶ。",
+            "en": "Use your prior plan and choose messages or custom blocks as appropriate."
+          }
         },
         "present": {
           "stage": "intermediate",
           "priorSkills": [
             "test",
-            "save",
-            "debug"
+            "save"
           ],
           "environments": [
             "editor"
           ],
           "recommendedUnits": [
             "build"
-          ]
+          ],
+          "outcomeSkills": [
+            "user-test",
+            "observe",
+            "debug",
+            "save"
+          ],
+          "learningNote": {
+            "ja": "他者試用は任意。別条件での自己テストで代替できるが、実際の利用者観察とは区別。",
+            "en": "Peer trials are optional; separate self-testing under different conditions from actual user observation."
+          }
         }
       }
     },

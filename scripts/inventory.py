@@ -22,7 +22,7 @@ REVISIONS = {
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
     'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
-    'programming-basics': 'b62b47e7ed054f122d1cccd1242a5deac403aff2',
+    'programming-basics': '446b7147600852ddc09ba87b5449a23f723b32af',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
     'remix': 'cc67b50997aa23c2b8dd9ea919f6c58f65f7677e',
     'state-design': '64d0e5a0b4e7516ab991c317c288700f23ac49b9',
@@ -109,7 +109,7 @@ def links(course, lesson, url, reviewed):
         return
     items = ['j17.' + area] + [k for k, ids in SECONDARY.items() if uid in ids.split()]
     if course['id']=='programming-basics':
-        concept = ('fundamental-data-structures' if uid in ('variables','lists') else
+        concept = ('fundamental-data-structures' if uid in ('lists',) else
                    'development-methods' if uid in ('debug-test','build','present') else
                    'algorithms-and-design' if uid in ('repeat','conditions','logic-stop','plan') else
                    'fundamental-programming-concepts')
@@ -126,7 +126,7 @@ def links(course, lesson, url, reviewed):
             else:
                 gap='標準Scratchでの小規模な実習。教育課程全体の充足、独力制作の実測、ネットワーク・計測制御は別途確認。'
                 yield dict(row, status='partial', level=2 if uid in ('build','present') else 1,
-                           reason='予想・自分で作成・実行確認：'+lesson['assessment']+' '+gap)
+                           reason=('計画と期待結果の記録：' if uid=='plan' else '予想・自分で作成・実行確認：')+lesson['assessment']+' '+gap)
         return
     if course['id']=='component-design':
         # Explicitly limited to the evaluated component task, not attainment
@@ -201,16 +201,27 @@ def units(folder, course):
         checks = read(story/'assessment-checks.json')
         if [r[0] for r in rows] != [u['id'] for u in manifest['lessons']]:
             raise ValueError('programming-basics: unit order drift')
-        lines = (story/'units.json').read_text().splitlines()
+        details_path = story/'unit-details.json'
+        details = read(details_path)
+        if set(details) != set(checks):
+            raise ValueError('programming-basics: detailed unit coverage mismatch')
+        lines = details_path.read_text().splitlines()
         for row, spec in zip(rows, manifest['lessons']):
             uid, title, _, stage, minutes, _, _, goal, question, action, modify, rubric, *_ = row
             presentation = read(story/spec['presentation'])
             if checks[uid] != rubric or presentation['rubric'] != rubric or presentation['goal'] != goal:
                 raise ValueError('programming-basics: assessment drift '+uid)
-            line = next(n for n,line in enumerate(lines,1) if line.lstrip().startswith('["'+uid+'"'))
-            yield dict(id=uid,title=title,goals=[goal],activities=[action,modify],assessment=rubric,
-                       url=base+'units.json#L'+str(line),notes='単元原案・評価条件',minutes=minutes,
-                       environment='標準Scratchブロック、アカウント不要。PC編集。')
+            detail = details[uid]
+            if not all(len(detail[k]) >= 3 for k in ('steps','cases','assessment')):
+                raise ValueError('programming-basics: incomplete observable tasks '+uid)
+            start = next(n for n,line in enumerate(lines,1) if line.startswith('  "'+uid+'": {'))
+            end = next(n for n,line in enumerate(lines[start:],start+1) if line.startswith('  }'))
+            yield dict(id=uid,title=title,goals=[goal],activities=detail['steps']+[detail['challenge']],
+                       assessment='／'.join(detail['assessment']),
+                       url=base+'unit-details.json#L'+str(start)+'-L'+str(end),
+                       notes='単元の実習・期待結果・評価課題',minutes=minutes,
+                       environment='標準Scratchブロック、アカウント不要。PC編集。' if uid not in ('plan','present') else
+                         ('制作計画・記録（エディターは必須でない）' if uid=='plan' else 'PC編集・他者試用または自己テスト（別条件）。'))
         return
     checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel','algorithms','component-design') else {}
     tasks = {}

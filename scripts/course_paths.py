@@ -62,7 +62,10 @@ def validate_unit_learning(metadata, courses, lessons):
         earlier = set()
         for uid in units[identifier]:
             row = course['units'][uid]
-            if (set(row) != {'stage', 'priorSkills', 'environments', 'recommendedUnits'} or
+            required = {'stage', 'priorSkills', 'environments', 'recommendedUnits'}
+            if (not required <= set(row) or set(row) - required - {'outcomeSkills', 'learningNote'} or
+                    'outcomeSkills' in row and (not row['outcomeSkills'] or not unique_refs(row['outcomeSkills'], metadata['skills'])) or
+                    'learningNote' in row and not localized(row['learningNote']) or
                     row['stage'] not in LEVELS or
                     not unique_refs(row['priorSkills'], metadata['skills']) or
                     not unique_refs(row['environments'], metadata['environments']) or
