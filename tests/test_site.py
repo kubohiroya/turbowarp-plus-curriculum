@@ -45,7 +45,7 @@ class Site(TestCase):
                 self.assertEqual(page.count('<turbowarp-plus-header '), 1, name)
                 self.assertIn('section="learn"', page)
                 self.assertIn('href="index.html" aria-current=', page)
-                for tab in ('dashboard', 'kamishibai-works', 'courses', 'glossary'):
+                for tab in ('apps', 'extensions', 'kamishibai-works', 'courses', 'glossary', 'develop', 'dashboard'):
                     self.assertIn('href="../'+tab+'.html"', page)
                 self.assertEqual(page.count('<footer>'), 1, name)
                 self.assertNotIn('<!--f', page)
