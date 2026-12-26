@@ -33,6 +33,9 @@ def unique_refs(value, expected):
 
 
 def unit_path(course, uid, number):
+    if course == 'git':
+        part = 'local' if number <= 10 else 'github' if number <= 15 else 'applied'
+        return f'talk-lessons/{part}.html#chapter-{number:02}'
     if course == 'kamishibai-authoring' and uid.startswith('block-'):
         return 'blocks/' + uid[6:] + '.html'
     return 'talk-lessons/' + (f'{number:02}.html' if course == 'parallel' else f'#chapter-{number:02}')
