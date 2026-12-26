@@ -20,6 +20,18 @@ class CoursePaths(TestCase):
         cls.source = json.loads((ROOT/'overview/course-paths.json').read_text())
         cls.metadata = json.loads((ROOT/'overview/unit-learning.json').read_text())
 
+    def test_git_units_open_their_part_and_local_work_needs_no_github(self):
+        git = next(node for group in self.overview['groups'] for node in group['courses']
+                   if node['id'] == 'git')
+        units = git['unitLearning']
+        self.assertEqual(len(units), 25)
+        for part, first, last in [('local', 1, 10), ('github', 11, 15), ('applied', 16, 25)]:
+            for number in range(first, last + 1):
+                unit = units[number - 1]
+                self.assertEqual(unit['path'], f'talk-lessons/{part}.html#chapter-{number:02}')
+                if part == 'local':
+                    self.assertNotIn('github', unit['environments'])
+
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
         self.assertEqual(len(nodes), 20)
