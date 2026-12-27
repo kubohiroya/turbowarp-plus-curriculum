@@ -17,6 +17,7 @@ REVISIONS = {
     'extension-authoring': '4aee184420c412403380e64e420e3e6e1d8811c2',
     'functions': '99fee08873bee7aa422ac2aa4d0064fe9126e4a1',
     'git': '4b75f1a154459a9725d5e3723dcb54f9b8bb9e44',
+    'github': 'e656ddb20cebd18eb719a9015797cf0db14fc6f2',
     'intro': 'b47ea9383d3a38fb0d58ff23a0ea274b760b9311',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
@@ -34,7 +35,7 @@ REVISIONS = {
 AREAS = {
     'algorithms': 'AL', 'component-design': 'SE', 'programming-basics': 'SDF',
     'debugging': 'SDF', 'distribution': 'SE', 'events': 'SDF',
-    'extension-authoring': 'PBD', 'functions': 'SDF', 'git': 'SE',
+    'extension-authoring': 'PBD', 'functions': 'SDF', 'git': 'SE', 'github': 'SE',
     'kamishibai-authoring': 'MR', 'pair-programming': 'SE', 'parallel': 'PD',
     'playtesting': 'HCI', 'refactoring': 'SE', 'remix': 'SE',
     'state-design': 'SDF', 'vibe-coding': 'SE'
@@ -58,12 +59,12 @@ BLOCK_AREAS = {
 }
 OVERRIDES = {
     'MR': 'git-story-tour',
-    'SP': 'remix-credit remix-permission git-publish-safely vibe-rules',
-    'HCI': 'chapter_08 chapter_27 distribution-audience distribution-instructions kamishibai-authoring-scene',
+    'SP': 'remix-credit remix-permission git-publish-safely vibe-rules github-license github-education',
+    'HCI': 'chapter_08 chapter_27 github-readme distribution-audience distribution-instructions kamishibai-authoring-scene',
     'PD': 'events-parallel events-race events-guard',
     'SDF': 'chapter_06 chapter_12 chapter_22 chapter_31 chapter_54 chapter_19 chapter_20 chapter_21 chapter_23 chapter_34 chapter_35 chapter_36',
     'SE': 'chapter_13 chapter_25 chapter_38 chapter_40 chapter_41 chapter_44 chapter_45 chapter_46 chapter_47 chapter_49 chapter_50 chapter_51 chapter_52 chapter_55',
-    'IAS': 'chapter_30 chapter_48'
+    'IAS': 'chapter_30 chapter_48 github-repository github-ssh'
 }
 # Secondary links only where the check actually asks for the corresponding work.
 SECONDARY = {
@@ -71,9 +72,10 @@ SECONDARY = {
     'mext-jhs-d-2-a': 'debugging-repair',
     'mext-i-3-i-2': 'debugging-pause debugging-repair refactoring-extract',
     'mext-i-3-a-2': 'refactoring-baseline',
-    'mext-i-1-a-2': 'remix-permission remix-credit',
+    'mext-i-1-a-2': 'remix-permission remix-credit github-license github-education',
+    'mext-i-4-a-1': 'github-ssh',
     'mext-i-2-i-3': 'playtesting-again playtesting-change kamishibai-authoring-scene',
-    'mext-ii-4-a-2': 'vibe-spec vibe-testing git-pr-review',
+    'mext-ii-4-a-2': 'vibe-spec vibe-testing git-pr-review github-rules',
     'mext-ii-4-i-3': 'debugging-regression refactoring-baseline'
 }
 APPLY = set("""
@@ -161,6 +163,10 @@ def links(course, lesson, url, reviewed):
         elif course['id']=='algorithms':
             yield dict(row,status='partial',level=1,
                        reason='完成例の予想・変更・説明：'+lesson['assessment']+' 独力実装・一般的な証明・達成水準の評価は別課題。')
+        elif course['id']=='github':
+            # The exercises model GitHub's rules in blocks; nothing here shows work on GitHub itself.
+            gap='GitHubに接続しない模擬実習と説明の評価。実際のリポジトリでの操作と、基準の項目全体の達成は別の確認を要する。'
+            yield dict(row, status='partial', level=1, reason='評価対象：'+lesson['assessment']+' '+gap)
         elif transfer:
             yield dict(row, status='partial', level=2, reason='応用課題で確認すること：' + transfer['record'])
         else:
@@ -223,7 +229,7 @@ def units(folder, course):
                        environment='標準Scratchブロック、アカウント不要。PC編集。' if uid not in ('plan','present') else
                          ('制作計画・記録（エディターは必須でない）' if uid=='plan' else 'PC編集・他者試用または自己テスト（別条件）。'))
         return
-    checks = read(story/'assessment-checks.json') if course['id'] not in ('git','parallel','algorithms','component-design') else {}
+    checks = read(story/'assessment-checks.json') if course['id'] not in ('git','github','parallel','algorithms','component-design') else {}
     tasks = {}
     task_file = story/'transfer-checks.json'
     if course['id']=='intro' and task_file.exists():
@@ -282,6 +288,13 @@ def units(folder, course):
                         environment={1:'前編・GitHub不要', 2:'前編・GitHub不要', 3:'後編・実操作はGitHub認証・権限・許可済み練習先が必要',
                                      4: ('応用編・見本を比較' if uid=='git-story-tour' else
                                          '応用編・共有操作にはGitHub認証と練習先の権限が必要')}[spec['part']])
+        elif course['id'] == 'github':
+            rows = [a for a in read(story/'activities.json')['items'] if a['lesson']==uid and a['type']=='task']
+            if len(rows)!=1:
+                raise ValueError('github evaluation mismatch: '+uid)
+            unit.update(goals=[presentation['goal']], activities=[presentation['practice'], rows[0]['prompt']],
+                        assessment=presentation['rubric']+'／応用課題：'+rows[0]['rubric'],
+                        environment='模擬実習はGitHub不要。実際に操作するときはGitHubのアカウントと権限が必要。')
         else:
             unit['assessment'] = checks[uid]
             if uid in tasks:

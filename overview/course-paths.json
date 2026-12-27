@@ -1528,6 +1528,68 @@
               }
             }
           ]
+        },
+        {
+          "id": "github",
+          "titleEn": "Using GitHub",
+          "note": {
+            "ja": "GitHubに作品を置く前から始められる。IssueからマージまではGit教室の後編で学ぶ。",
+            "en": "Start before putting a project on GitHub; Part 2 of the Git course covers issues to merges."
+          },
+          "kind": "course",
+          "tags": [
+            {
+              "ja": "GitHub",
+              "en": "GitHub"
+            },
+            {
+              "ja": "公開",
+              "en": "Publishing"
+            },
+            {
+              "ja": "ライセンス",
+              "en": "Licensing"
+            },
+            {
+              "ja": "共同制作",
+              "en": "Collaboration"
+            }
+          ],
+          "recommendations": [
+            {
+              "from": "git",
+              "kind": "optional",
+              "fromUnits": [
+                "git-remote",
+                "git-pr-review",
+                "git-pr-merge"
+              ],
+              "toUnits": [
+                "github-rules",
+                "github-ssh"
+              ],
+              "reason": {
+                "ja": "共有とPRの流れを知っていると、ルールとSSH鍵の役割が分かりやすい。前半の単元は先に始められる。",
+                "en": "Knowing sharing and pull requests helps with rules and SSH keys; the earlier units can start first."
+              }
+            },
+            {
+              "from": "distribution",
+              "kind": "optional",
+              "fromUnits": [
+                "distribution-version",
+                "distribution-instructions"
+              ],
+              "toUnits": [
+                "github-readme",
+                "github-release"
+              ],
+              "reason": {
+                "ja": "版と操作説明の考え方を、READMEとリリースに生かす。",
+                "en": "Apply versions and instructions to a README and releases."
+              }
+            }
+          ]
         }
       ]
     }

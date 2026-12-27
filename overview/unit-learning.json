@@ -1547,6 +1547,147 @@
         }
       }
     },
+    "github": {
+      "sourceSha": "e656ddb20cebd18eb719a9015797cf0db14fc6f2",
+      "units": {
+        "github-repository": {
+          "stage": "beginner",
+          "priorSkills": [
+            "open",
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": []
+        },
+        "github-readme": {
+          "stage": "beginner",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-license": {
+          "stage": "foundation",
+          "priorSkills": [
+            "asset"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-template": {
+          "stage": "foundation",
+          "priorSkills": [
+            "folder"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository",
+            "github-readme",
+            "github-license"
+          ]
+        },
+        "github-release": {
+          "stage": "foundation",
+          "priorSkills": [
+            "save",
+            "publish"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-pages": {
+          "stage": "foundation",
+          "priorSkills": [
+            "folder",
+            "publish"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-wiki": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-readme"
+          ]
+        },
+        "github-rules": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "branch",
+            "review",
+            "collab"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-ssh": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "remote",
+            "privacy"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        },
+        "github-education": {
+          "stage": "foundation",
+          "priorSkills": [
+            "privacy"
+          ],
+          "environments": [
+            "editor",
+            "github"
+          ],
+          "recommendedUnits": [
+            "github-repository"
+          ]
+        }
+      }
+    },
     "intro": {
       "sourceSha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
       "units": {
