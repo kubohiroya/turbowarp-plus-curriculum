@@ -18,7 +18,7 @@ REVISIONS = {
     'functions': '99fee08873bee7aa422ac2aa4d0064fe9126e4a1',
     'git': '4b75f1a154459a9725d5e3723dcb54f9b8bb9e44',
     'github': 'e656ddb20cebd18eb719a9015797cf0db14fc6f2',
-    'intro': 'b47ea9383d3a38fb0d58ff23a0ea274b760b9311',
+    'intro': '37b1bb62549482a1bf6fdeffdda2c25ab569afaf',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
     'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
@@ -43,9 +43,11 @@ AREAS = {
 # Only the additional practice (not the basic navigation check) supports these links.
 TRANSFER_AREAS = {
     uid: area for area, ids in {
-        'HCI': 'chapter_01 chapter_05 chapter_39 chapter_53 chapter_56',
-        'SDF': 'chapter_03 chapter_04 chapter_07 chapter_09 chapter_10 chapter_15 chapter_17 chapter_18 keyword-search',
-        'SE': 'chapter_02 chapter_11 chapter_14 chapter_16 chapter_32 chapter_37 chapter_42 chapter_43',
+        'HCI': 'chapter_01 chapter_05 chapter_11 chapter_39 chapter_53 chapter_56',
+        'SDF': 'chapter_03 chapter_04 chapter_07 chapter_09 chapter_10 chapter_11_3 chapter_11_4 chapter_11_6 '
+               'chapter_11_10 chapter_11_11 chapter_11_12 chapter_15 chapter_16_2 chapter_17 chapter_18 keyword-search',
+        'SE': 'chapter_02 chapter_11_2 chapter_11_5 chapter_11_7 chapter_11_8 chapter_11_9 chapter_11_13 '
+              'chapter_11_14 chapter_11_15 chapter_11_16 chapter_14 chapter_16 chapter_32 chapter_37 chapter_42 chapter_43',
         'MR': 'chapter_26 chapter_28 chapter_33',
         'PBD': 'chapter_29',
     }.items() for uid in ids.split()
@@ -58,12 +60,12 @@ BLOCK_AREAS = {
     }.items() for name in names.split()
 }
 OVERRIDES = {
-    'MR': 'git-story-tour',
+    'MR': 'git-story-tour chapter_41_2',
     'SP': 'remix-credit remix-permission git-publish-safely vibe-rules github-license github-education',
     'HCI': 'chapter_08 chapter_27 github-readme distribution-audience distribution-instructions kamishibai-authoring-scene',
     'PD': 'events-parallel events-race events-guard',
-    'SDF': 'chapter_06 chapter_12 chapter_22 chapter_31 chapter_54 chapter_19 chapter_20 chapter_21 chapter_23 chapter_34 chapter_35 chapter_36',
-    'SE': 'chapter_13 chapter_25 chapter_38 chapter_40 chapter_41 chapter_44 chapter_45 chapter_46 chapter_47 chapter_49 chapter_50 chapter_51 chapter_52 chapter_55',
+    'SDF': 'chapter_06 chapter_12 chapter_22 chapter_31 chapter_54 chapter_19 chapter_20 chapter_21 chapter_21_2 chapter_23 chapter_34 chapter_35 chapter_36',
+    'SE': 'chapter_13 chapter_25 chapter_38 chapter_40 chapter_41 chapter_44 chapter_45 chapter_46 chapter_47 chapter_49 chapter_50 chapter_50_2 chapter_51 chapter_52 chapter_52_2 chapter_55',
     'IAS': 'chapter_30 chapter_48 github-repository github-ssh'
 }
 # Secondary links only where the check actually asks for the corresponding work.
@@ -191,7 +193,8 @@ def script_evidence(path, presentation):
     if len(lines) != 1:
         raise ValueError(f'{path}: ambiguous anchor {anchor}')
     waits = presentation.get('operationWaits', {})
-    messages = [s['broadcastMessageAndWait'] for s in steps if 'broadcastMessageAndWait' in s]
+    messages = [s['broadcastMessageAndWait'] for scene in story['scenes'].values() for s in scene
+                if 'broadcastMessageAndWait' in s]
     if set(messages) != set(waits):
         raise ValueError(f'{path}: wait mismatch')
     activities = [f"操作待ち {waits[m]['target']} {waits[m]['action']}" for m in messages]

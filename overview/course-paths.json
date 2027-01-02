@@ -56,8 +56,8 @@
           "id": "intro",
           "titleEn": "Plus Editor introduction",
           "note": {
-            "ja": "必要な操作を単元から選ぶ機能ガイド。56単元の修了は不要。",
-            "en": "A reference for selected operations; completing all 56 units is unnecessary."
+            "ja": "必要な操作を単元から選ぶ機能ガイド。全単元の修了は不要。",
+            "en": "A reference for selected operations; completing every unit is unnecessary."
           },
           "kind": "course",
           "tags": [
@@ -77,8 +77,8 @@
           "links": [
             {
               "title": {
-                "ja": "56単元の目次",
-                "en": "56-unit guide"
+                "ja": "全単元の目次",
+                "en": "All units"
               },
               "path": "talk-lessons/index.html"
             },

@@ -38,7 +38,20 @@ def unit_path(course, uid, number):
         return f'talk-lessons/{part}.html#chapter-{number:02}'
     if course == 'kamishibai-authoring' and uid.startswith('block-'):
         return 'blocks/' + uid[6:] + '.html'
+    # Sub-units (chapter_11_2) keep the printed numbers of the units after them.
+    if course == 'intro' and uid.startswith('chapter_'):
+        return 'talk-lessons/#' + uid.replace('_', '-')
+    if course == 'intro' and uid == 'keyword-search':
+        return 'talk-lessons/#chapter-24'
     return 'talk-lessons/' + (f'{number:02}.html' if course == 'parallel' else f'#chapter-{number:02}')
+
+
+def unit_label(course, uid, number):
+    """The printed number (11-2) where it differs from the position in the course."""
+    if course != 'intro':
+        return {}
+    label = re.sub(r'\b0', '', unit_path(course, uid, number).split('#chapter-')[1])
+    return {} if label == str(number) else {'label': label}
 
 
 def validate_unit_learning(metadata, courses, lessons):
@@ -173,7 +186,7 @@ def read_overview(courses, lessons):
                 node['unitLearning'] = [
                     dict(id=lesson['id'], number=i, title=lesson['title'],
                          path=unit_path(cid, lesson['id'], i), source=lesson['url'],
-                         **course['units'][lesson['id']])
+                         **unit_label(cid, lesson['id'], i), **course['units'][lesson['id']])
                     for i, lesson in enumerate(by_course[cid], 1)]
                 node['units'] = len(node['unitLearning'])
                 parts = [link['units'] for link in node.get('links', []) if 'units' in link]
