@@ -21,7 +21,7 @@ REVISIONS = {
     'intro': '37b1bb62549482a1bf6fdeffdda2c25ab569afaf',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
-    'parallel': 'a025a70b6c57b4b007be6e501fe9a13ac4602938',
+    'parallel': '7ce83444f52f1abe2fe9780770cec069a28a37bd',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
     'programming-basics': '720298e403aac63d2c1ab6720c12e61db485e377',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',

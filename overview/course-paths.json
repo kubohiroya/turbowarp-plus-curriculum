@@ -706,11 +706,11 @@
             },
             {
               "title": {
-                "ja": "応用編：写真をまとめて計算する",
-                "en": "Part 4: Computing a whole photo"
+                "ja": "応用編：たくさんの数をまとめて計算する",
+                "en": "Part 4: Calculating many numbers together"
               },
               "path": "talk-lessons/index.html#p4",
-              "units": 3
+              "units": 5
             }
           ],
           "recommendations": [
