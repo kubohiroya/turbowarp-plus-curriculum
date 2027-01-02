@@ -21,7 +21,7 @@ REVISIONS = {
     'intro': '37b1bb62549482a1bf6fdeffdda2c25ab569afaf',
     'kamishibai-authoring': '011cd2d5fbd697ec80c3ef13521adfe871352f7c',
     'pair-programming': 'e216b7e64e299777eed02d6601e278e73dda3003',
-    'parallel': '3db59322f8b510a5bddf347c4a19ad3f2ef1c922',
+    'parallel': 'a025a70b6c57b4b007be6e501fe9a13ac4602938',
     'playtesting': '9252df65b4750f72ef45bc8f9fd115868d83eea9',
     'programming-basics': '720298e403aac63d2c1ab6720c12e61db485e377',
     'refactoring': '704f2af96289b2a228ad781a5238bbba56c3ace4',
@@ -60,7 +60,7 @@ BLOCK_AREAS = {
     }.items() for name in names.split()
 }
 OVERRIDES = {
-    'MR': 'git-story-tour chapter_41_2',
+    'MR': 'git-story-tour chapter_41_2 parallel-16',
     'SP': 'remix-credit remix-permission git-publish-safely vibe-rules github-license github-education',
     'HCI': 'chapter_08 chapter_27 github-readme distribution-audience distribution-instructions kamishibai-authoring-scene',
     'PD': 'events-parallel events-race events-guard',
