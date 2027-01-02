@@ -9,7 +9,7 @@ class Inventory(unittest.TestCase):
     def test_source_totals_and_references(self):
         self.assertEqual({c['id']: c['sha'] for c in DATA['courses']}, REVISIONS)
         counts = Counter(x['course'] for x in DATA['lessons'])
-        self.assertEqual(counts.pop('parallel'), 15)
+        self.assertEqual(counts.pop('parallel'), 18)
         self.assertEqual(counts.pop('algorithms'), 15)
         self.assertEqual(counts.pop('component-design'), 15)
         self.assertEqual(counts.pop('programming-basics'), 19)

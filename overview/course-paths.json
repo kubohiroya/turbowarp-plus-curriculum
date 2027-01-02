@@ -703,6 +703,14 @@
               },
               "path": "talk-lessons/index.html#p3",
               "units": 5
+            },
+            {
+              "title": {
+                "ja": "応用編：写真をまとめて計算する",
+                "en": "Part 4: Computing a whole photo"
+              },
+              "path": "talk-lessons/index.html#p4",
+              "units": 3
             }
           ],
           "recommendations": [

@@ -3026,7 +3026,7 @@
       }
     },
     "parallel": {
-      "sourceSha": "3db59322f8b510a5bddf347c4a19ad3f2ef1c922",
+      "sourceSha": "a025a70b6c57b4b007be6e501fe9a13ac4602938",
       "units": {
         "parallel-01": {
           "stage": "foundation",
@@ -3256,6 +3256,51 @@
             "parallel-12",
             "parallel-13",
             "parallel-14"
+          ]
+        },
+        "parallel-16": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "variable",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": []
+        },
+        "parallel-17": {
+          "stage": "advanced",
+          "priorSkills": [
+            "function",
+            "argument",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "wasm"
+          ],
+          "recommendedUnits": [
+            "parallel-16"
+          ]
+        },
+        "parallel-18": {
+          "stage": "advanced",
+          "priorSkills": [
+            "function",
+            "argument",
+            "concurrent"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "worker"
+          ],
+          "recommendedUnits": [
+            "parallel-09",
+            "parallel-17"
           ]
         }
       }
