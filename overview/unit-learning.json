@@ -3026,7 +3026,7 @@
       }
     },
     "parallel": {
-      "sourceSha": "a025a70b6c57b4b007be6e501fe9a13ac4602938",
+      "sourceSha": "7ce83444f52f1abe2fe9780770cec069a28a37bd",
       "units": {
         "parallel-01": {
           "stage": "foundation",
@@ -3301,6 +3301,41 @@
           "recommendedUnits": [
             "parallel-09",
             "parallel-17"
+          ]
+        },
+        "parallel-19": {
+          "stage": "advanced",
+          "priorSkills": [
+            "function",
+            "argument",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "wasm"
+          ],
+          "recommendedUnits": [
+            "parallel-10",
+            "parallel-17"
+          ]
+        },
+        "parallel-20": {
+          "stage": "advanced",
+          "priorSkills": [
+            "flow",
+            "function",
+            "argument",
+            "arithmetic"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "wasm"
+          ],
+          "recommendedUnits": [
+            "parallel-17",
+            "parallel-19"
           ]
         }
       }
