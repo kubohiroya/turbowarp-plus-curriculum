@@ -14,8 +14,8 @@ class Inventory(unittest.TestCase):
         self.assertEqual(counts.pop('component-design'), 15)
         self.assertEqual(counts.pop('programming-basics'), 19)
         self.assertEqual(counts.pop('github'), 10)
-        self.assertEqual((len(counts), sum(counts.values())), (14, 181))
-        self.assertEqual(counts['intro'], 56)
+        self.assertEqual((len(counts), sum(counts.values())), (14, 201))
+        self.assertEqual(counts['intro'], 76)
         self.assertEqual(counts['git'], 25)
         for unit in DATA['lessons']:
             self.assertIn('/blob/' + REVISIONS[unit['course']] + '/story/', unit['url'])
@@ -29,7 +29,7 @@ class Inventory(unittest.TestCase):
         units = DATA['lessons']
         git = [u['environment'] for u in units if u['course']=='git']
         self.assertEqual([x[:2] for x in git], ['前編']*10 + ['後編']*5 + ['応用']*10)
-        self.assertEqual(sum(any(a.startswith('操作待ち') for a in u['activities']) for u in units), 13)
+        self.assertEqual(sum(any(a.startswith('操作待ち') for a in u['activities']) for u in units), 30)
         planned = {x['id'] for x in units if x['notes']=='計画のみ'}
         self.assertEqual(len(planned), 0)
         self.assertEqual({m['lesson'].split('/')[1] for m in DATA['mappings'] if m['level']==0}, planned)
@@ -41,7 +41,7 @@ class Inventory(unittest.TestCase):
     def test_intro_transfer_evidence(self):
         from scripts.inventory import TRANSFER_AREAS
         tasks = {l['id']:l['transfer'] for l in DATA['lessons'] if 'transfer' in l}
-        self.assertEqual(len(tasks),26)
+        self.assertEqual(len(tasks),42)
         self.assertEqual(tasks.keys(),TRANSFER_AREAS.keys())
         for uid,t in tasks.items():
             rows = [m for m in DATA['mappings'] if m['lesson']=='intro/'+uid]

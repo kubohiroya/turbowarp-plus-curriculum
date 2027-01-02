@@ -1689,7 +1689,7 @@
       }
     },
     "intro": {
-      "sourceSha": "b47ea9383d3a38fb0d58ff23a0ea274b760b9311",
+      "sourceSha": "37b1bb62549482a1bf6fdeffdda2c25ab569afaf",
       "units": {
         "chapter_01": {
           "stage": "beginner",
@@ -1798,6 +1798,192 @@
           ],
           "recommendedUnits": []
         },
+        "chapter_11_2": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "sprite"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11"
+          ]
+        },
+        "chapter_11_3": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_11_4": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11",
+            "chapter_11_3"
+          ]
+        },
+        "chapter_11_5": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11"
+          ]
+        },
+        "chapter_11_6": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_3"
+          ]
+        },
+        "chapter_11_7": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11"
+          ]
+        },
+        "chapter_11_8": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11"
+          ]
+        },
+        "chapter_11_9": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_11_10": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor",
+            "extension"
+          ],
+          "recommendedUnits": [
+            "chapter_11_6"
+          ]
+        },
+        "chapter_11_11": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_4",
+            "chapter_11_8"
+          ]
+        },
+        "chapter_11_12": {
+          "stage": "foundation",
+          "priorSkills": [
+            "function",
+            "event"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_4",
+            "chapter_11_5"
+          ]
+        },
+        "chapter_11_13": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit",
+            "flow"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_11_14": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_9",
+            "chapter_11_13"
+          ]
+        },
+        "chapter_11_15": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_2"
+          ]
+        },
+        "chapter_11_16": {
+          "stage": "foundation",
+          "priorSkills": [
+            "edit"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_11_8",
+            "chapter_11_9"
+          ]
+        },
         "chapter_12": {
           "stage": "foundation",
           "priorSkills": [
@@ -1848,6 +2034,18 @@
           ],
           "environments": [
             "editor"
+          ],
+          "recommendedUnits": []
+        },
+        "chapter_16_2": {
+          "stage": "foundation",
+          "priorSkills": [
+            "list"
+          ],
+          "environments": [
+            "editor",
+            "extension",
+            "inspector"
           ],
           "recommendedUnits": []
         },
@@ -1902,6 +2100,18 @@
             "editor"
           ],
           "recommendedUnits": []
+        },
+        "chapter_21_2": {
+          "stage": "foundation",
+          "priorSkills": [
+            "list"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [
+            "chapter_21"
+          ]
         },
         "chapter_22": {
           "stage": "foundation",
@@ -2124,6 +2334,21 @@
           ],
           "recommendedUnits": []
         },
+        "chapter_41_2": {
+          "stage": "foundation",
+          "priorSkills": [
+            "open",
+            "privacy"
+          ],
+          "environments": [
+            "editor"
+          ],
+          "recommendedUnits": [],
+          "learningNote": {
+            "ja": "画面の録画にはPCのChromeかEdgeを使う。",
+            "en": "Recording the screen needs Chrome or Edge on a computer."
+          }
+        },
         "chapter_42": {
           "stage": "beginner",
           "priorSkills": [
@@ -2251,6 +2476,20 @@
             "chapter_49"
           ]
         },
+        "chapter_50_2": {
+          "stage": "intermediate",
+          "priorSkills": [
+            "branch",
+            "diff"
+          ],
+          "environments": [
+            "editor",
+            "folder"
+          ],
+          "recommendedUnits": [
+            "chapter_47"
+          ]
+        },
         "chapter_51": {
           "stage": "intermediate",
           "priorSkills": [
@@ -2282,6 +2521,18 @@
             "chapter_48",
             "chapter_51"
           ]
+        },
+        "chapter_52_2": {
+          "stage": "foundation",
+          "priorSkills": [
+            "collab",
+            "privacy"
+          ],
+          "environments": [
+            "editor",
+            "partner"
+          ],
+          "recommendedUnits": []
         },
         "chapter_53": {
           "stage": "beginner",

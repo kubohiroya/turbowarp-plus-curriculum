@@ -32,13 +32,24 @@ class CoursePaths(TestCase):
                 if part == 'local':
                     self.assertNotIn('github', unit['environments'])
 
+    def test_editor_links_follow_the_printed_unit_numbers(self):
+        units = {u['id']: u for group in self.overview['groups'] for node in group['courses']
+                 if node['id'] == 'intro' for u in node['unitLearning']}
+        for uid, anchor in [('chapter_11', '11'), ('chapter_11_2', '11-2'), ('chapter_12', '12'),
+                            ('keyword-search', '24'), ('chapter_52_2', '52-2'), ('chapter_56', '56')]:
+            self.assertEqual(units[uid]['path'], 'talk-lessons/#chapter-' + anchor)
+        self.assertEqual(len({u['path'] for u in units.values()}), len(units))
+        self.assertNotIn('label', units['chapter_09'])
+        self.assertEqual([units[u]['label'] for u in ('chapter_11_2', 'chapter_12', 'keyword-search', 'chapter_56')],
+                         ['11-2', '12', '24', '56'])
+
     def test_every_active_course_once_and_export(self):
         nodes = [node for group in self.overview['groups'] for node in group['courses']]
         self.assertEqual(len(nodes), 21)
         self.assertEqual(sum(n['kind'] == 'activity' for n in nodes), 2)
         self.assertEqual({n['id'] for n in nodes if n['kind'] == 'course'}, {c['id'] for c in self.courses if not c.get('retired') and c['id'] not in SUPPLEMENTAL})
         self.assertEqual(len({n['id'] for n in nodes}), len(nodes))
-        self.assertEqual(sum(n.get('units', 0) for n in nodes), 255)
+        self.assertEqual(sum(n.get('units', 0) for n in nodes), 275)
         by_id = {n['id']: n for n in nodes}
         self.assertEqual(by_id['programming']['minutes'], 40)
         self.assertEqual(by_id['programming']['path'], 'programming/')
@@ -48,7 +59,7 @@ class CoursePaths(TestCase):
         self.assertEqual(by_id['programming-basics']['units'], 19)
         self.assertEqual(by_id['programming-basics']['entryLevel'], 'beginner')
         self.assertEqual(by_id['programming-basics']['exitLevel'], 'intermediate')
-        self.assertEqual(by_id['intro']['units'], 56)
+        self.assertEqual(by_id['intro']['units'], 76)
         self.assertEqual(by_id['intro']['recommendations'], [])
         self.assertEqual(by_id['kamishibai-authoring']['recommendations'], [])
         self.assertEqual(by_id['git']['entryLevel'], 'foundation')
@@ -72,7 +83,7 @@ class CoursePaths(TestCase):
             publish(deepcopy(self.data), dest)
             self.assertEqual(json.loads((dest/'v1/course-paths.json').read_text()), self.overview)
             exported=json.loads((dest/'v1/curriculum.json').read_text())
-            self.assertEqual(sum('learning' in l for l in exported['lessons']),255)
+            self.assertEqual(sum('learning' in l for l in exported['lessons']),275)
             lookup={(l['course'],l['id']):l for l in exported['lessons']}
             for node in nodes:
                 for unit in node.get('unitLearning', []):
